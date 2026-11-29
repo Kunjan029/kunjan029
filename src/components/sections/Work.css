@@ -29,6 +29,13 @@
 }
 .seg button.is-on { background: var(--color-text); color: var(--color-bg); }
 @media (hover: hover) { .seg button:not(.is-on):hover { color: var(--color-text); } }
+/* Phones: the four options sit in a tidy 2 x 2 grid instead of wrapping one stray option onto a second line */
+@media (max-width: 767px) {
+  .work__controls, .work__methods { width: 100%; }
+  .work__methods { flex-direction: column; align-items: flex-start; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 100%; border-radius: 1.4rem; }
+  .seg button { border-radius: 1.25rem; white-space: nowrap; padding-inline: 0.6rem; }
+}
 .work__count { font-family: var(--font-heading); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- Editorial composition ---------- */

@@ -15,6 +15,8 @@ import './Work.css'
 gsap.registerPlugin(ScrollTrigger, Flip)
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// On phones the cards stack in one column, so a Flip layout morph only makes cards and text overlap mid-move
+const isPhone = () => window.matchMedia('(max-width: 767px)').matches
 const pad = (n) => String(n).padStart(3, '0')
 
 // With real work, only offer filters that actually have projects behind them
@@ -102,6 +104,7 @@ export default function Work() {
   function capture() {
     if (reduceMotion()) return
     flipRef.current?.progress(1) // finish a running transition before measuring
+    if (isPhone()) { stateRef.current = 'fade'; return }
     stateRef.current = Flip.getState(gridRef.current.querySelectorAll('.work-card'))
   }
 
@@ -127,6 +130,12 @@ export default function Work() {
     // observer, otherwise a card that was never scrolled into view (or faded out by onLeave) stays at opacity 0.
     const shownCards = [...gridRef.current.querySelectorAll('.work-card:not(.is-hidden)')]
     shownCards.forEach((c) => ioRef.current?.unobserve(c))
+    if (state === 'fade') {
+      gsap.killTweensOf(shownCards)
+      flipRef.current = gsap.fromTo(shownCards, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.06, clearProps: 'transform,opacity' })
+      ScrollTrigger.refresh()
+      return
+    }
     const settle = () => gsap.to(shownCards, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'power2.out', overwrite: 'auto', clearProps: 'transform,opacity' })
     flipRef.current = Flip.from(state, {
       onComplete: settle,
