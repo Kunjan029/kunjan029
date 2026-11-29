@@ -16,7 +16,7 @@
 }
 .chip:active { transform: scale(0.96); }
 .chip:disabled, .seg button:disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
-.chip__n, .seg__n { margin-left: 0.4em; font-size: 0.85em; font-weight: 600; opacity: 0.55; font-variant-numeric: tabular-nums; }
+.chip__n, .seg__n { display: inline-block; min-width: 2.4ch; text-align: left; margin-left: 0.4em; font-size: 0.85em; font-weight: 600; opacity: 0.55; font-variant-numeric: tabular-nums; }
 .chip.is-on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
 @media (hover: hover) { .chip:not(.is-on):hover { border-color: var(--color-border-strong); color: var(--color-text); } }
 .work__methods { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
