@@ -7,7 +7,7 @@
   {
     id: 'my-project',                 // REQUIRED  unique, no spaces
     title: 'Real Project Title',      // REQUIRED
-    category: 'social-media',         // REQUIRED  social-media | carousel | e-commerce | advertising | photo-editing | ui-ux
+    category: 'social-media',         // REQUIRED  social-media | carousel | amazon | e-commerce | advertising | photo-editing | ui-ux
     line: 'What it is, in one line',  // shown under the thumbnail, e.g. 'Amazon A+ content for a skincare brand'
     method: 'non-ai',                 // REQUIRED  non-ai | ai-assisted | ai  (how the work was made)
     size: 'feature',                  // optional, no longer needed: the grid now alternates 7/5 columns by itself
@@ -56,6 +56,7 @@ export const CATEGORIES = [
   { id: 'all', label: 'All Work' },
   { id: 'social-media', label: 'Social Media' },
   { id: 'carousel', label: 'Carousel Design' },
+  { id: 'amazon', label: 'Amazon Listings' },
   { id: 'e-commerce', label: 'E-commerce' },
   { id: 'advertising', label: 'Advertising' },
   { id: 'ui-ux', label: 'UI/UX' },
@@ -171,13 +172,13 @@ const RAW_PROJECTS = [
   // ---- Real work. Client names stay out of the copy. Order = order on the page. ----
   // Top 6 (shown before "Show all work"): real Amazon listing work leads, mixed with social and carousel.
   {
-    id: 'amazon-vitamin-c', title: 'Vitamin C Drop Gel', line: 'Vitamin C gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    id: 'amazon-vitamin-c', title: 'Vitamin C Drop Gel', line: 'Vitamin C gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-vitc-2.webp'),
     images: Array.from({ length: 10 }, (_, i) => img(`amz-vitc-${i + 1}.webp`)),
   },
   {
-    id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-acne-gel-2.webp'),
     images: Array.from({ length: 11 }, (_, i) => img(`amz-acne-gel-${i + 1}.webp`)),
@@ -187,7 +188,7 @@ const RAW_PROJECTS = [
     images: ['event-posters-1.webp', 'event-posters-2.webp', 'event-posters-3.webp'].map((f) => img(f)),
   },
   {
-    id: 'amazon-pigment-cream', title: 'Pigment Corrector Cream', line: 'Brightening cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    id: 'amazon-pigment-cream', title: 'Pigment Corrector Cream', line: 'Brightening cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-pigment-2.webp'),
     images: Array.from({ length: 9 }, (_, i) => img(`amz-pigment-${i + 1}.webp`)),
@@ -206,13 +207,13 @@ const RAW_PROJECTS = [
   },
   { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
   {
-    id: 'amazon-kojithione', title: 'Kojithione-F Cream', line: 'Dark spot cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    id: 'amazon-kojithione', title: 'Kojithione-F Cream', line: 'Dark spot cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-kojithione-2.webp'),
     images: Array.from({ length: 10 }, (_, i) => img(`amz-kojithione-${i + 1}.webp`)),
   },
   {
-    id: 'amazon-serum', title: 'Anti-Acne Serum', line: 'AHA serum: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    id: 'amazon-serum', title: 'Anti-Acne Serum', line: 'AHA serum: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-serum-4.webp'),
     images: Array.from({ length: 7 }, (_, i) => img(`amz-serum-${i + 1}.webp`)),
@@ -264,6 +265,7 @@ const RAW_PROJECTS = [
 const ALT_KIND = {
   'social-media': 'social media post design',
   carousel: 'Instagram carousel design',
+  amazon: 'Amazon listing images',
   'e-commerce': 'e-commerce and Amazon product visual design',
   advertising: 'advertising creative design',
   'photo-editing': 'photo editing and retouching',

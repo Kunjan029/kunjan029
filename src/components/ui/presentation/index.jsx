@@ -9,7 +9,7 @@ import './presentation.css'
 export function hasContext(p) {
   if (!p || p.placeholder || p.presentation === 'viewer' || !p.images?.length) return false
   if (p.category === 'photo-editing') return Boolean(p.compare?.length)
-  return ['social-media', 'carousel', 'e-commerce', 'advertising', 'ui-ux'].includes(p.category)
+  return ['social-media', 'carousel', 'amazon', 'e-commerce', 'advertising', 'ui-ux'].includes(p.category)
 }
 
 export default function Presentation({ project, onOpen }) {
@@ -19,7 +19,7 @@ export default function Presentation({ project, onOpen }) {
       {project.presentation === 'instagram' && <InstagramPost project={project} onOpen={onOpen} />}
       {project.presentation !== 'instagram' && c === 'social-media' && <InstagramPost project={project} onOpen={onOpen} />}
       {project.presentation !== 'instagram' && c === 'carousel' && <InstagramCarousel project={project} onOpen={onOpen} />}
-      {project.presentation !== 'instagram' && c === 'e-commerce' && <Ecommerce project={project} onOpen={onOpen} />}
+      {project.presentation !== 'instagram' && (c === 'e-commerce' || c === 'amazon') && <Ecommerce project={project} onOpen={onOpen} />}
       {project.presentation !== 'instagram' && c === 'advertising' && <Advertising project={project} onOpen={onOpen} />}
       {c === 'ui-ux' && <UiUx project={project} />}
       {project.presentation !== 'instagram' && c === 'photo-editing' && <BeforeAfter project={project} onOpen={onOpen} />}
