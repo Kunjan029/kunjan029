@@ -167,7 +167,7 @@ const RAW_PROJECTS = [
   // Order = order on the page. E-commerce and product visuals lead: they get the most clicks and match the pitch.
   // `line` is the one-line "what it is" shown under each thumbnail.
   // Top 6 (shown before "Show all work") = strongest pieces: e-commerce lead, then a mix of social, retouching and carousel.
-  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'ai-assisted', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
+  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
 
   { id: 'amazon-a-plus', slot: true, title: 'Amazon A+ Content', line: 'Amazon A+ content for a skincare brand', category: 'e-commerce', method: 'non-ai', presentation: 'viewer', fit: 'contain', placeholderCount: 5, images: [] },
   {
