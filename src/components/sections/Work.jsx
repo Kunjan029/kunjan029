@@ -169,6 +169,26 @@ export default function Work() {
     return () => ro.disconnect()
   }, [])
 
+  // Warm up the remaining card images once the visitor reaches the filters, one at a time so the
+  // visible artwork keeps priority. On slow connections a filtered card then shows its image right away.
+  useEffect(() => {
+    const bar = rootRef.current?.querySelector('.work__bar')
+    if (!bar || !('IntersectionObserver' in window)) return
+    let stop = false
+    const warm = async () => {
+      const imgs = [...rootRef.current.querySelectorAll('.work-card .pv__img--card[loading="lazy"]')]
+      for (const im of imgs) {
+        if (stop) return
+        if (im.complete && im.naturalWidth) continue
+        im.loading = 'eager'
+        await new Promise((res) => { im.addEventListener('load', res, { once: true }); im.addEventListener('error', res, { once: true }); setTimeout(res, 8000) })
+      }
+    }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); warm() } }, { rootMargin: '400px 0px' })
+    io.observe(bar)
+    return () => { stop = true; io.disconnect() }
+  }, [])
+
   // Scroll entrances + image parallax
   useLayoutEffect(() => {
     const root = rootRef.current
