@@ -294,3 +294,7 @@
   .hero__bottom { max-width: 38rem; }
   .hero__visual { width: calc(var(--hero-fs) * 2.9); top: calc(var(--hero-fs) * 0.35); }
 }
+
+/* "STOP THE SCROLL" is the widest hero line: scale only the headline a little so it clears the portrait beside it */
+@media (min-width: 1100px) { .hero__title { font-size: calc(var(--hero-fs) * 0.86); } }
+@media (min-width: 1600px) { .hero__title { font-size: calc(var(--hero-fs) * 0.7); } }

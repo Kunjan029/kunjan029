@@ -9,9 +9,9 @@ import { scrollToId } from '../../utils/scrollTo.js'
 import './Hero.css'
 
 const LINES = [
-  { words: ['I', 'MAKE', 'BRANDS'] },
-  { words: ['IMPOSSIBLE'], outline: true },
-  { words: ['TO', 'IGNORE.'] },
+  { words: ['VISUALS', 'THAT'] },
+  { words: ['STOP', 'THE', 'SCROLL'], outline: true },
+  { words: ['AND', 'SELL.'] },
 ]
 
 const go = (id) => (e) => {
@@ -112,7 +112,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__stage">
-          <h1 className="hero__title" aria-label="I make brands impossible to ignore.">
+          <h1 className="hero__title" aria-label="Visuals that stop the scroll and sell.">
             {LINES.map(({ words, outline }, li) => (
               <span key={li} className={`line${outline ? ' line--outline' : ''}`} aria-hidden="true">
                 {words.map((word, wi) => (
@@ -128,7 +128,7 @@ export default function Hero() {
               </span>
             ))}
           </h1>
-          <p className="hero__sub">Social media creatives, carousels and e-commerce visuals for brands</p>
+          <p className="hero__sub">Amazon listing images, social media creatives and carousels for brands</p>
 
           <div className="hero__visual">
             <figure className="hero__portrait">

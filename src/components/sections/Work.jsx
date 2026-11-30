@@ -209,7 +209,7 @@ export default function Work() {
             <span className="line"><Reveal text="LESS TALK." accentDots /></span>
             <span className="line"><Reveal text="MORE GOOD DESIGN." accentDots custom={{ GOOD: <GoodWord /> }} /></span>
           </h2>
-          <p className="work__lead">A collection of visuals, campaigns and creative experiments designed to make brands stand out.</p>
+          <p className="work__lead">Amazon listings, social media creatives and campaigns for real brands, plus a few personal brand concepts.</p>
         </div>
 
         <div className="work__bar">
