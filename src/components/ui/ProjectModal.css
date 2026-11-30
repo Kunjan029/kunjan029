@@ -103,3 +103,14 @@
 .pm__cta-text { color: var(--color-text); font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .pm__cta-text span { color: var(--color-accent); }
 @media (max-width: 479px) { .pm__cta .btn { flex: 1 1 100%; } }
+
+/* Phones/tablets: keep the artwork below the close button so it never covers the zoom button or slide counter */
+@media (max-width: 899px) {
+  .pm__body { padding-top: calc(var(--space-4) + 44px + var(--space-3)); }
+  .pm__context { padding-top: 0; }
+}
+/* Desktop viewer: the zoom button moves to the left corner, away from the close button */
+@media (min-width: 900px) { .pm__stage .zoom-btn { right: auto; left: 0.6rem; } }
+/* Grid children must be allowed to shrink, or a wide image stretches the column past the popup edge on phones */
+.pm__gallery, .pm__info { min-width: 0; }
+.pm__thumbs { max-width: 100%; overflow-x: auto; }

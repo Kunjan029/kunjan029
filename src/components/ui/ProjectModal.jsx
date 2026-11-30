@@ -116,7 +116,7 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           )}
 
-          {!showCtx && (<div className="pm__info">
+          {(<div className="pm__info">
             <p className="pm__meta">{[cat, METHODS.find((m) => m.id === project.method)?.label, project.year].filter(Boolean).join(' / ')}</p>
             <h3>{project.title}</h3>
             {(project.description || project.placeholder) && (
