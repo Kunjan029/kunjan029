@@ -104,7 +104,9 @@ export default function Work() {
   function capture() {
     if (reduceMotion()) return
     flipRef.current?.progress(1) // finish a running transition before measuring
-    if (isPhone()) { stateRef.current = 'fade'; return }
+    // Every screen size uses the simple fade. The Flip morph took cards out of the layout for ~1 s, so the grid
+    // collapsed and the CTA box below slid up over the cards while old cards flew around.
+    stateRef.current = 'fade'; return
     stateRef.current = Flip.getState(gridRef.current.querySelectorAll('.work-card'))
   }
 
