@@ -156,6 +156,7 @@ export default function Work() {
     const update = (m) => {
       const im = m.querySelector('.pv__img--card')
       if (!im) return
+      m.classList.toggle('is-loaded', im.complete && im.naturalWidth > 0)
       m.classList.toggle('has-mat', im.clientWidth > 0 && (im.clientWidth < m.clientWidth - 3 || im.clientHeight < m.clientHeight - 3))
     }
     const ro = new ResizeObserver((entries) => entries.forEach((e) => update(e.target.closest('.work-card__media') || e.target)))

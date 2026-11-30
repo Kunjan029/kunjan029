@@ -208,3 +208,14 @@
 /* One line under each thumbnail: what the project is */
 .work-card__line { font-size: var(--text-base); line-height: 1.45; color: var(--color-text); opacity: 0.88; max-width: 34rem; }
 @media (min-width: 640px) { .work-card--lead .work-card__line { grid-column: 1 / 9; grid-row: 3; } .work-card--lead .work-card__side { grid-row: 2 / span 2; } }
+
+/* Until a card image has loaded it has no size, so the card collapsed to a thin line (most visible after filtering).
+   Hold a placeholder frame with a soft shimmer until the artwork arrives. */
+.work-card__media.has-img:not(.is-loaded) { min-height: clamp(16rem, 42vw, 30rem); }
+.work-card__media.has-img:not(.is-loaded)::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.05) 50%, transparent 70%) 0 0 / 200% 100%;
+  animation: card-shimmer 1.4s linear infinite;
+}
+@keyframes card-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .work-card__media.has-img:not(.is-loaded)::after { animation: none; } }
