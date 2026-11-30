@@ -166,30 +166,31 @@ const RAW_PROJECTS = [
   // ---- Real work (migrated from the Framer portfolio). No clients, years or results are claimed. ----
   // Order = order on the page. E-commerce and product visuals lead: they get the most clicks and match the pitch.
   // `line` is the one-line "what it is" shown under each thumbnail.
-  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
+  // Top 6 (shown before "Show all work") = strongest pieces: e-commerce lead, then a mix of social, retouching and carousel.
+  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'ai-assisted', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
 
-  // SLOT: Amazon A+ content. Add your images (e.g. 'a-plus-1.jpg') to `images` and it goes live automatically.
   { id: 'amazon-a-plus', slot: true, title: 'Amazon A+ Content', line: 'Amazon A+ content for a skincare brand', category: 'e-commerce', method: 'non-ai', presentation: 'viewer', fit: 'contain', placeholderCount: 5, images: [] },
-
   {
     id: 'product-retouching', title: 'Product Retouching', line: 'Product photo retouching for e-commerce, before and after', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
     images: ['retouching-1.jpg', 'retouching-2.jpg', 'retouching-3.jpg', 'retouching-4.jpg', 'retouching-5.jpg'].map((f) => img(f)),
   },
   {
-    id: 'gitex', title: 'GITEX', line: 'Campaign creatives for the GITEX tech expo', category: 'advertising', method: 'ai-assisted', presentation: 'instagram', fit: 'contain',
-    images: ['gitex-1.webp', 'gitex-2.webp', 'gitex-3.webp', 'gitex-4.webp', 'gitex-5.webp', 'gitex-6.webp'].map((f) => img(f)),
-  },
-  {
     id: 'event-posters', title: 'Event Posters', line: 'Social media posters for events', category: 'social-media', method: 'ai-assisted',
     images: ['event-posters-1.webp', 'event-posters-2.webp', 'event-posters-3.webp'].map((f) => img(f)),
   },
-
+  { id: 'navratri', title: 'Navratri', line: 'Navratri festive post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-2.webp')] },
   {
     id: 'carousel', title: 'Stop Posting Every Day', line: '8-slide Instagram carousel on social media strategy', category: 'carousel', method: 'non-ai', fit: 'contain',
     tags: ['Instagram', 'Carousel'],
+    cover: img('carousel-posting-4.webp'), // strongest hook slide as the card image; the popup still starts at slide 1
     images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
   },
-
+  { id: 'republic-day', title: 'Republic Day', line: 'Republic Day social media post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-1.webp')] },
+  { id: 'new-year', title: 'New Year', line: 'New Year greeting post', category: 'social-media', method: 'non-ai', images: [img('festive-3.jpg')] },
+  {
+    id: 'gitex', title: 'GITEX', line: 'Campaign creatives for the GITEX tech expo', category: 'advertising', method: 'ai-assisted', presentation: 'instagram', fit: 'contain',
+    images: ['gitex-1.webp', 'gitex-2.webp', 'gitex-3.webp', 'gitex-4.webp', 'gitex-5.webp', 'gitex-6.webp'].map((f) => img(f)),
+  },
   {
     id: 'banners', title: 'Banners', line: 'Sale and promo banners with offers and coupon codes', category: 'advertising', method: 'non-ai', presentation: 'instagram', format: 'display-ad', fit: 'contain',
     images: ['banners-1.jpg', 'banners-2.jpg', 'banners-3.jpg'].map((f) => img(f)),
@@ -199,11 +200,8 @@ const RAW_PROJECTS = [
     id: 'photo-editing', title: 'Photo Editing', line: 'Photo editing and colour correction, before and after', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain',
     images: ['photo-editing-1.webp', 'photo-editing-2.webp', 'photo-editing-3.webp'].map((f) => img(f)),
   },
-  { id: 'republic-day', title: 'Republic Day', line: 'Republic Day social media post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-1.webp')] },
-  { id: 'navratri', title: 'Navratri', line: 'Navratri festive post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-2.webp')] },
   { id: 'ganesh-chaturthi', title: 'Ganesh Chaturthi', line: 'Ganesh Chaturthi festive social media post', category: 'social-media', method: 'non-ai', images: [img('festive-1.webp')] },
   { id: 'christmas', title: 'Christmas', line: 'Christmas festive social media post', category: 'social-media', method: 'non-ai', images: [img('festive-2.webp')] },
-  { id: 'new-year', title: 'New Year', line: 'New Year greeting post', category: 'social-media', method: 'non-ai', images: [img('festive-3.jpg')] },
   { id: 'independence-day', title: 'Independence Day', line: 'Independence Day social media post', category: 'social-media', method: 'non-ai', images: [img('festive-4.jpg')] },
   // ---- UI/UX (migrated from the Framer portfolio). Long pages: the card shows the top of the design, the popup scrolls the whole page ----
   {

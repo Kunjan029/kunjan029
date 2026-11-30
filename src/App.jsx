@@ -24,10 +24,10 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <WhyHire />
         <Work />
         <WorkCta />
         <Testimonials />
+        <WhyHire />
         <HowIWork />
         <Services />
         <About />

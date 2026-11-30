@@ -204,7 +204,7 @@ export default function Work() {
     <section id="work" className="work" ref={rootRef}>
       <Container>
         <div className="work__intro">
-          <p className="work__label">SELECTED WORK / 002</p>
+          <p className="work__label">SELECTED WORK / 001</p>
           <h2 className="work__title">
             <span className="line"><Reveal text="LESS TALK." accentDots /></span>
             <span className="line"><Reveal text="MORE GOOD DESIGN." accentDots custom={{ GOOD: <GoodWord /> }} /></span>
@@ -258,8 +258,8 @@ export default function Work() {
               <Fragment key={p.id}>
                 <article className={`work-card work-card--${role}${matches(p) ? '' : ' is-hidden'}`}>
                   <button type="button" className={`work-card__media${p.cover?.src && !p.tall ? ' has-img' : ''}${p.tall ? ' is-tall' : ''}`} onClick={() => setSelected(p)} aria-label={`Explore ${p.title}`} data-cursor data-cursor-label="VIEW">
-                    {p.cover?.src && <img className="work-card__bg" src={p.cover.src} alt="" aria-hidden="true" draggable={false} loading="lazy" decoding="async" />}
-                    <span className="work-card__fill"><ProjectVisual project={p} index={0} number={i + 1} /></span>
+                    {p.cover?.src && <img className="work-card__bg" src={p.cover.src} alt="" aria-hidden="true" draggable={false} loading={i < PREVIEW ? 'eager' : 'lazy'} decoding="async" />}
+                    <span className="work-card__fill"><ProjectVisual project={p} index={0} number={i + 1} eager={i < PREVIEW} /></span>
                     {!p.tall && !p.placeholder && <CardPeek project={p} />}
                     {role === 'lead' && <span className="work-card__flag">Featured Project</span>}
                     {p.slot && !p.images.length && <span className="work-card__flag">Slot: add images in projects.js</span>}
