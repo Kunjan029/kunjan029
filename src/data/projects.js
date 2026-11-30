@@ -73,6 +73,11 @@ export const METHODS = [
 // "How I solved it": a short, qualitative case study per project (problem / approach / outcome).
 // Design-rationale only: no clients, numbers or results are claimed. Edit freely.
 const STORIES = {
+  amazon: {
+    problem: 'On Amazon, shoppers decide from the image stack before they read a word, so every image has to answer one question: what it does, what is inside, and how to use it.',
+    approach: 'Planned the stack like a sales conversation: a clean main image, then one idea per infographic (benefits, key actives with percentages, texture, routine, how to apply). Kept one colour system and icon style per product so the whole listing reads as one family, and sized the text to stay readable on a phone.',
+    outcome: 'Listing sets that explain the product in a quick swipe and look consistent across the whole skincare range.',
+  },
   ecommerce: {
     problem: 'Online fashion and lifestyle stores need product posts that stop the scroll without every post looking like a different brand.',
     approach: 'Built one repeatable layout per brand: a clean product-first frame, a consistent type scale, and brand colours pulled from the product itself. Offers and prices sit in a fixed zone so shoppers always know where to look.',
@@ -163,28 +168,56 @@ const STORIES = {
 // Placeholder slots only: no real projects, clients or results are implied.
 // `placeholderCount` just shows how many image slots the gallery will have.
 const RAW_PROJECTS = [
-  // ---- Real work (migrated from the Framer portfolio). No clients, years or results are claimed. ----
-  // Order = order on the page. E-commerce and product visuals lead: they get the most clicks and match the pitch.
-  // `line` is the one-line "what it is" shown under each thumbnail.
-  // Top 6 (shown before "Show all work") = strongest pieces: e-commerce lead, then a mix of social, retouching and carousel.
-  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
-
-  { id: 'amazon-a-plus', slot: true, title: 'Amazon A+ Content', line: 'Amazon A+ content for a skincare brand', category: 'e-commerce', method: 'non-ai', presentation: 'viewer', fit: 'contain', placeholderCount: 5, images: [] },
+  // ---- Real work. Client names stay out of the copy. Order = order on the page. ----
+  // Top 6 (shown before "Show all work"): real Amazon listing work leads, mixed with social and carousel.
   {
-    id: 'product-retouching', title: 'Product Retouching', line: 'Product photo retouching for e-commerce, before and after', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
-    images: ['retouching-1.jpg', 'retouching-2.jpg', 'retouching-3.jpg', 'retouching-4.jpg', 'retouching-5.jpg'].map((f) => img(f)),
+    id: 'amazon-vitamin-c', title: 'Vitamin C Drop Gel', line: 'Vitamin C gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    tags: ['Amazon', 'Listing images', 'Skincare'],
+    cover: img('amz-vitc-2.webp'),
+    images: Array.from({ length: 10 }, (_, i) => img(`amz-vitc-${i + 1}.webp`)),
+  },
+  {
+    id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    tags: ['Amazon', 'Listing images', 'Skincare'],
+    cover: img('amz-acne-gel-2.webp'),
+    images: Array.from({ length: 11 }, (_, i) => img(`amz-acne-gel-${i + 1}.webp`)),
   },
   {
     id: 'event-posters', title: 'Event Posters', line: 'Social media posters for events', category: 'social-media', method: 'ai-assisted',
     images: ['event-posters-1.webp', 'event-posters-2.webp', 'event-posters-3.webp'].map((f) => img(f)),
   },
-  { id: 'navratri', title: 'Navratri', line: 'Navratri festive post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-2.webp')] },
+  {
+    id: 'amazon-pigment-cream', title: 'Pigment Corrector Cream', line: 'Brightening cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    tags: ['Amazon', 'Listing images', 'Skincare'],
+    cover: img('amz-pigment-2.webp'),
+    images: Array.from({ length: 9 }, (_, i) => img(`amz-pigment-${i + 1}.webp`)),
+  },
   {
     id: 'carousel', title: 'Stop Posting Every Day', line: '8-slide Instagram carousel on social media strategy', category: 'carousel', method: 'non-ai', fit: 'contain',
     tags: ['Instagram', 'Carousel'],
     cover: img('carousel-posting-4.webp'), // strongest hook slide as the card image; the popup still starts at slide 1
     images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
   },
+  { id: 'navratri', title: 'Navratri', line: 'Navratri festive post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-2.webp')] },
+  // ---- After "Show all work" ----
+  {
+    id: 'product-retouching', title: 'Product Retouching', line: 'Product photo retouching for e-commerce, before and after', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
+    images: ['retouching-1.jpg', 'retouching-2.jpg', 'retouching-3.jpg', 'retouching-4.jpg', 'retouching-5.jpg'].map((f) => img(f)),
+  },
+  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
+  {
+    id: 'amazon-kojithione', title: 'Kojithione-F Cream', line: 'Dark spot cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    tags: ['Amazon', 'Listing images', 'Skincare'],
+    cover: img('amz-kojithione-2.webp'),
+    images: Array.from({ length: 10 }, (_, i) => img(`amz-kojithione-${i + 1}.webp`)),
+  },
+  {
+    id: 'amazon-serum', title: 'Anti-Acne Serum', line: 'AHA serum: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'e-commerce', method: 'ai-assisted', fit: 'contain',
+    tags: ['Amazon', 'Listing images', 'Skincare'],
+    cover: img('amz-serum-4.webp'),
+    images: Array.from({ length: 7 }, (_, i) => img(`amz-serum-${i + 1}.webp`)),
+  },
+  { id: 'amazon-a-plus', slot: true, title: 'Amazon A+ Content', line: 'Amazon A+ content for a skincare brand', category: 'e-commerce', method: 'non-ai', presentation: 'viewer', fit: 'contain', placeholderCount: 5, images: [] },
   { id: 'republic-day', title: 'Republic Day', line: 'Republic Day social media post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-1.webp')] },
   { id: 'new-year', title: 'New Year', line: 'New Year greeting post', category: 'social-media', method: 'non-ai', images: [img('festive-3.jpg')] },
   {
@@ -268,7 +301,7 @@ function normalize(p) {
     focus: p.focus || 'center',
     tags: p.tags || [],
     tools: p.tools || [],
-    story: p.story || STORIES[p.id] || null,
+    story: p.story || STORIES[p.id] || (p.id.startsWith('amazon-') ? STORIES.amazon : null),
   }
 }
 

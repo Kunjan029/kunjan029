@@ -62,7 +62,7 @@ function Gallery({ project, onOpen }) {
   const [i, setI] = useState(0)
   const imgs = project.images
   return (
-    <div className="ec ec--gallery">
+    <div className="ec ec--gallery ec-gal">
       <ul className="ec-thumbs" role="list">
         {imgs.map((im, k) => (
           <li key={k}><button type="button" className={k === i ? 'is-on' : ''} onClick={() => setI(k)} aria-label={`Show image ${k + 1}`} aria-current={k === i}><img src={im.src} alt="" draggable={false} loading="lazy" /></button></li>
