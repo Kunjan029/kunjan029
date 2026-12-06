@@ -176,15 +176,15 @@
 .work-card__link svg, .work-card__pill svg { transition: transform 0.25s var(--ease-out); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .work-card__media { transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease; }
-  .work-card__media:hover { transform: translateY(-4px); border-color: rgb(198 255 77 / 0.55); box-shadow: 0 14px 30px -18px rgb(198 255 77 / 0.35); }
+  .work-card__media:hover { transform: translateY(-4px); border-color: rgb(255 107 61 / 0.55); box-shadow: 0 14px 30px -18px rgb(255 107 61 / 0.35); }
   .work-card__media:hover .work-card__fill { transform: scale(1.02); }
   .work-card__link:hover svg, .work-card__media:hover .work-card__pill svg { transform: translate(3px, -3px); }
 }
 @media (hover: hover) and (prefers-reduced-motion: reduce) {
   .work-card__media:hover .work-card__fill { transform: none; }
-  .work-card__media:hover { border-color: rgb(198 255 77 / 0.55); }
+  .work-card__media:hover { border-color: rgb(255 107 61 / 0.55); }
 }
-@media (hover: none) { .work-card__media:active { border-color: rgb(198 255 77 / 0.55); } }
+@media (hover: none) { .work-card__media:active { border-color: rgb(255 107 61 / 0.55); } }
 
 /* Blurred extension of the SAME artwork behind the foreground image (only where side areas would be empty) */
 .work-card__bg {
@@ -198,7 +198,7 @@
 
 /* NDA note: centred under the Show-all button as one compact group, readable grey */
 .work__nda { margin: var(--space-5) auto 0; max-width: 46rem; text-align: center; color: var(--color-text-muted); font-size: var(--text-sm, 0.9375rem); line-height: 1.6; }
-.work__nda a { color: var(--color-accent, #C6FF4D); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.work__nda a { color: var(--color-accent, #FF6B3D); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
 .work__more { display: flex; justify-content: center; margin-top: var(--space-7); }
 .work__morebtn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.6rem; font-size: var(--text-base, 1rem); }
