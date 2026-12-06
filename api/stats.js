@@ -261,8 +261,8 @@ h2 small{letter-spacing:0;text-transform:none;font-size:12px}
 
 <div class="grid kpis">
 ${kpi('Visitors · all time', num(total), '')}
-${kpi('Today', num(today), `${delta(today, yest)} vs yesterday`)}
-${kpi('Last 7 days', num(week), `${delta(week, prevWeek)} vs previous 7`)}
+${kpi('Today', num(today), 'visits today')}
+${kpi('Last 7 days', num(week), 'visits this week')}
 ${kpi('Clicks today', num(clicksToday), 'all tracked buttons')}
 <div class="kpi hot"><span>Returning visitors</span><b>${num(repeaters.length)}</b><small>of ${num(vis.length)} unique, came on 2+ days</small></div>
 <div class="kpi hot"><span>Resume downloads</span><b>${num(resume)}</b><small>all time</small></div>
