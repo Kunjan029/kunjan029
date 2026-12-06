@@ -1,5 +1,6 @@
 import Header from './components/layout/Header.jsx'
 import Hero from './components/sections/Hero.jsx'
+import ToolsStrip from './components/sections/ToolsStrip.jsx'
 import About from './components/sections/About.jsx'
 import Work from './components/sections/Work.jsx'
 import Services from './components/sections/Services.jsx'
@@ -24,6 +25,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <ToolsStrip />
         <Work />
         <WorkCta />
         <Testimonials />
