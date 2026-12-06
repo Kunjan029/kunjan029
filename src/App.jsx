@@ -28,8 +28,8 @@ export default function App() {
         <ToolsStrip />
         <Work />
         <WorkCta />
-        <Testimonials />
         <WhyHire />
+        <Testimonials />
         <HowIWork />
         <Services />
         <About />
