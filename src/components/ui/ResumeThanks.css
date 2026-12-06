@@ -1,21 +1,33 @@
-/* Bottom-left on desktop (the WhatsApp button sits bottom-right); above the sticky bar on phones */
+/* Centred on screen over a dimmed backdrop, above everything else on the page */
+.rthx-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 110; /* above the header (100) and the floating WhatsApp (90) */
+  background: rgb(0 0 0 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.rthx-bg.is-open { opacity: 1; pointer-events: auto; }
+
 .rthx {
   position: fixed;
-  z-index: 95; /* above the floating WhatsApp (90), below the header (100) */
-  left: calc(1.25rem + env(safe-area-inset-left, 0px));
-  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  width: min(22rem, calc(100vw - 2.5rem));
-  padding: 1.15rem 1.25rem 1.25rem;
+  z-index: 111;
+  left: 50%;
+  top: 50%;
+  width: min(24rem, calc(100vw - 2.5rem));
+  text-align: center;
+  padding: 1.75rem 1.5rem 1.5rem;
   border-radius: var(--radius-lg, 1rem);
   border: 1px solid rgb(198 255 77 / 0.35);
   background: var(--color-card);
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
   opacity: 0;
-  transform: translateY(14px) scale(0.98);
+  transform: translate(-50%, calc(-50% + 14px)) scale(0.96);
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
 }
-.rthx.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.rthx.is-open { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
 
 .rthx__close {
   position: absolute;
@@ -41,7 +53,7 @@
 }
 .rthx__title {
   margin: 0 0 0.35rem;
-  padding-right: 1.5rem;
+  padding-inline: 1.5rem;
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 700;
@@ -56,12 +68,5 @@
 }
 .rthx__cta { gap: 0.5rem; }
 
-@media (max-width: 767px) {
-  .rthx {
-    left: 1rem;
-    right: 1rem;
-    width: auto;
-    bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); /* clears the sticky WhatsApp bar */
-  }
-}
-@media (prefers-reduced-motion: reduce) { .rthx { transition: opacity 0.2s ease; transform: none; } }
+.rthx__cta { margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) { .rthx { transition: opacity 0.2s ease; transform: translate(-50%, -50%); } }

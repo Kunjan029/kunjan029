@@ -45,6 +45,9 @@ export default function ResumeThanks() {
 
   if (!href) return null
   return (
+    <>
+    {/* Dimmed backdrop: a click anywhere outside the card closes it */}
+    <div className={`rthx-bg${open ? ' is-open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
     <aside
       className={`rthx${open ? ' is-open' : ''}`}
       inert={!open}
@@ -63,5 +66,6 @@ export default function ResumeThanks() {
         <WhatsAppIcon size={18} /> Let’s talk on WhatsApp
       </Button>
     </aside>
+    </>
   )
 }
