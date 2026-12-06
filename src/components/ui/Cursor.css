@@ -1,4 +1,29 @@
-/* Lives in the top layer (popover) so it also shows above the project modal. Never intercepts input. */
+/* ---------- Blend circle (directly in <body>, inverts what is under it) ---------- */
+.cursor-blend {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 2147483000;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+  transform: translate3d(-200px, -200px, 0) scale(0.1);
+}
+.cursor-blend.is-visible { opacity: 1; }
+.cursor-blend.is-muted,
+.cursor-blend[data-mode='text'],
+.cursor-blend[data-mode='label'] { opacity: 0; }
+
+/* The system arrow is hidden only while the custom cursor is active (class set from JS) */
+html.cc, html.cc * { cursor: none !important; }
+
+/* ---------- Top layer: label disc + selection frame (also above the project modal) ---------- */
 .cursor-layer {
   position: fixed;
   inset: auto;
@@ -18,6 +43,44 @@
 }
 .cursor-layer[data-box-tone='light'] { --sel: var(--color-on-accent); --sel-ink: var(--color-accent); }
 
+/* Lime "VIEW" disc on work cards */
+.cursor-disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.cursor-disc::before {
+  content: '';
+  position: absolute;
+  left: -46px;
+  top: -46px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-out);
+}
+.cursor-disc__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(0.6) rotate(-12deg);
+  opacity: 0;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-on-accent);
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.45s var(--ease-out);
+}
+.cursor-layer.is-visible[data-mode='label'] .cursor-disc::before { transform: scale(1); }
+.cursor-layer.is-visible[data-mode='label'] .cursor-disc__label { opacity: 1; transform: translate(-50%, -50%); transition-delay: 0.08s; }
+.cursor-layer.is-down[data-mode='label'] .cursor-disc::before { transform: scale(0.88); }
+
 /* ---------- Selection box ---------- */
 .sel {
   position: absolute;
@@ -36,7 +99,7 @@
   will-change: transform, width, height;
 }
 .sel.no-anim { transition: opacity 0.18s ease; }
-.cursor-layer.is-visible.is-selecting .sel { opacity: 1; }
+.cursor-layer.is-visible.is-framing .sel { opacity: 1; }
 .cursor-layer.is-down .sel { border-width: 1.5px; }
 
 /* Corner handles */
@@ -69,6 +132,6 @@
   transform: translate(-50%, -3px);
   transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
 }
-.cursor-layer.is-selecting .sel__size { opacity: 0.9; transform: translate(-50%, 0); transition-delay: 0.12s; }
+.cursor-layer.is-framing .sel__size { opacity: 0.9; transform: translate(-50%, 0); transition-delay: 0.12s; }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-layer { display: none !important; } }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-layer, .cursor-blend { display: none !important; } }

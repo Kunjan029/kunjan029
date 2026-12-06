@@ -1,14 +1,22 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import './Cursor.css'
 
-// Quiet design-tool touch: the system cursor stays as it is, and a Figma-style selection box
-// (thin frame, corner handles, W × H tag) snaps around whatever is clickable.
-const TARGETS = '[data-cursor-label], a[href], button, [role="button"], summary, label[for], select, [data-cursor]'
-const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea'
+// Blend cursor: a circle that inverts whatever it passes over (mix-blend-mode: difference).
+//   default   -> small inverting dot that trails the pointer and stretches with speed
+//   headings  -> grows into a big lens that inverts the type underneath
+//   [data-cursor-label] (work cards) -> solid lime disc with the label ("VIEW")
+//   other clickables -> shrinks to a point + Figma-style selection frame with W × H
+// Text fields and open dialogs get the normal system cursor back.
+const LABELLED = '[data-cursor-label]'
+const CLICKABLE = 'a[href], button, [role="button"], summary, label[for], select, [data-cursor]'
+const LENS = 'h1, h2, [data-cursor-lens]'
+const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, [contenteditable="true"]'
 const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype
-const PAD = 6 // breathing room between the element and its selection box
+const PAD = 6
+const BASE = 120 // px: the blend circle's real size; it is scaled down for each mode
+const SCALE = { dot: 14 / BASE, lens: 1, point: 6 / BASE, label: 0, text: 0 }
 
-// Is the surface light? (lime, peach, off-white...) Then the overlays flip to near-black so they stay visible.
 const toneCache = new WeakMap()
 function isLight(el) {
   for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
@@ -22,12 +30,14 @@ function isLight(el) {
     toneCache.set(n, light)
     return light
   }
-  return false // page background is dark
+  return false
 }
 
-// Desktop with a fine pointer and motion allowed only. Touch screens keep the normal behaviour.
 export default function Cursor() {
+  const blendRef = useRef(null)
   const layerRef = useRef(null)
+  const discRef = useRef(null)
+  const labelRef = useRef(null)
   const boxRef = useRef(null)
   const sizeRef = useRef(null)
 
@@ -37,11 +47,14 @@ export default function Cursor() {
 
     const setup = () => {
       const root = document.documentElement
+      const blend = blendRef.current
       const layer = layerRef.current
+      const disc = discRef.current
+      const labelEl = labelRef.current
       const box = boxRef.current
       const size = sizeRef.current
 
-      // Lives in the top layer so it stays visible above the project modal (a native <dialog>)
+      // Labels and frames live in the top layer so they also show above the project modal
       const promote = () => {
         if (!supportsPopover) return
         try { layer.hidePopover() } catch { /* not open yet */ }
@@ -49,92 +62,162 @@ export default function Cursor() {
       }
       promote()
 
-      let px = 0
-      let py = 0
-      let target = null
+      let mx = -200, my = -200 // pointer
+      let x = mx, y = my // trailing position
+      let s = SCALE.dot // current scale
+      let mode = 'dot'
+      let visible = false
+      let pressed = false
+      let dialogOpen = false
+      let frameEl = null
       let raf = 0
 
-      // Keep the box glued to the target while the page scrolls or the element animates
-      const place = () => {
-        raf = 0
-        if (!target || !target.isConnected) { select(null); return }
-        const r = target.getBoundingClientRect()
+      const setMode = (m) => {
+        mode = m
+        layer.dataset.mode = m
+        blend.dataset.mode = m
+      }
+
+      const frame = (t) => {
+        if (t === frameEl) return
+        frameEl = t
+        if (!t) { layer.classList.remove('is-framing'); return }
+        layer.dataset.boxTone = t.parentElement && isLight(t.parentElement) ? 'light' : 'dark'
+        const fresh = !layer.classList.contains('is-framing')
+        if (fresh) box.classList.add('no-anim')
+        placeFrame()
+        if (fresh) { void box.offsetWidth; box.classList.remove('no-anim') }
+        layer.classList.add('is-framing')
+      }
+      const placeFrame = () => {
+        if (!frameEl || !frameEl.isConnected) return
+        const r = frameEl.getBoundingClientRect()
         box.style.transform = `translate3d(${r.left - PAD}px, ${r.top - PAD}px, 0)`
         box.style.width = `${r.width + PAD * 2}px`
         box.style.height = `${r.height + PAD * 2}px`
         size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`
       }
-      const schedule = () => { if (!raf && target) raf = requestAnimationFrame(place) }
 
-      const select = (t) => {
-        if (t === target) return
-        target = t
-        if (!t) {
-          layer.classList.remove('is-selecting')
-          return
+      const read = (el) => {
+        if (!el || dialogOpen) { frame(null); return 'text' }
+        if (el.closest(TEXT_FIELD)) { frame(null); return 'text' }
+        const lab = el.closest(LABELLED)
+        if (lab) {
+          frame(null)
+          labelEl.textContent = lab.getAttribute('data-cursor-label')
+          return 'label'
         }
-        // Huge surfaces (full sections) would just frame the screen: skip them
-        const r = t.getBoundingClientRect()
-        if (r.width > window.innerWidth * 0.9 && r.height > window.innerHeight * 0.6) { target = null; return }
-        // The box sits just outside the element, so its colour follows the surface around it
-        layer.dataset.boxTone = t.parentElement && isLight(t.parentElement) ? 'light' : 'dark'
-        const fresh = !layer.classList.contains('is-selecting')
-        if (fresh) box.classList.add('no-anim') // first box appears in place instead of flying in from the last one
-        place()
-        if (fresh) { void box.offsetWidth; box.classList.remove('no-anim') }
-        layer.classList.add('is-selecting')
+        const c = el.closest(CLICKABLE)
+        if (c && !c.matches(':disabled, [aria-disabled="true"]')) {
+          const r = c.getBoundingClientRect()
+          // Very large clickable surfaces would just frame the screen: treat them as a lens instead
+          if (r.width > window.innerWidth * 0.9 && r.height > window.innerHeight * 0.6) { frame(null); return 'lens' }
+          frame(c)
+          return 'point'
+        }
+        frame(null)
+        if (el.closest(LENS)) return 'lens'
+        return 'dot'
       }
+
+      const syncSystemCursor = () => {
+        root.classList.toggle('cc', visible && !dialogOpen && mode !== 'text')
+      }
+
+      const tick = () => {
+        // Trail: the big lens floats a little more, the dot stays snappy
+        const k = mode === 'lens' ? 0.14 : 0.24
+        const dx = mx - x
+        const dy = my - y
+        x += dx * k
+        y += dy * k
+        const target = (pressed ? 0.8 : 1) * SCALE[mode]
+        s += (target - s) * 0.16
+
+        // Speed stretch: gently elongate along the direction of travel
+        const v = Math.min(Math.hypot(dx, dy) / 60, 1)
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI
+        const sx = s * (1 + v * 0.35)
+        const sy = s * (1 - v * 0.2)
+        blend.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(${sx}, ${sy})`
+        disc.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
+        if (frameEl) placeFrame()
+        raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
 
       const onMove = (e) => {
         if (e.pointerType === 'touch') return
-        px = e.clientX
-        py = e.clientY
-        layer.classList.add('is-visible')
-        const t = e.target.closest?.(TARGETS) ?? null
-        select(t && !t.matches(':disabled, [aria-disabled="true"], ' + TEXT_FIELD) ? t : null)
+        mx = e.clientX
+        my = e.clientY
+        if (!visible) {
+          visible = true
+          x = mx; y = my
+          blend.classList.add('is-visible')
+          layer.classList.add('is-visible')
+        }
+        const m = read(e.target)
+        if (m !== mode) setMode(m)
+        syncSystemCursor()
       }
-      const onLeave = () => { layer.classList.remove('is-visible'); select(null) }
+      const onLeave = () => {
+        visible = false
+        blend.classList.remove('is-visible')
+        layer.classList.remove('is-visible')
+        frame(null)
+        syncSystemCursor()
+      }
+      const onDown = (e) => { if (e.pointerType !== 'touch') { pressed = true; layer.classList.add('is-down') } }
+      const onUp = () => { pressed = false; layer.classList.remove('is-down') }
 
+      let sraf = 0
       const onScroll = () => {
-        if (!layer.classList.contains('is-visible')) return
-        // The element under a still pointer changes while scrolling
-        const under = document.elementFromPoint(px, py)
-        const t = under?.closest?.(TARGETS) ?? null
-        select(t)
-        schedule()
+        if (sraf || !visible) return
+        sraf = requestAnimationFrame(() => {
+          sraf = 0
+          const m = read(document.elementFromPoint(mx, my))
+          if (m !== mode) setMode(m)
+          syncSystemCursor()
+        })
       }
 
-      // Click: the selection box gives a quick "pressed" pulse
-      const onDown = (e) => { if (e.pointerType !== 'touch') layer.classList.add('is-down') }
-      const onUp = () => layer.classList.remove('is-down')
+      // Keyboard users: step aside until the mouse moves again
+      const onKey = (e) => { if (e.key === 'Tab') onLeave() }
 
-      // Keyboard users: hide the overlays until the mouse moves again
-      const onKey = (e) => { if (e.key === 'Tab') { layer.classList.remove('is-visible'); select(null) } }
-
+      // Inside the project modal the blend circle would sit underneath it: use the system cursor there
+      const checkDialogs = () => {
+        dialogOpen = !!document.querySelector('dialog[open]')
+        blend.classList.toggle('is-muted', dialogOpen)
+        syncSystemCursor()
+      }
       const obs = new MutationObserver((list) => {
-        if (list.some((m) => m.target.matches?.('dialog[open]'))) promote()
+        if (list.some((m) => m.target.matches?.('dialog'))) { promote(); checkDialogs() }
       })
       obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] })
+      checkDialogs()
 
       window.addEventListener('pointermove', onMove, { passive: true })
       window.addEventListener('pointerdown', onDown, { passive: true })
       window.addEventListener('pointerup', onUp, { passive: true })
+      window.addEventListener('pointercancel', onUp, { passive: true })
       window.addEventListener('scroll', onScroll, { passive: true })
-      window.addEventListener('resize', schedule, { passive: true })
       window.addEventListener('keydown', onKey)
       root.addEventListener('pointerleave', onLeave)
 
       return () => {
         obs.disconnect()
         cancelAnimationFrame(raf)
+        cancelAnimationFrame(sraf)
         window.removeEventListener('pointermove', onMove)
         window.removeEventListener('pointerdown', onDown)
         window.removeEventListener('pointerup', onUp)
+        window.removeEventListener('pointercancel', onUp)
         window.removeEventListener('scroll', onScroll)
-        window.removeEventListener('resize', schedule)
         window.removeEventListener('keydown', onKey)
         root.removeEventListener('pointerleave', onLeave)
-        layer.classList.remove('is-visible', 'is-selecting', 'is-down')
+        root.classList.remove('cc')
+        blend.classList.remove('is-visible', 'is-muted')
+        layer.classList.remove('is-visible', 'is-framing', 'is-down')
         if (supportsPopover) { try { layer.hidePopover() } catch { /* already closed */ } }
       }
     }
@@ -148,15 +231,21 @@ export default function Cursor() {
     return () => { mq.removeEventListener('change', apply); teardown?.() }
   }, [])
 
-  return (
-    <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-box-tone="dark">
-      <div ref={boxRef} className="sel">
-        <i className="sel__h sel__h--tl" />
-        <i className="sel__h sel__h--tr" />
-        <i className="sel__h sel__h--bl" />
-        <i className="sel__h sel__h--br" />
-        <span ref={sizeRef} className="sel__size" />
+  return createPortal(
+    <>
+      {/* Sits directly in <body> so the difference blend reaches the page underneath */}
+      <span ref={blendRef} className="cursor-blend" aria-hidden="true" data-mode="dot" />
+      <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-mode="dot" data-box-tone="dark">
+        <span ref={discRef} className="cursor-disc"><span ref={labelRef} className="cursor-disc__label" /></span>
+        <div ref={boxRef} className="sel">
+          <i className="sel__h sel__h--tl" />
+          <i className="sel__h sel__h--tr" />
+          <i className="sel__h sel__h--bl" />
+          <i className="sel__h sel__h--br" />
+          <span ref={sizeRef} className="sel__size" />
+        </div>
       </div>
-    </div>
+    </>,
+    document.body,
   )
 }
