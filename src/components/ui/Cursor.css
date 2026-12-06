@@ -1,17 +1,4 @@
-/* ---------- Brush canvas: full screen, never intercepts input ---------- */
-.cursor-paint {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: calc(var(--z-overlay) - 1);
-}
-
-/* The system arrow is hidden only while the custom cursor is active (class set from JS) */
-html.cc, html.cc * { cursor: none !important; }
-
-/* ---------- Top layer: dot + VIEW disc (also above the project modal) ---------- */
+/* Lives in the top layer (popover) so it also shows above the project modal. Never intercepts input. */
 .cursor-layer {
   position: fixed;
   inset: auto;
@@ -26,75 +13,97 @@ html.cc, html.cc * { cursor: none !important; }
   overflow: visible;
   pointer-events: none;
   z-index: var(--z-overlay);
+  --sel: var(--color-accent);
+  --sel-ink: var(--color-on-accent);
 }
+.cursor-layer[data-box-tone='light'] { --sel: var(--color-on-accent); --sel-ink: var(--color-accent); }
 
-/* Brush tip */
-.cursor-dot {
+/* ---------- Pointer icons (real system cursors, so zero lag) ---------- */
+/* Pen tool: lime nib, dark outline. Hotspot = nib tip */
+html.dc,
+html.dc * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-45 16 16)' stroke='%230B0B0D' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M16 2 L23.5 15.5 L20.5 18 H11.5 L8.5 15.5 Z' fill='%23C6FF4D'/%3E%3Crect x='11' y='18.5' width='10' height='5' rx='1' fill='%23C6FF4D'/%3E%3Cpath d='M16 2 V10.5' fill='none'/%3E%3Ccircle cx='16' cy='12.3' r='1.8' fill='%230B0B0D' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 6 6, crosshair !important;
+}
+/* Selection (V) arrow while something is selected */
+html.dc.dc-select,
+html.dc.dc-select * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 V20 L8.6 15.6 L11.7 22.4 L14.6 21.1 L11.6 14.5 H17.8 Z' fill='%23C6FF4D' stroke='%230B0B0D' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer !important;
+}
+html.dc input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']),
+html.dc textarea { cursor: text !important; }
+
+/* ---------- Live coordinates ---------- */
+.coords {
   position: absolute;
   top: 0;
   left: 0;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgb(11 11 13 / 0.78);
+  border: 1px solid rgb(198 255 77 / 0.25);
+  color: var(--color-accent);
+  font: 600 10px/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  white-space: pre;
+  opacity: 0;
+  transition: opacity 0.2s ease;
   will-change: transform;
 }
-.cursor-dot::before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: -5px;
-  width: 10px;
-  height: 10px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background: var(--color-accent);
-  border: 1.5px solid var(--color-accent);
-  opacity: 0;
-  transition: transform 0.3s var(--ease-out), opacity 0.2s ease, background-color 0.2s ease;
+.cursor-layer.is-visible .coords { opacity: 1; }
+.cursor-layer.is-selecting .coords { opacity: 0; }
+.cursor-layer[data-tone='light'] .coords {
+  background: rgb(11 11 13 / 0.9);
+  border-color: rgb(11 11 13 / 0.9);
 }
-.cursor-layer.is-visible .cursor-dot::before { opacity: 1; }
-/* Over something clickable the tip opens into a ring */
-.cursor-layer[data-mode='hover'] .cursor-dot::before { transform: scale(3.4); background-color: rgb(198 255 77 / 0.12); border-width: 0.5px; }
-.cursor-layer.is-down .cursor-dot::before { transform: scale(0.7); }
-.cursor-layer[data-mode='hover'].is-down .cursor-dot::before { transform: scale(2.8); }
-.cursor-layer[data-mode='label'] .cursor-dot::before,
-.cursor-layer[data-mode='text'] .cursor-dot::before { opacity: 0; }
 
-/* Lime "VIEW" disc on work cards */
-.cursor-disc {
+/* ---------- Selection box ---------- */
+.sel {
   position: absolute;
   top: 0;
   left: 0;
-  will-change: transform;
-}
-.cursor-disc::before {
-  content: '';
-  position: absolute;
-  left: -46px;
-  top: -46px;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
-  transform: scale(0);
-  transition: transform 0.45s var(--ease-out);
-}
-.cursor-disc__label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(-50%, -50%) scale(0.6) rotate(-12deg);
+  width: 0;
+  height: 0;
+  border: 1.5px solid var(--sel);
   opacity: 0;
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--color-on-accent);
+  transition:
+    transform 0.32s var(--ease-out),
+    width 0.32s var(--ease-out),
+    height 0.32s var(--ease-out),
+    opacity 0.18s ease,
+    border-color 0.2s ease;
+  will-change: transform, width, height;
+}
+.sel.no-anim { transition: opacity 0.18s ease; }
+.cursor-layer.is-visible.is-selecting .sel { opacity: 1; }
+.cursor-layer.is-down .sel { border-width: 2.5px; }
+
+/* Corner handles */
+.sel__h {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--sel);
+}
+.cursor-layer[data-box-tone='light'] .sel__h { background: #fff; }
+.sel__h--tl { top: -4.5px; left: -4.5px; }
+.sel__h--tr { top: -4.5px; right: -4.5px; }
+.sel__h--bl { bottom: -4.5px; left: -4.5px; }
+.sel__h--br { bottom: -4.5px; right: -4.5px; }
+
+/* W × H tag under the box */
+.sel__size {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: var(--sel);
+  color: var(--sel-ink);
+  font: 700 10px/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
   white-space: nowrap;
-  transition: opacity 0.2s ease, transform 0.45s var(--ease-out);
 }
-.cursor-layer.is-visible[data-mode='label'] .cursor-disc::before { transform: scale(1); }
-.cursor-layer.is-visible[data-mode='label'] .cursor-disc__label { opacity: 1; transform: translate(-50%, -50%); transition-delay: 0.08s; }
-.cursor-layer.is-down[data-mode='label'] .cursor-disc::before { transform: scale(0.88); }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .cursor-layer, .cursor-paint { display: none !important; }
-}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-layer { display: none !important; } }

@@ -1,25 +1,36 @@
 import { useEffect, useRef } from 'react'
-import { createPortal } from 'react-dom'
 import './Cursor.css'
 
-// Paint-brush cursor: a lime dot that leaves a fading brush stroke behind it.
-// The stroke is thick when the mouse moves slowly and thins out at speed, like a real brush.
-//   clickables -> the dot opens into a small ring
-//   [data-cursor-label] (work cards) -> lime disc with the label ("VIEW")
-// Text fields and the project modal get the normal system cursor back.
-const LABELLED = '[data-cursor-label]'
-const CLICKABLE = 'a[href], button, [role="button"], summary, label[for], select, [data-cursor]'
-const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, [contenteditable="true"]'
+// Design-tool cursor: a pen-tool pointer with live X/Y coordinates, and a Figma-style
+// selection box (corner handles + W × H tag) that snaps around whatever is clickable.
+const TARGETS = '[data-cursor-label], a[href], button, [role="button"], summary, label[for], select, [data-cursor]'
+const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea'
 const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype
-const LIFE = 1200 // ms the canvas keeps fading after the last stroke
-const ACCENT = '198, 255, 77'
+const PAD = 6 // breathing room between the element and its selection box
 
+// Is the surface light? (lime, peach, off-white...) Then the overlays flip to near-black so they stay visible.
+const toneCache = new WeakMap()
+function isLight(el) {
+  for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+    if (toneCache.has(n)) return toneCache.get(n)
+    const m = getComputedStyle(n).backgroundColor.match(/rgba?\(([^)]+)\)/)
+    if (!m) continue
+    const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number)
+    if (a < 0.6) continue
+    const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
+    const light = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.4
+    toneCache.set(n, light)
+    return light
+  }
+  return false // page background is dark
+}
+
+// Desktop with a fine pointer and motion allowed only. Touch screens keep the normal behaviour.
 export default function Cursor() {
-  const canvasRef = useRef(null)
   const layerRef = useRef(null)
-  const dotRef = useRef(null)
-  const discRef = useRef(null)
-  const labelRef = useRef(null)
+  const coordsRef = useRef(null)
+  const boxRef = useRef(null)
+  const sizeRef = useRef(null)
 
   useEffect(() => {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
@@ -27,166 +38,113 @@ export default function Cursor() {
 
     const setup = () => {
       const root = document.documentElement
-      const canvas = canvasRef.current
-      const ctx = canvas.getContext('2d')
       const layer = layerRef.current
-      const dot = dotRef.current
-      const disc = discRef.current
-      const labelEl = labelRef.current
+      const coords = coordsRef.current
+      const box = boxRef.current
+      const size = sizeRef.current
 
-      // Dot and label live in the top layer so they also show above the project modal
+      // Lives in the top layer so it stays visible above the project modal (a native <dialog>)
       const promote = () => {
         if (!supportsPopover) return
         try { layer.hidePopover() } catch { /* not open yet */ }
         try { layer.showPopover() } catch { /* unsupported */ }
       }
       promote()
+      root.classList.add('dc')
 
-      let last = null // previous brush point
-      let lastPaint = 0
-      let dpr = 1
-      const resize = () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2)
-        canvas.width = Math.round(window.innerWidth * dpr)
-        canvas.height = Math.round(window.innerHeight * dpr)
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-        last = null
-      }
-      resize()
-
-      let mx = -200, my = -200
-      let dx = mx, dy = my // disc trails slightly behind
-      let visible = false
-      let mode = ''
-      let dialogOpen = false
+      let px = 0
+      let py = 0
+      let target = null
       let raf = 0
 
-      // Each new segment is painted solid; the whole canvas then fades a little every frame.
-      // Painting solid (not semi-transparent) keeps the stroke smooth where segments overlap.
-      const paint = (x, y) => {
-        const now = performance.now()
-        if (last && now - last.t < 120) {
-          const speed = Math.hypot(x - last.x, y - last.y)
-          ctx.strokeStyle = `rgb(${ACCENT})`
-          ctx.lineWidth = Math.max(2.5, 14 - speed * 0.35)
-          ctx.lineCap = 'round'
-          ctx.lineJoin = 'round'
-          ctx.beginPath()
-          ctx.moveTo(last.x, last.y)
-          ctx.lineTo(x, y)
-          ctx.stroke()
-          lastPaint = now
-        }
-        last = { x, y, t: now }
-      }
-
-      const draw = () => {
+      // Keep the box glued to the target while the page scrolls or the element animates
+      const place = () => {
         raf = 0
-        const now = performance.now()
-        if (now - lastPaint < LIFE) {
-          ctx.globalCompositeOperation = 'destination-out'
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.08)'
-          ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
-          ctx.globalCompositeOperation = 'source-over'
-        } else if (lastPaint) {
-          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
-          lastPaint = 0
-        }
-        dx += (mx - dx) * 0.25
-        dy += (my - dy) * 0.25
-        disc.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
-        // Keep animating only while there is paint on screen or the disc is still catching up
-        if (lastPaint || Math.hypot(mx - dx, my - dy) > 0.5) raf = requestAnimationFrame(draw)
+        if (!target || !target.isConnected) { select(null); return }
+        const r = target.getBoundingClientRect()
+        box.style.transform = `translate3d(${r.left - PAD}px, ${r.top - PAD}px, 0)`
+        box.style.width = `${r.width + PAD * 2}px`
+        box.style.height = `${r.height + PAD * 2}px`
+        size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`
       }
-      const kick = () => { if (!raf) raf = requestAnimationFrame(draw) }
+      const schedule = () => { if (!raf && target) raf = requestAnimationFrame(place) }
 
-      const setMode = (m) => {
-        if (m === mode) return
-        mode = m
-        layer.dataset.mode = m
+      const select = (t) => {
+        if (t === target) return
+        target = t
+        if (!t) {
+          layer.classList.remove('is-selecting')
+          root.classList.remove('dc-select')
+          return
+        }
+        // Huge surfaces (full sections) would just frame the screen: skip them
+        const r = t.getBoundingClientRect()
+        if (r.width > window.innerWidth * 0.9 && r.height > window.innerHeight * 0.6) { target = null; return }
+        // The box sits just outside the element, so its colour follows the surface around it
+        layer.dataset.boxTone = t.parentElement && isLight(t.parentElement) ? 'light' : 'dark'
+        const fresh = !layer.classList.contains('is-selecting')
+        if (fresh) box.classList.add('no-anim') // first box appears in place instead of flying in from the last one
+        place()
+        if (fresh) { void box.offsetWidth; box.classList.remove('no-anim') }
+        layer.classList.add('is-selecting')
+        root.classList.add('dc-select')
       }
-      const read = (el) => {
-        if (!el || dialogOpen || el.closest(TEXT_FIELD)) return 'text'
-        const lab = el.closest(LABELLED)
-        if (lab) { labelEl.textContent = lab.getAttribute('data-cursor-label'); return 'label' }
-        const c = el.closest(CLICKABLE)
-        if (c && !c.matches(':disabled, [aria-disabled="true"]')) return 'hover'
-        return ''
-      }
-      const syncSystemCursor = () => root.classList.toggle('cc', visible && !dialogOpen && mode !== 'text')
 
       const onMove = (e) => {
         if (e.pointerType === 'touch') return
-        mx = e.clientX
-        my = e.clientY
-        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`
-        if (!visible) {
-          visible = true
-          dx = mx; dy = my
-          layer.classList.add('is-visible')
-        }
-        setMode(read(e.target))
-        // Paint only on the open page, not inside the modal or a text field
-        if (!dialogOpen && mode !== 'text') paint(mx, my)
-        else last = null
-        syncSystemCursor()
-        kick()
+        px = e.clientX
+        py = e.clientY
+        coords.style.transform = `translate3d(${px + 18}px, ${py + 20}px, 0)`
+        coords.textContent = `X ${Math.round(px + window.scrollX)}  Y ${Math.round(py + window.scrollY)}`
+        layer.classList.add('is-visible')
+        layer.dataset.tone = isLight(e.target) ? 'light' : 'dark'
+        const t = e.target.closest?.(TARGETS) ?? null
+        select(t && !t.matches(':disabled, [aria-disabled="true"], ' + TEXT_FIELD) ? t : null)
       }
-      const onLeave = () => {
-        visible = false
-        last = null
-        layer.classList.remove('is-visible')
-        syncSystemCursor()
+      const onLeave = () => { layer.classList.remove('is-visible'); select(null) }
+
+      const onScroll = () => {
+        if (!layer.classList.contains('is-visible')) return
+        coords.textContent = `X ${Math.round(px + window.scrollX)}  Y ${Math.round(py + window.scrollY)}`
+        // The element under a still pointer changes while scrolling
+        const under = document.elementFromPoint(px, py)
+        const t = under?.closest?.(TARGETS) ?? null
+        select(t)
+        schedule()
       }
+
+      // Click: the selection box gives a quick "pressed" pulse
       const onDown = (e) => { if (e.pointerType !== 'touch') layer.classList.add('is-down') }
       const onUp = () => layer.classList.remove('is-down')
 
-      let sraf = 0
-      const onScroll = () => {
-        if (sraf || !visible) return
-        sraf = requestAnimationFrame(() => {
-          sraf = 0
-          setMode(read(document.elementFromPoint(mx, my)))
-          syncSystemCursor()
-        })
-      }
-      const onKey = (e) => { if (e.key === 'Tab') onLeave() }
+      // Keyboard users: hide the overlays until the mouse moves again
+      const onKey = (e) => { if (e.key === 'Tab') { layer.classList.remove('is-visible'); select(null) } }
 
-      const checkDialogs = () => {
-        dialogOpen = !!document.querySelector('dialog[open]')
-        if (dialogOpen) { last = null; lastPaint = 0; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight) }
-        syncSystemCursor()
-      }
       const obs = new MutationObserver((list) => {
-        if (list.some((m) => m.target.matches?.('dialog'))) { promote(); checkDialogs() }
+        if (list.some((m) => m.target.matches?.('dialog[open]'))) promote()
       })
       obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] })
-      checkDialogs()
 
       window.addEventListener('pointermove', onMove, { passive: true })
       window.addEventListener('pointerdown', onDown, { passive: true })
       window.addEventListener('pointerup', onUp, { passive: true })
-      window.addEventListener('pointercancel', onUp, { passive: true })
       window.addEventListener('scroll', onScroll, { passive: true })
-      window.addEventListener('resize', resize, { passive: true })
+      window.addEventListener('resize', schedule, { passive: true })
       window.addEventListener('keydown', onKey)
       root.addEventListener('pointerleave', onLeave)
 
       return () => {
         obs.disconnect()
         cancelAnimationFrame(raf)
-        cancelAnimationFrame(sraf)
         window.removeEventListener('pointermove', onMove)
         window.removeEventListener('pointerdown', onDown)
         window.removeEventListener('pointerup', onUp)
-        window.removeEventListener('pointercancel', onUp)
         window.removeEventListener('scroll', onScroll)
-        window.removeEventListener('resize', resize)
+        window.removeEventListener('resize', schedule)
         window.removeEventListener('keydown', onKey)
         root.removeEventListener('pointerleave', onLeave)
-        root.classList.remove('cc')
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
-        layer.classList.remove('is-visible', 'is-down')
+        root.classList.remove('dc', 'dc-select')
+        layer.classList.remove('is-visible', 'is-selecting', 'is-down')
         if (supportsPopover) { try { layer.hidePopover() } catch { /* already closed */ } }
       }
     }
@@ -200,14 +158,16 @@ export default function Cursor() {
     return () => { mq.removeEventListener('change', apply); teardown?.() }
   }, [])
 
-  return createPortal(
-    <>
-      <canvas ref={canvasRef} className="cursor-paint" aria-hidden="true" />
-      <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-mode="">
-        <span ref={discRef} className="cursor-disc"><span ref={labelRef} className="cursor-disc__label" /></span>
-        <span ref={dotRef} className="cursor-dot" />
+  return (
+    <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-tone="dark" data-box-tone="dark">
+      <div ref={boxRef} className="sel">
+        <i className="sel__h sel__h--tl" />
+        <i className="sel__h sel__h--tr" />
+        <i className="sel__h sel__h--bl" />
+        <i className="sel__h sel__h--br" />
+        <span ref={sizeRef} className="sel__size" />
       </div>
-    </>,
-    document.body,
+      <span ref={coordsRef} className="coords" />
+    </div>
   )
 }
