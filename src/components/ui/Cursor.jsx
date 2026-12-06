@@ -2,44 +2,24 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import './Cursor.css'
 
-// Blend cursor: a circle that inverts whatever it passes over (mix-blend-mode: difference).
-//   default   -> small inverting dot that trails the pointer and stretches with speed
-//   headings  -> grows into a big lens that inverts the type underneath
-//   [data-cursor-label] (work cards) -> solid lime disc with the label ("VIEW")
-//   other clickables -> shrinks to a point + Figma-style selection frame with W × H
-// Text fields and open dialogs get the normal system cursor back.
+// Paint-brush cursor: a lime dot that leaves a fading brush stroke behind it.
+// The stroke is thick when the mouse moves slowly and thins out at speed, like a real brush.
+//   clickables -> the dot opens into a small ring
+//   [data-cursor-label] (work cards) -> lime disc with the label ("VIEW")
+// Text fields and the project modal get the normal system cursor back.
 const LABELLED = '[data-cursor-label]'
 const CLICKABLE = 'a[href], button, [role="button"], summary, label[for], select, [data-cursor]'
-const LENS = 'h1, h2, [data-cursor-lens]'
 const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, [contenteditable="true"]'
 const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype
-const PAD = 6
-const BASE = 120 // px: the blend circle's real size; it is scaled down for each mode
-const SCALE = { dot: 14 / BASE, lens: 1, point: 6 / BASE, label: 0, text: 0 }
-
-const toneCache = new WeakMap()
-function isLight(el) {
-  for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
-    if (toneCache.has(n)) return toneCache.get(n)
-    const m = getComputedStyle(n).backgroundColor.match(/rgba?\(([^)]+)\)/)
-    if (!m) continue
-    const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number)
-    if (a < 0.6) continue
-    const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
-    const light = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.4
-    toneCache.set(n, light)
-    return light
-  }
-  return false
-}
+const LIFE = 1200 // ms the canvas keeps fading after the last stroke
+const ACCENT = '198, 255, 77'
 
 export default function Cursor() {
-  const blendRef = useRef(null)
+  const canvasRef = useRef(null)
   const layerRef = useRef(null)
+  const dotRef = useRef(null)
   const discRef = useRef(null)
   const labelRef = useRef(null)
-  const boxRef = useRef(null)
-  const sizeRef = useRef(null)
 
   useEffect(() => {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
@@ -47,14 +27,14 @@ export default function Cursor() {
 
     const setup = () => {
       const root = document.documentElement
-      const blend = blendRef.current
+      const canvas = canvasRef.current
+      const ctx = canvas.getContext('2d')
       const layer = layerRef.current
+      const dot = dotRef.current
       const disc = discRef.current
       const labelEl = labelRef.current
-      const box = boxRef.current
-      const size = sizeRef.current
 
-      // Labels and frames live in the top layer so they also show above the project modal
+      // Dot and label live in the top layer so they also show above the project modal
       const promote = () => {
         if (!supportsPopover) return
         try { layer.hidePopover() } catch { /* not open yet */ }
@@ -62,132 +42,119 @@ export default function Cursor() {
       }
       promote()
 
-      let mx = -200, my = -200 // pointer
-      let x = mx, y = my // trailing position
-      let s = SCALE.dot // current scale
-      let mode = 'dot'
+      let last = null // previous brush point
+      let lastPaint = 0
+      let dpr = 1
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2)
+        canvas.width = Math.round(window.innerWidth * dpr)
+        canvas.height = Math.round(window.innerHeight * dpr)
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        last = null
+      }
+      resize()
+
+      let mx = -200, my = -200
+      let dx = mx, dy = my // disc trails slightly behind
       let visible = false
-      let pressed = false
+      let mode = ''
       let dialogOpen = false
-      let frameEl = null
       let raf = 0
 
+      // Each new segment is painted solid; the whole canvas then fades a little every frame.
+      // Painting solid (not semi-transparent) keeps the stroke smooth where segments overlap.
+      const paint = (x, y) => {
+        const now = performance.now()
+        if (last && now - last.t < 120) {
+          const speed = Math.hypot(x - last.x, y - last.y)
+          ctx.strokeStyle = `rgb(${ACCENT})`
+          ctx.lineWidth = Math.max(2.5, 14 - speed * 0.35)
+          ctx.lineCap = 'round'
+          ctx.lineJoin = 'round'
+          ctx.beginPath()
+          ctx.moveTo(last.x, last.y)
+          ctx.lineTo(x, y)
+          ctx.stroke()
+          lastPaint = now
+        }
+        last = { x, y, t: now }
+      }
+
+      const draw = () => {
+        raf = 0
+        const now = performance.now()
+        if (now - lastPaint < LIFE) {
+          ctx.globalCompositeOperation = 'destination-out'
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.08)'
+          ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
+          ctx.globalCompositeOperation = 'source-over'
+        } else if (lastPaint) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+          lastPaint = 0
+        }
+        dx += (mx - dx) * 0.25
+        dy += (my - dy) * 0.25
+        disc.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
+        // Keep animating only while there is paint on screen or the disc is still catching up
+        if (lastPaint || Math.hypot(mx - dx, my - dy) > 0.5) raf = requestAnimationFrame(draw)
+      }
+      const kick = () => { if (!raf) raf = requestAnimationFrame(draw) }
+
       const setMode = (m) => {
+        if (m === mode) return
         mode = m
         layer.dataset.mode = m
-        blend.dataset.mode = m
       }
-
-      const frame = (t) => {
-        if (t === frameEl) return
-        frameEl = t
-        if (!t) { layer.classList.remove('is-framing'); return }
-        layer.dataset.boxTone = t.parentElement && isLight(t.parentElement) ? 'light' : 'dark'
-        const fresh = !layer.classList.contains('is-framing')
-        if (fresh) box.classList.add('no-anim')
-        placeFrame()
-        if (fresh) { void box.offsetWidth; box.classList.remove('no-anim') }
-        layer.classList.add('is-framing')
-      }
-      const placeFrame = () => {
-        if (!frameEl || !frameEl.isConnected) return
-        const r = frameEl.getBoundingClientRect()
-        box.style.transform = `translate3d(${r.left - PAD}px, ${r.top - PAD}px, 0)`
-        box.style.width = `${r.width + PAD * 2}px`
-        box.style.height = `${r.height + PAD * 2}px`
-        size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`
-      }
-
       const read = (el) => {
-        if (!el || dialogOpen) { frame(null); return 'text' }
-        if (el.closest(TEXT_FIELD)) { frame(null); return 'text' }
+        if (!el || dialogOpen || el.closest(TEXT_FIELD)) return 'text'
         const lab = el.closest(LABELLED)
-        if (lab) {
-          frame(null)
-          labelEl.textContent = lab.getAttribute('data-cursor-label')
-          return 'label'
-        }
+        if (lab) { labelEl.textContent = lab.getAttribute('data-cursor-label'); return 'label' }
         const c = el.closest(CLICKABLE)
-        if (c && !c.matches(':disabled, [aria-disabled="true"]')) {
-          const r = c.getBoundingClientRect()
-          // Very large clickable surfaces would just frame the screen: treat them as a lens instead
-          if (r.width > window.innerWidth * 0.9 && r.height > window.innerHeight * 0.6) { frame(null); return 'lens' }
-          frame(c)
-          return 'point'
-        }
-        frame(null)
-        if (el.closest(LENS)) return 'lens'
-        return 'dot'
+        if (c && !c.matches(':disabled, [aria-disabled="true"]')) return 'hover'
+        return ''
       }
-
-      const syncSystemCursor = () => {
-        root.classList.toggle('cc', visible && !dialogOpen && mode !== 'text')
-      }
-
-      const tick = () => {
-        // Trail: the big lens floats a little more, the dot stays snappy
-        const k = mode === 'lens' ? 0.14 : 0.24
-        const dx = mx - x
-        const dy = my - y
-        x += dx * k
-        y += dy * k
-        const target = (pressed ? 0.8 : 1) * SCALE[mode]
-        s += (target - s) * 0.16
-
-        // Speed stretch: gently elongate along the direction of travel
-        const v = Math.min(Math.hypot(dx, dy) / 60, 1)
-        const angle = Math.atan2(dy, dx) * 180 / Math.PI
-        const sx = s * (1 + v * 0.35)
-        const sy = s * (1 - v * 0.2)
-        blend.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(${sx}, ${sy})`
-        disc.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
-        if (frameEl) placeFrame()
-        raf = requestAnimationFrame(tick)
-      }
-      raf = requestAnimationFrame(tick)
+      const syncSystemCursor = () => root.classList.toggle('cc', visible && !dialogOpen && mode !== 'text')
 
       const onMove = (e) => {
         if (e.pointerType === 'touch') return
         mx = e.clientX
         my = e.clientY
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`
         if (!visible) {
           visible = true
-          x = mx; y = my
-          blend.classList.add('is-visible')
+          dx = mx; dy = my
           layer.classList.add('is-visible')
         }
-        const m = read(e.target)
-        if (m !== mode) setMode(m)
+        setMode(read(e.target))
+        // Paint only on the open page, not inside the modal or a text field
+        if (!dialogOpen && mode !== 'text') paint(mx, my)
+        else last = null
         syncSystemCursor()
+        kick()
       }
       const onLeave = () => {
         visible = false
-        blend.classList.remove('is-visible')
+        last = null
         layer.classList.remove('is-visible')
-        frame(null)
         syncSystemCursor()
       }
-      const onDown = (e) => { if (e.pointerType !== 'touch') { pressed = true; layer.classList.add('is-down') } }
-      const onUp = () => { pressed = false; layer.classList.remove('is-down') }
+      const onDown = (e) => { if (e.pointerType !== 'touch') layer.classList.add('is-down') }
+      const onUp = () => layer.classList.remove('is-down')
 
       let sraf = 0
       const onScroll = () => {
         if (sraf || !visible) return
         sraf = requestAnimationFrame(() => {
           sraf = 0
-          const m = read(document.elementFromPoint(mx, my))
-          if (m !== mode) setMode(m)
+          setMode(read(document.elementFromPoint(mx, my)))
           syncSystemCursor()
         })
       }
-
-      // Keyboard users: step aside until the mouse moves again
       const onKey = (e) => { if (e.key === 'Tab') onLeave() }
 
-      // Inside the project modal the blend circle would sit underneath it: use the system cursor there
       const checkDialogs = () => {
         dialogOpen = !!document.querySelector('dialog[open]')
-        blend.classList.toggle('is-muted', dialogOpen)
+        if (dialogOpen) { last = null; lastPaint = 0; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight) }
         syncSystemCursor()
       }
       const obs = new MutationObserver((list) => {
@@ -201,6 +168,7 @@ export default function Cursor() {
       window.addEventListener('pointerup', onUp, { passive: true })
       window.addEventListener('pointercancel', onUp, { passive: true })
       window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', resize, { passive: true })
       window.addEventListener('keydown', onKey)
       root.addEventListener('pointerleave', onLeave)
 
@@ -213,11 +181,12 @@ export default function Cursor() {
         window.removeEventListener('pointerup', onUp)
         window.removeEventListener('pointercancel', onUp)
         window.removeEventListener('scroll', onScroll)
+        window.removeEventListener('resize', resize)
         window.removeEventListener('keydown', onKey)
         root.removeEventListener('pointerleave', onLeave)
         root.classList.remove('cc')
-        blend.classList.remove('is-visible', 'is-muted')
-        layer.classList.remove('is-visible', 'is-framing', 'is-down')
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        layer.classList.remove('is-visible', 'is-down')
         if (supportsPopover) { try { layer.hidePopover() } catch { /* already closed */ } }
       }
     }
@@ -233,17 +202,10 @@ export default function Cursor() {
 
   return createPortal(
     <>
-      {/* Sits directly in <body> so the difference blend reaches the page underneath */}
-      <span ref={blendRef} className="cursor-blend" aria-hidden="true" data-mode="dot" />
-      <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-mode="dot" data-box-tone="dark">
+      <canvas ref={canvasRef} className="cursor-paint" aria-hidden="true" />
+      <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-mode="">
         <span ref={discRef} className="cursor-disc"><span ref={labelRef} className="cursor-disc__label" /></span>
-        <div ref={boxRef} className="sel">
-          <i className="sel__h sel__h--tl" />
-          <i className="sel__h sel__h--tr" />
-          <i className="sel__h sel__h--bl" />
-          <i className="sel__h sel__h--br" />
-          <span ref={sizeRef} className="sel__size" />
-        </div>
+        <span ref={dotRef} className="cursor-dot" />
       </div>
     </>,
     document.body,
