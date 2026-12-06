@@ -24,7 +24,7 @@
   display: flex;
   width: max-content;
   padding-top: 0.9rem;
-  animation: tools-scroll 32s linear infinite;
+  animation: tools-scroll 14s linear infinite;
 }
 @media (hover: hover) { .tools:hover .tools__track { animation-play-state: paused; } }
 
@@ -47,7 +47,7 @@
 /* Big outlined names, like the hero's middle line */
 .tools__name {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
