@@ -128,8 +128,10 @@
 @media (max-width: 380px) { .header__avail .avail__label { display: none; } }
 
 @media (min-width: 768px) {
-  .header__nav { display: flex; }
-  .header__cta { display: inline-flex; }
+  /* Equal-width tabs: every column takes the width of the widest label */
+  .header__nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .header__link { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+  .header__cta { display: inline-flex; justify-content: center; min-width: 7.5rem; }
   .header__toggle,
   .menu { display: none; }
   .header__right { gap: var(--space-4); }
@@ -154,3 +156,7 @@ section[id], [id='top'] { scroll-margin-top: 0; }
 /* Tablet widths: the bar is too crowded, so drop the status pill */
 @media (min-width: 768px) and (max-width: 1099px) { .header__avail { display: none; } }
 @media (min-width: 768px) and (max-width: 859px) { .header__contact { display: none; } }
+
+/* Equal-width tabs need a little less padding on mid-size screens; roomier CTAs on wide ones */
+@media (min-width: 768px) and (max-width: 1199px) { .header__link { padding-inline: 0.7rem; } }
+@media (min-width: 1280px) { .header__cta { min-width: 9.25rem; } }
