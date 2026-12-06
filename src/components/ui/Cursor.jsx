@@ -57,7 +57,8 @@ export default function Cursor() {
       let target = null
       let raf = 0
 
-      // Keep the box glued to the target while the page scrolls or the element animates
+      // Keep the box glued to the target while the page scrolls or the element grows, shrinks or animates
+      // (e.g. a stat card that reveals an extra line on hover): re-measured every frame while selected
       const place = () => {
         raf = 0
         if (!target || !target.isConnected) { select(null); return }
@@ -66,6 +67,7 @@ export default function Cursor() {
         box.style.width = `${r.width + PAD * 2}px`
         box.style.height = `${r.height + PAD * 2}px`
         size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`
+        raf = requestAnimationFrame(place)
       }
       const schedule = () => { if (!raf && target) raf = requestAnimationFrame(place) }
 
@@ -73,6 +75,8 @@ export default function Cursor() {
         if (t === target) return
         target = t
         if (!t) {
+          cancelAnimationFrame(raf)
+          raf = 0
           layer.classList.remove('is-selecting')
           root.classList.remove('dc-select')
           return
@@ -84,6 +88,7 @@ export default function Cursor() {
         layer.dataset.boxTone = t.parentElement && isLight(t.parentElement) ? 'light' : 'dark'
         const fresh = !layer.classList.contains('is-selecting')
         if (fresh) box.classList.add('no-anim') // first box appears in place instead of flying in from the last one
+        cancelAnimationFrame(raf)
         place()
         if (fresh) { void box.offsetWidth; box.classList.remove('no-anim') }
         layer.classList.add('is-selecting')
