@@ -80,7 +80,8 @@ export default function Cursor() {
         // Huge surfaces (full sections) would just frame the screen: skip them
         const r = t.getBoundingClientRect()
         if (r.width > window.innerWidth * 0.9 && r.height > window.innerHeight * 0.6) { target = null; return }
-        layer.dataset.boxTone = isLight(t) ? 'light' : 'dark'
+        // The box sits just outside the element, so its colour follows the surface around it
+        layer.dataset.boxTone = t.parentElement && isLight(t.parentElement) ? 'light' : 'dark'
         const fresh = !layer.classList.contains('is-selecting')
         if (fresh) box.classList.add('no-anim') // first box appears in place instead of flying in from the last one
         place()
