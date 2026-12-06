@@ -16,6 +16,7 @@ import { useEffect } from 'react'
 import { installMailtoFallback } from './utils/mailtoFallback.js'
 import Cursor from './components/ui/Cursor.jsx'
 import ZoomLightbox from './components/ui/ZoomLightbox.jsx'
+import ResumeThanks from './components/ui/ResumeThanks.jsx'
 
 export default function App() {
   useEffect(() => installMailtoFallback(), [])
@@ -39,6 +40,7 @@ export default function App() {
       <Footer />
       <FloatingWhatsApp />
       <ZoomLightbox />
+      <ResumeThanks />
     </>
   )
 }

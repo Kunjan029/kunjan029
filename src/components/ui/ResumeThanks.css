@@ -1,0 +1,67 @@
+/* Bottom-left on desktop (the WhatsApp button sits bottom-right); above the sticky bar on phones */
+.rthx {
+  position: fixed;
+  z-index: 95; /* above the floating WhatsApp (90), below the header (100) */
+  left: calc(1.25rem + env(safe-area-inset-left, 0px));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  width: min(22rem, calc(100vw - 2.5rem));
+  padding: 1.15rem 1.25rem 1.25rem;
+  border-radius: var(--radius-lg, 1rem);
+  border: 1px solid rgb(198 255 77 / 0.35);
+  background: var(--color-card);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
+}
+.rthx.is-open { opacity: 1; transform: none; pointer-events: auto; }
+
+.rthx__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  background: transparent;
+}
+@media (hover: hover) { .rthx__close:hover { color: var(--color-text); background: rgb(242 240 234 / 0.08); } }
+
+.rthx__kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.rthx__title {
+  margin: 0 0 0.35rem;
+  padding-right: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+.rthx__text {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.rthx__cta { gap: 0.5rem; }
+
+@media (max-width: 767px) {
+  .rthx {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); /* clears the sticky WhatsApp bar */
+  }
+}
+@media (prefers-reduced-motion: reduce) { .rthx { transition: opacity 0.2s ease; transform: none; } }
