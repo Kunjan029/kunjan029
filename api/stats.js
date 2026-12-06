@@ -39,12 +39,12 @@ export default async function handler(req, res) {
       ['LRANGE', 'events', 0, 199], ['HGETALL', 'visitors:count'], ['HGETALL', 'visitors:city'],
       ...dayKeys.map((d) => ['HGETALL', `clicks:${d}`]),
       ['HGETALL', `vd:${sel}`], ['HGETALL', `cd:${sel}`], ['HGETALL', `hd:${sel}`], ['HGETALL', `clicks:${sel}`], ['HGET', 'visits:days', sel], ['HGETALL', 'visitors:first'], ['HGETALL', 'visitors:last'],
-      ['HGETALL', 'clicks:ref'], ['HGETALL', 'conv:visitors'], ['HGETALL', 'conv:ref'], ['GET', 'time:sum'], ['GET', 'time:n'], ['HGETALL', 'time:buckets'], ['HGETALL', 'sections:v2'],
+      ['HGETALL', 'clicks:ref'], ['HGETALL', 'conv:visitors'], ['HGETALL', 'conv:ref'], ['GET', 'time:sum'], ['GET', 'time:n'], ['HGETALL', 'time:buckets'], ['HGETALL', 'sections:v2'], ['HGETALL', 'sections:v3'],
     ])
     const [vt, vd, vc, vcity, vref, vdev, clicks, sections, events, vcount, vcityMap, ...tail] = r.map((x) => x.result)
     const clicksByDay = tail.slice(0, DAYS)
     const [selVd, selCd, selHd, selClicks, selVisits, vFirst, vLast] = tail.slice(DAYS, DAYS + 7)
-    const [refClicksRaw, convVisRaw, convRefRaw, timeSum, timeN, timeBucketsRaw, secV2Raw] = tail.slice(DAYS + 7)
+    const [refClicksRaw, convVisRaw, convRefRaw, timeSum, timeN, timeBucketsRaw, secV2Raw, secV3Raw] = tail.slice(DAYS + 7)
     const visitsByDay = Object.fromEntries(pairs(vd))
     const series = dayKeys.map((d, i) => ({ d, v: visitsByDay[d] || 0, c: pairs(clicksByDay[i]).reduce((a, [, n]) => a + n, 0) }))
     const total = Number(vt) || 0
@@ -181,14 +181,17 @@ export default async function handler(req, res) {
     const tbMax = Math.max(1, ...TIME_BUCKETS.map(([, l]) => tb[l] || 0))
     const timeDist = TIME_BUCKETS.map(([, l]) => { const n = Math.max(0, tb[l] || 0); return `<li><span class="hb__k">${l}</span><span class="hb__v">${num(n)}<em>${tbTotal ? Math.round((n / tbTotal) * 100) : 0}%</em></span><i style="--w:${Math.max(3, (n / tbMax) * 100)}%"></i></li>` }).join('')
 
-    // ---------- Scroll drop-off between sections (new page order, counted from 20 Nov) ----------
-    const v2 = Object.fromEntries(pairs(secV2Raw))
+    // ---------- Scroll drop-off between sections (current page order, fresh count from 6 Dec) ----------
+    // v3 = the new count; v2 (20 Nov to now) is only shown alongside as "% reached" on the previous layout
+    const v2 = Object.fromEntries(pairs(secV3Raw))
     const base = v2.top || Math.max(0, ...Object.values(v2), 0)
+    const old = Object.fromEntries(pairs(secV2Raw))
+    const oldBase = old.top || Math.max(0, ...Object.values(old), 0)
     const dropRows = SECTION_ORDER.map(([id, label], i) => {
       const n = v2[id] || 0
       const prev = i ? v2[SECTION_ORDER[i - 1][0]] || 0 : 0
       const drop = i && prev ? Math.round(((prev - n) / prev) * 100) : null
-      return `<tr><td>${esc(label)}</td><td>${num(n)}</td><td>${base ? Math.round((n / base) * 100) : 0}%</td><td class="${drop >= 30 ? 'bad' : ''}">${drop === null ? '–' : drop === 0 ? '0%' : `${drop > 0 ? '−' : '+'}${Math.abs(drop)}%`}</td><td class="gb"><i style="--w:${base ? Math.min(100, (n / base) * 100) : 0}%"></i></td></tr>`
+      return `<tr><td>${esc(label)}</td><td>${num(n)}</td><td>${base ? Math.round((n / base) * 100) : 0}%</td><td style="color:var(--mute)">${oldBase ? `${Math.round(((old[id] || 0) / oldBase) * 100)}%` : '–'}</td><td class="${drop >= 30 ? 'bad' : ''}">${drop === null ? '–' : drop === 0 ? '0%' : `${drop > 0 ? '−' : '+'}${Math.abs(drop)}%`}</td><td class="gb"><i style="--w:${base ? Math.min(100, (n / base) * 100) : 0}%"></i></td></tr>`
     }).join('')
     const worst = SECTION_ORDER.slice(1).map(([id, label], i) => { const prev = v2[SECTION_ORDER[i][0]] || 0; return { label: `${SECTION_ORDER[i][1]} → ${label}`, d: prev ? (prev - (v2[id] || 0)) / prev : 0 } }).sort((a, b) => b.d - a.d)[0]
 
@@ -285,7 +288,7 @@ ${kpi('Clicks today', num(clicksToday), 'all tracked buttons')}
 <section class="card"><h2>Project WhatsApp CTA <small>per project</small></h2>${hbars(projCtaAll, { n: 8 }).replace('No data yet', 'No project CTA clicks yet')}</section>
 </div>
 
-<section class="card" style="margin-bottom:12px"><h2>Scroll drop-off <small>new page order, counted from 20 Nov · highlighted = where most people move on, the best place to improve next · some drop at every step is normal</small></h2>${base ? `<div class="tblw"><table class="gt"><thead><tr><th>Section</th><th>Reached</th><th>% of page loads</th><th>Drop from previous</th><th></th></tr></thead><tbody>${dropRows}</tbody></table></div>` : '<p class="empty">No data on the new layout yet</p>'}</section>
+<section class="card" style="margin-bottom:12px"><h2>Scroll drop-off <small>current page order, fresh count from 6 Dec · previous layout = old count since 20 Nov, for comparison · highlighted = where most people move on, the best place to improve next · some drop at every step is normal</small></h2>${base ? `<div class="tblw"><table class="gt"><thead><tr><th>Section</th><th>Reached</th><th>% of page loads</th><th>Previous layout</th><th>Drop from previous</th><th></th></tr></thead><tbody>${dropRows}</tbody></table></div>` : '<p class="empty">Fresh count started 6 Dec: numbers appear after the next few visits</p>'}</section>
 
 <section class="card" style="margin-bottom:12px"><h2>By traffic source <small>use links like kunjan029.vercel.app/?ref=linkedin · clicks by source counted from 20 Nov</small></h2>${refRows ? `<div class="tblw scroll10"><table class="gt"><thead><tr><th>Source</th><th>Visits</th><th>Clicks</th><th>Reached-out clicks</th><th>Converted visitors</th><th>Conversion</th></tr></thead><tbody>${refRows}</tbody></table></div>` : '<p class="empty">No data yet</p>'}</section>
 

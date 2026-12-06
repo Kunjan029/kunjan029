@@ -74,7 +74,7 @@ export function trackEvent(name) {
 }
 
 // Sections in page order, used for the scroll drop-off funnel on the dashboard (keep in sync with api/track.js)
-export const TRACKED_SECTIONS = ['top', 'why', 'work', 'cta', 'testimonials', 'process', 'services', 'about', 'contact']
+export const TRACKED_SECTIONS = ['top', 'work', 'cta', 'why', 'testimonials', 'process', 'services', 'about', 'contact']
 
 export function initTrack() {
   if (skip()) return

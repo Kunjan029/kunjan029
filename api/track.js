@@ -74,7 +74,8 @@ export default async function handler(req, res) {
       if (!SECTIONS.has(name)) return res.status(204).end()
       const [seen] = await redis([['SET', `s:${id}:${name}`, '1', 'NX', 'EX', '90000']])
       // sections:v2 = the reordered page (Work, CTA, Testimonials, Process...) so the drop-off funnel isn't mixed with the old layout
-      if (seen.result === 'OK') await redis([['HINCRBY', 'sections:total', name, 1], ['HINCRBY', 'sections:v2', name, 1]])
+      // sections:v3 = fresh drop-off count from 6 Dec (Work, CTA, Why hire me, Testimonials...); v2 and total keep counting as before
+      if (seen.result === 'OK') await redis([['HINCRBY', 'sections:total', name, 1], ['HINCRBY', 'sections:v2', name, 1], ['HINCRBY', 'sections:v3', name, 1]])
     } else if (type === 'time') {
       // Visible seconds on the page; keep the highest value per visitor per day and move them between buckets
       const sec = Math.min(3600, Math.max(0, Math.round(Number(body.s) || 0)))

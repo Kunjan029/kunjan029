@@ -9,6 +9,6 @@ export const TIME_BUCKETS = [[10, '0–10s'], [30, '10–30s'], [60, '30s–1m']
 
 // Page sections in their current order, for the scroll drop-off funnel (ids match src/utils/track.js)
 export const SECTION_ORDER = [
-  ['top', 'Hero (page loaded)'], ['why', 'Why hire me'], ['work', 'Work'], ['cta', 'CTA strip'], ['testimonials', 'Testimonials'],
+  ['top', 'Hero (page loaded)'], ['work', 'Work'], ['cta', 'CTA strip'], ['why', 'Why hire me'], ['testimonials', 'Testimonials'],
   ['process', 'Process'], ['services', 'Services'], ['about', 'About'], ['contact', 'Contact'],
 ]
