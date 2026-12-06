@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import './Cursor.css'
 
-// Design-tool cursor: a pen-tool pointer with live X/Y coordinates, and a Figma-style
-// selection box (corner handles + W × H tag) that snaps around whatever is clickable.
+// Quiet design-tool touch: the system cursor stays as it is, and a Figma-style selection box
+// (thin frame, corner handles, W × H tag) snaps around whatever is clickable.
 const TARGETS = '[data-cursor-label], a[href], button, [role="button"], summary, label[for], select, [data-cursor]'
 const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea'
 const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype
@@ -28,7 +28,6 @@ function isLight(el) {
 // Desktop with a fine pointer and motion allowed only. Touch screens keep the normal behaviour.
 export default function Cursor() {
   const layerRef = useRef(null)
-  const coordsRef = useRef(null)
   const boxRef = useRef(null)
   const sizeRef = useRef(null)
 
@@ -39,7 +38,6 @@ export default function Cursor() {
     const setup = () => {
       const root = document.documentElement
       const layer = layerRef.current
-      const coords = coordsRef.current
       const box = boxRef.current
       const size = sizeRef.current
 
@@ -50,7 +48,6 @@ export default function Cursor() {
         try { layer.showPopover() } catch { /* unsupported */ }
       }
       promote()
-      root.classList.add('dc')
 
       let px = 0
       let py = 0
@@ -74,7 +71,6 @@ export default function Cursor() {
         target = t
         if (!t) {
           layer.classList.remove('is-selecting')
-          root.classList.remove('dc-select')
           return
         }
         // Huge surfaces (full sections) would just frame the screen: skip them
@@ -87,17 +83,13 @@ export default function Cursor() {
         place()
         if (fresh) { void box.offsetWidth; box.classList.remove('no-anim') }
         layer.classList.add('is-selecting')
-        root.classList.add('dc-select')
       }
 
       const onMove = (e) => {
         if (e.pointerType === 'touch') return
         px = e.clientX
         py = e.clientY
-        coords.style.transform = `translate3d(${px + 18}px, ${py + 20}px, 0)`
-        coords.textContent = `X ${Math.round(px + window.scrollX)}  Y ${Math.round(py + window.scrollY)}`
         layer.classList.add('is-visible')
-        layer.dataset.tone = isLight(e.target) ? 'light' : 'dark'
         const t = e.target.closest?.(TARGETS) ?? null
         select(t && !t.matches(':disabled, [aria-disabled="true"], ' + TEXT_FIELD) ? t : null)
       }
@@ -105,7 +97,6 @@ export default function Cursor() {
 
       const onScroll = () => {
         if (!layer.classList.contains('is-visible')) return
-        coords.textContent = `X ${Math.round(px + window.scrollX)}  Y ${Math.round(py + window.scrollY)}`
         // The element under a still pointer changes while scrolling
         const under = document.elementFromPoint(px, py)
         const t = under?.closest?.(TARGETS) ?? null
@@ -143,7 +134,6 @@ export default function Cursor() {
         window.removeEventListener('resize', schedule)
         window.removeEventListener('keydown', onKey)
         root.removeEventListener('pointerleave', onLeave)
-        root.classList.remove('dc', 'dc-select')
         layer.classList.remove('is-visible', 'is-selecting', 'is-down')
         if (supportsPopover) { try { layer.hidePopover() } catch { /* already closed */ } }
       }
@@ -159,7 +149,7 @@ export default function Cursor() {
   }, [])
 
   return (
-    <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-tone="dark" data-box-tone="dark">
+    <div ref={layerRef} className="cursor-layer" popover="manual" aria-hidden="true" data-box-tone="dark">
       <div ref={boxRef} className="sel">
         <i className="sel__h sel__h--tl" />
         <i className="sel__h sel__h--tr" />
@@ -167,7 +157,6 @@ export default function Cursor() {
         <i className="sel__h sel__h--br" />
         <span ref={sizeRef} className="sel__size" />
       </div>
-      <span ref={coordsRef} className="coords" />
     </div>
   )
 }
