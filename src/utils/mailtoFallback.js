@@ -10,7 +10,7 @@ function toast(text) {
   el.textContent = text
   Object.assign(el.style, {
     position: 'fixed', left: '50%', bottom: '5.5rem', transform: 'translateX(-50%)', zIndex: 200, maxWidth: 'calc(100% - 2rem)',
-    padding: '0.7rem 1.1rem', borderRadius: '999px', background: '#FF6B3D', color: '#0B0B0D',
+    padding: '0.7rem 1.1rem', borderRadius: '999px', background: '#FFD54A', color: '#0B0B0D',
     font: '600 0.875rem/1.2 Inter, system-ui, sans-serif', boxShadow: '0 8px 24px rgb(0 0 0 / 0.4)',
   })
   document.body.appendChild(el)

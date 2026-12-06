@@ -28,7 +28,7 @@ export const BOOKS = [
   {
     id: 'present', num: '04', title: 'The Present', year: '',
     story: 'An experienced graphic designer continuing to create visual experiences for brands and businesses.',
-    hue: '#FF6B3D', cover: 'burst', h: 14.8, t: 2.4, fromWork: 2,
+    hue: '#FFD54A', cover: 'burst', h: 14.8, t: 2.4, fromWork: 2,
     examples: [{ label: 'Brand visuals', art: 'burst' }, { label: 'Business creatives', art: 'poster' }],
   },
 ]

@@ -97,8 +97,8 @@
 /* "Need something like this?" closing call to action, full popup width, in both preview and viewer modes */
 .pm__cta {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5);
-  padding: var(--space-4) var(--space-5); border: 1px solid rgb(255 107 61 / 0.35); border-radius: var(--radius-md);
-  background: linear-gradient(120deg, rgb(255 107 61 / 0.1), transparent 60%), var(--color-card);
+  padding: var(--space-4) var(--space-5); border: 1px solid rgb(255 213 74 / 0.35); border-radius: var(--radius-md);
+  background: linear-gradient(120deg, rgb(255 213 74 / 0.1), transparent 60%), var(--color-card);
 }
 .pm__cta-text { color: var(--color-text); font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .pm__cta-text span { color: var(--color-accent); }
