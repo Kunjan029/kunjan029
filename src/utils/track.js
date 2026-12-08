@@ -12,9 +12,25 @@ function skip() {
   return import.meta.env.DEV || navigator.webdriver || ['localhost', '127.0.0.1'].includes(window.location.hostname)
 }
 
+// A random ID kept in this browser, so each person gets their own visitor ID.
+// (The old IP-based ID merged different people on the same Wi-Fi / mobile network and split one person whose IP changed.)
+const VID_KEY = 'kunjan-portfolio:vid'
+let browserId = ''
+function visitorId() {
+  if (browserId) return browserId
+  try {
+    browserId = window.localStorage.getItem(VID_KEY) || ''
+    if (!/^[a-z0-9]{20,40}$/.test(browserId)) {
+      browserId = (crypto.randomUUID ? crypto.randomUUID() : `${Math.random()}${Date.now()}${Math.random()}`).replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 32)
+      window.localStorage.setItem(VID_KEY, browserId)
+    }
+  } catch { /* no storage: server falls back to the IP */ }
+  return browserId
+}
+
 function send(payload) {
   try {
-    const data = JSON.stringify(payload)
+    const data = JSON.stringify({ ...payload, vid: visitorId() })
     if (navigator.sendBeacon && navigator.sendBeacon('/api/track', new Blob([data], { type: 'text/plain' }))) return
     fetch('/api/track', { method: 'POST', body: data, keepalive: true }).catch(() => {})
   } catch { /* ignore */ }

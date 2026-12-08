@@ -27,8 +27,11 @@ export default async function handler(req, res) {
     const type = body.type
     const day = istDay()
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || ''
-    const id = createHash('sha256').update(`${ip}|${day}|${process.env.STATS_KEY || 'kunjan'}`).digest('hex').slice(0, 32)
-    const vid = createHash('sha256').update(`${ip}|${process.env.STATS_KEY || 'kunjan'}`).digest('hex').slice(0, 6)
+    // Who this is: the browser's own random ID when sent, so people sharing one network (office Wi-Fi, Jio/Airtel mobile data)
+    // are no longer merged into one visitor; falls back to the IP for browsers that block storage.
+    const who = /^[a-z0-9]{20,40}$/.test(String(body.vid || '')) ? `b:${body.vid}` : ip
+    const id = createHash('sha256').update(`${who}|${day}|${process.env.STATS_KEY || 'kunjan'}`).digest('hex').slice(0, 32)
+    const vid = createHash('sha256').update(`${who}|${process.env.STATS_KEY || 'kunjan'}`).digest('hex').slice(0, 8)
     const country = String(req.headers['x-vercel-ip-country'] || '??').slice(0, 2).toUpperCase()
     const city = clean(req.headers['x-vercel-ip-city'] || 'Unknown', 60) || 'Unknown'
     const place = `${city}, ${country}`
