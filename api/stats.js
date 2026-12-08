@@ -39,12 +39,46 @@ export default async function handler(req, res) {
       ['LRANGE', 'events', 0, 199], ['HGETALL', 'visitors:count'], ['HGETALL', 'visitors:city'],
       ...dayKeys.map((d) => ['HGETALL', `clicks:${d}`]),
       ['HGETALL', `vd:${sel}`], ['HGETALL', `cd:${sel}`], ['HGETALL', `hd:${sel}`], ['HGETALL', `clicks:${sel}`], ['HGET', 'visits:days', sel], ['HGETALL', 'visitors:first'], ['HGETALL', 'visitors:last'],
+      ...dayKeys.map((d) => ['HGETALL', `vd:${d}`]),
       ['HGETALL', 'clicks:ref'], ['HGETALL', 'conv:visitors'], ['HGETALL', 'conv:ref'], ['GET', 'time:sum'], ['GET', 'time:n'], ['HGETALL', 'time:buckets'], ['HGETALL', 'sections:v2'], ['HGETALL', 'sections:v3'],
     ])
-    const [vt, vd, vc, vcity, vref, vdev, clicks, sections, events, vcount, vcityMap, ...tail] = r.map((x) => x.result)
+    let [vt, vd, vc, vcity, vref, vdev, clicks, sections, events, vcount, vcityMap, ...tail] = r.map((x) => x.result)
     const clicksByDay = tail.slice(0, DAYS)
-    const [selVd, selCd, selHd, selClicks, selVisits, vFirst, vLast] = tail.slice(DAYS, DAYS + 7)
-    const [refClicksRaw, convVisRaw, convRefRaw, timeSum, timeN, timeBucketsRaw, secV2Raw, secV3Raw] = tail.slice(DAYS + 7)
+    let [selVd, selCd, selHd, selClicks, selVisits, vFirst, vLast] = tail.slice(DAYS, DAYS + 7)
+    const vdByDay = tail.slice(DAYS + 7, DAYS * 2 + 7)
+    const [refClicksRaw, convVisRaw, convRefRaw, timeSum, timeN, timeBucketsRaw, secV2Raw, secV3Raw] = tail.slice(DAYS * 2 + 7)
+
+    // ---------- Link scanners (LinkedIn/Outlook servers in Des Moines etc.) are removed from every number on this page ----------
+    // New ones are no longer recorded (api/track.js); older ones are taken out here, so the stored data itself stays untouched.
+    const flat = (list) => list.flatMap(([k, n]) => [k, String(n)])
+    const scanIn = (raw) => pairs(raw).filter(([pl]) => SCANNER_PLACE.test(pl)).reduce((a, [, n]) => a + n, 0)
+    const dropPlaces = (raw) => flat(pairs(raw).filter(([pl]) => !SCANNER_PLACE.test(pl)))
+    const minus = (raw, sub) => flat(pairs(raw).map(([k, n]) => [k, Math.max(0, n - (sub[k] || 0))]).filter(([, n]) => n > 0))
+    const scanAll = scanIn(vcity)
+    vt = Math.max(0, (Number(vt) || 0) - scanAll)
+    vc = minus(vc, { US: scanAll })
+    vcity = dropPlaces(vcity)
+    const scanDay = Object.fromEntries(dayKeys.map((d, i) => [d, scanIn(vdByDay[i])]))
+    scanDay[sel] = scanIn(selVd)
+    vd = minus(vd, scanDay)
+    selVisits = Math.max(0, (Number(selVisits) || 0) - scanDay[sel])
+    selVd = dropPlaces(selVd)
+    const scanIds = new Set(Object.entries(strMap(vcityMap)).filter(([, pl]) => SCANNER_PLACE.test(pl)).map(([id]) => id))
+    vcount = flat(pairs(vcount).filter(([id]) => !scanIds.has(id)))
+    // Source, device and hour aren't stored per city, so scanner visits still in the activity log are taken out of those
+    const scanRef = {}, scanDev = {}, scanHour = {}
+    ;(events || []).forEach((e) => {
+      const [t, pl, what = ''] = String(e).split('|')
+      const m = SCANNER_PLACE.test(pl) && what.match(/^visit via (.+?) \((\w+)\)/)
+      if (!m) return
+      scanRef[m[1]] = (scanRef[m[1]] || 0) + 1
+      scanDev[m[2]] = (scanDev[m[2]] || 0) + 1
+      const at = new Date(Number(t) + 19800000)
+      if (at.toISOString().slice(0, 10) === sel) scanHour[at.getUTCHours()] = (scanHour[at.getUTCHours()] || 0) + 1
+    })
+    vref = minus(vref, scanRef)
+    vdev = minus(vdev, scanDev)
+    selHd = minus(selHd, scanHour)
     const visitsByDay = Object.fromEntries(pairs(vd))
     const series = dayKeys.map((d, i) => ({ d, v: visitsByDay[d] || 0, c: pairs(clicksByDay[i]).reduce((a, [, n]) => a + n, 0) }))
     const total = Number(vt) || 0
@@ -171,7 +205,7 @@ export default async function handler(req, res) {
 <form method="get" class="dform"><input type="hidden" name="key" value="${esc(key)}"><input type="date" name="date" value="${sel}" max="${today0}" onchange="this.form.submit()"><noscript><button>Go</button></noscript></form>
 <a class="dbtn${sel >= today0 ? ' is-off' : ''}" href="${sel >= today0 ? '#' : href(addDay(sel, 1))}" aria-label="Next day">›</a>
 <a class="dbtn dbtn--t" href="${href(today0)}">Today</a><span class="dpick__l">${selLabel}</span></div>
-<div class="grid dcards">${dcard('Visitors', Math.max(0, selVisitsN - pairs(selVd).filter(([c]) => SCANNER_PLACE.test(c)).reduce((x, [, n]) => x + n, 0)), pairs(selVd).filter(([c]) => !SCANNER_PLACE.test(c)))}${[...CORE, ...extra].map(([k, label]) => dcard(label, cm[k] || sum(clickCity[k]), clickCity[k] || [])).join('')}${dcard('Projects opened', sum(projects), projects)}${dcard('Project WhatsApp CTA', sum(projCta), projCta)}${hourCard}</div>`
+<div class="grid dcards">${dcard('Visitors', selVisitsN, pairs(selVd))}${[...CORE, ...extra].map(([k, label]) => dcard(label, cm[k] || sum(clickCity[k]), clickCity[k] || [])).join('')}${dcard('Projects opened', sum(projects), projects)}${dcard('Project WhatsApp CTA', sum(projCta), projCta)}${hourCard}</div>`
 
     // ---------- Conversion rate: unique visitors who clicked WhatsApp / Email / Let's talk / Resume (or sent a brief) ----------
     const convIds = new Set(Object.keys(strMap(convVisRaw)))
