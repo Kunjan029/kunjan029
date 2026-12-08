@@ -334,6 +334,9 @@ const REAL = ALL.filter((p) => !p.placeholder && (!p.slot || showSlot(p)))
 
 export const HAS_REAL_WORK = REAL.length > 0
 // As soon as one real project exists, every placeholder disappears automatically.
-export const PROJECTS = HAS_REAL_WORK ? REAL : ALL
+// Non-AI work comes first, then AI-assisted, then AI; the order inside each group stays as listed above.
+const METHOD_ORDER = { 'non-ai': 0, 'ai-assisted': 1, ai: 2 }
+const byMethod = (list) => list.map((p, i) => [p, i]).sort((a, b) => (METHOD_ORDER[a[0].method] ?? 3) - (METHOD_ORDER[b[0].method] ?? 3) || a[1] - b[1]).map(([p]) => p)
+export const PROJECTS = byMethod(HAS_REAL_WORK ? REAL : ALL)
 
 if (import.meta.env.DEV) validate(ALL)
