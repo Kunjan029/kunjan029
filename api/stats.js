@@ -226,8 +226,16 @@ export default async function handler(req, res) {
     // ---------- Scroll drop-off between sections (current page order, fresh count from 6 Dec) ----------
     // v3 = the new count; v2 (20 Nov to now) is only shown alongside as "% reached" on the previous layout
     const v2 = Object.fromEntries(pairs(secV3Raw))
-    const base = v2.top || Math.max(0, ...Object.values(v2), 0)
     const old = Object.fromEntries(pairs(secV2Raw))
+    // Link scanners load the page (so they count as "Hero reached") but never scroll, which made the first drop look bigger.
+    // Take the scanner visits since each count started out of Hero (never below the Work count).
+    const since = []
+    for (let d = new Date('2026-11-20T00:00:00Z'); d.toISOString().slice(0, 10) <= today0; d.setUTCDate(d.getUTCDate() + 1)) since.push(d.toISOString().slice(0, 10))
+    const sinceVd = await redis(since.map((d) => ['HGETALL', `vd:${d}`]))
+    const scanSince = (start) => since.reduce((a, d, i) => a + (d >= start ? scanIn(sinceVd[i].result) : 0), 0)
+    if (v2.top) v2.top = Math.max(v2.work || 0, v2.top - scanSince('2026-12-06'))
+    if (old.top) old.top = Math.max(old.work || 0, old.top - scanSince('2026-11-20'))
+    const base = v2.top || Math.max(0, ...Object.values(v2), 0)
     const oldBase = old.top || Math.max(0, ...Object.values(old), 0)
     const dropRows = SECTION_ORDER.map(([id, label], i) => {
       const n = v2[id] || 0
