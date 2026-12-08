@@ -336,7 +336,10 @@ export const HAS_REAL_WORK = REAL.length > 0
 // As soon as one real project exists, every placeholder disappears automatically.
 // Non-AI work comes first, then AI-assisted, then AI; the order inside each group stays as listed above.
 const METHOD_ORDER = { 'non-ai': 0, 'ai-assisted': 1, ai: 2 }
-const byMethod = (list) => list.map((p, i) => [p, i]).sort((a, b) => (METHOD_ORDER[a[0].method] ?? 3) - (METHOD_ORDER[b[0].method] ?? 3) || a[1] - b[1]).map(([p]) => p)
+// These open the Work section, in this order (E-Commerce first, then the carousel, then Banners)
+const PINNED = ['ecommerce', 'carousel', 'banners']
+const pin = (p) => (PINNED.includes(p.id) ? PINNED.indexOf(p.id) : PINNED.length)
+const byMethod = (list) => list.map((p, i) => [p, i]).sort((a, b) => (METHOD_ORDER[a[0].method] ?? 3) - (METHOD_ORDER[b[0].method] ?? 3) || pin(a[0]) - pin(b[0]) || a[1] - b[1]).map(([p]) => p)
 export const PROJECTS = byMethod(HAS_REAL_WORK ? REAL : ALL)
 
 if (import.meta.env.DEV) validate(ALL)
