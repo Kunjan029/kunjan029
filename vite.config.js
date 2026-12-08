@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         blog: resolve(__dirname, 'blog/index.html'),
+        'blog-judge-designer': resolve(__dirname, 'blog/how-to-judge-a-graphic-designer/index.html'),
         'blog-cheap-design': resolve(__dirname, 'blog/why-cheap-design-costs-brands-more/index.html'),
       },
     },
