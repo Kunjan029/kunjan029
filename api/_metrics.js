@@ -12,3 +12,7 @@ export const SECTION_ORDER = [
   ['top', 'Hero (page loaded)'], ['work', 'Work'], ['cta', 'CTA strip'], ['why', 'Why hire me'], ['testimonials', 'Testimonials'],
   ['process', 'Process'], ['services', 'Services'], ['about', 'About'], ['contact', 'Contact'],
 ]
+
+// Cloud data-centre cities: LinkedIn / Outlook / Teams open every shared link from these servers (mostly Microsoft, Des Moines).
+// Not real people, so they are not recorded, and older ones are hidden on the dashboard.
+export const SCANNER_PLACE = /^(Des Moines|Council Bluffs|Boydton|Ashburn|Quincy|The Dalles|Santa Clara|San Jose|Boardman|North Charleston), US$/

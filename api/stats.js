@@ -1,5 +1,5 @@
 import { configured, redis } from './_redis.js'
-import { isConversion, TIME_BUCKETS, SECTION_ORDER } from './_metrics.js'
+import { isConversion, TIME_BUCKETS, SECTION_ORDER, SCANNER_PLACE } from './_metrics.js'
 
 // Private dashboard: /api/stats?key=YOUR_STATS_KEY  (STATS_KEY is set in Vercel's Environment Variables)
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -123,7 +123,7 @@ export default async function handler(req, res) {
     const srcOf = (pp) => [...new Set(pp.list.filter((x) => x.kind === 'visit').map((v) => (v.what.match(/^visit via (.+?) \(/) || [])[1] || 'direct'))].map(pill).join('')
     // Cloud data-centre cities: visits from here with no clicks are almost always link-preview scanners
     // (LinkedIn / Outlook / Teams open every shared link from Microsoft's Des Moines servers), not real people
-    const SCANNER = /^(Des Moines|Council Bluffs|Boydton|Ashburn|Quincy|The Dalles|Santa Clara|San Jose|Boardman|North Charleston), US$/
+    const SCANNER = SCANNER_PLACE
     const botTag = (pp, clicks) => !clicks && SCANNER.test(pp.place) ? '<span class="src src--d" title="Opened from a cloud server right after the link was shared: usually LinkedIn/Outlook checking the link, not a person">Likely link scanner</span>' : ''
     // Link scanners (cloud server, no clicks) are hidden from the activity list; totals are left unchanged
     const isScanner = (pp) => SCANNER.test(pp.place) && !pp.list.some((x) => x.kind === 'click')
@@ -171,7 +171,7 @@ export default async function handler(req, res) {
 <form method="get" class="dform"><input type="hidden" name="key" value="${esc(key)}"><input type="date" name="date" value="${sel}" max="${today0}" onchange="this.form.submit()"><noscript><button>Go</button></noscript></form>
 <a class="dbtn${sel >= today0 ? ' is-off' : ''}" href="${sel >= today0 ? '#' : href(addDay(sel, 1))}" aria-label="Next day">›</a>
 <a class="dbtn dbtn--t" href="${href(today0)}">Today</a><span class="dpick__l">${selLabel}</span></div>
-<div class="grid dcards">${dcard('Visitors', selVisitsN, pairs(selVd))}${[...CORE, ...extra].map(([k, label]) => dcard(label, cm[k] || sum(clickCity[k]), clickCity[k] || [])).join('')}${dcard('Projects opened', sum(projects), projects)}${dcard('Project WhatsApp CTA', sum(projCta), projCta)}${hourCard}</div>`
+<div class="grid dcards">${dcard('Visitors', Math.max(0, selVisitsN - pairs(selVd).filter(([c]) => SCANNER_PLACE.test(c)).reduce((x, [, n]) => x + n, 0)), pairs(selVd).filter(([c]) => !SCANNER_PLACE.test(c)))}${[...CORE, ...extra].map(([k, label]) => dcard(label, cm[k] || sum(clickCity[k]), clickCity[k] || [])).join('')}${dcard('Projects opened', sum(projects), projects)}${dcard('Project WhatsApp CTA', sum(projCta), projCta)}${hourCard}</div>`
 
     // ---------- Conversion rate: unique visitors who clicked WhatsApp / Email / Let's talk / Resume (or sent a brief) ----------
     const convIds = new Set(Object.keys(strMap(convVisRaw)))

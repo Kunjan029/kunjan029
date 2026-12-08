@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { configured, redis } from './_redis.js'
-import { isConversion, TIME_BUCKETS } from './_metrics.js'
+import { isConversion, SCANNER_PLACE, TIME_BUCKETS } from './_metrics.js'
 
 // POST /api/track  { type: 'visit' | 'click' | 'section' | 'time', name?, ref?, device?, s? }
 // Stores only aggregate counts plus a short "recent activity" list (time, city, what happened).
@@ -35,6 +35,7 @@ export default async function handler(req, res) {
     const country = String(req.headers['x-vercel-ip-country'] || '??').slice(0, 2).toUpperCase()
     const city = clean(req.headers['x-vercel-ip-city'] || 'Unknown', 60) || 'Unknown'
     const place = `${city}, ${country}`
+    if (SCANNER_PLACE.test(place)) return res.status(204).end() // link-preview scanner, not a person
     const event = (what) => ['LPUSH', 'events', `${Date.now()}|${place}|${what}`]
     const trim = ['LTRIM', 'events', 0, 199]
 
