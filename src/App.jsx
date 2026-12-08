@@ -15,6 +15,7 @@ import FloatingWhatsApp from './components/ui/FloatingWhatsApp.jsx'
 import { useEffect } from 'react'
 import { installMailtoFallback } from './utils/mailtoFallback.js'
 import Cursor from './components/ui/Cursor.jsx'
+import PenPath from './components/ui/PenPath.jsx'
 import ZoomLightbox from './components/ui/ZoomLightbox.jsx'
 import ResumeThanks from './components/ui/ResumeThanks.jsx'
 
@@ -23,6 +24,7 @@ export default function App() {
   return (
     <>
       <Cursor />
+      <PenPath />
       <Header />
       <main id="main">
         <Hero />
