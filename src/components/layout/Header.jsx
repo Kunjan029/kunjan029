@@ -13,6 +13,7 @@ const NAV = [
   { label: 'Reviews', id: 'testimonials' },
   { label: 'Expertise', id: 'services' },
   { label: 'About', id: 'about' },
+  { label: 'Blog', href: '/blog/' }, // separate page, so a normal link
 ]
 
 export default function Header() {
@@ -78,8 +79,8 @@ export default function Header() {
           </a>
 
           <nav className="header__nav" aria-label="Primary">
-            {NAV.map(({ label, id }) => (
-              <a key={id} href={`#${id}`} className={`header__link${id === 'work' ? ' is-key' : ''}`} onClick={(e) => go(e, id)}>
+            {NAV.map(({ label, id, href }) => (
+              <a key={label} href={href || `#${id}`} className={`header__link${id === 'work' ? ' is-key' : ''}`} onClick={href ? undefined : (e) => go(e, id)}>
                 {label}
               </a>
             ))}
@@ -112,14 +113,14 @@ export default function Header() {
 
       <div id="mobile-menu" className={`menu${open ? ' is-open' : ''}`} inert={!open}>
         <nav className="menu__nav" aria-label="Mobile">
-          {NAV.map(({ label, id }, i) => (
+          {NAV.map(({ label, id, href }, i) => (
             <a
-              key={id}
+              key={label}
               ref={i === 0 ? firstLinkRef : null}
-              href={`#${id}`}
+              href={href || `#${id}`}
               className="menu__link"
               style={{ '--i': i }}
-              onClick={(e) => go(e, id)}
+              onClick={href ? undefined : (e) => go(e, id)}
             >
               {label}
             </a>
