@@ -125,7 +125,10 @@ export default async function handler(req, res) {
     // (LinkedIn / Outlook / Teams open every shared link from Microsoft's Des Moines servers), not real people
     const SCANNER = /^(Des Moines|Council Bluffs|Boydton|Ashburn|Quincy|The Dalles|Santa Clara|San Jose|Boardman|North Charleston), US$/
     const botTag = (pp, clicks) => !clicks && SCANNER.test(pp.place) ? '<span class="src src--d" title="Opened from a cloud server right after the link was shared: usually LinkedIn/Outlook checking the link, not a person">Likely link scanner</span>' : ''
-    const personCards = [...people.values()].slice(0, 40).map((pp) => {
+    // Link scanners (cloud server, no clicks) are hidden from the activity list; totals are left unchanged
+    const isScanner = (pp) => SCANNER.test(pp.place) && !pp.list.some((x) => x.kind === 'click')
+    const hiddenScanners = [...people.values()].filter(isScanner).length
+    const personCards = [...people.values()].filter((pp) => !isScanner(pp)).slice(0, 40).map((pp) => {
       const clicks = pp.list.filter((x) => x.kind === 'click').length
       const visits = pp.list.length - clicks
       const chrono = [...pp.list].reverse()
@@ -133,7 +136,7 @@ export default async function handler(req, res) {
       return `<li class="vg${clicks ? ' vg--act' : ''}"><div class="vg__h"><span class="f__t">${esc(ist(pp.last))}</span><span class="f__p">${esc(pp.place)}</span><span class="vg__id">ID ${esc(pp.id)}</span>${srcOf(pp)}${botTag(pp, clicks)}<span class="vg__n">${sum}</span></div><ol class="vg__l">${chrono.map(step).join('')}</ol></li>`
     }).join('')
     const strayRows = strays.slice(0, 15).map((ev) => `<li class="click"><i></i><span class="f__t">${esc(ist(ev.t))}</span><span class="f__p">${esc(ev.place)}</span><span class="f__w">${esc(nice(ev))} · ID not saved</span></li>`).join('')
-    const feed = (personCards + strayRows) || '<li class="empty">No activity yet</li>'
+    const feed = ((personCards + strayRows) || '<li class="empty">No activity yet</li>') + (hiddenScanners ? `<li class="empty mute">${hiddenScanners} link-scanner visitor${hiddenScanners > 1 ? 's' : ''} hidden (LinkedIn/Outlook checking shared links, not people)</li>` : '')
 
     // Daily report for one chosen day (?date=YYYY-MM-DD): a card per metric, with the cities behind each number
     const CORE = [['resume download', 'Resume downloads'], ['whatsapp', 'WhatsApp (contact links)'], ['floating whatsapp', 'WhatsApp (floating button)'], ['sticky whatsapp', 'WhatsApp (mobile sticky bar)'], ['cta strip: whatsapp', 'CTA strip: WhatsApp'], ['cta strip: send a brief', 'CTA strip: Send a brief'], ['brief sent', 'Contact form sent'], ['linkedin', 'LinkedIn'], ['email', 'Email'], ["let's talk", "Let's talk"]]
