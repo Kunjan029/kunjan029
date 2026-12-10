@@ -108,7 +108,7 @@ export default function Hero() {
 
       <Container className="hero__inner">
         <div className="hero__statuses">
-          <Availability label="Available for Freelance Projects" className="hero__status" />
+          <Availability label="Open to Full-time Roles & Freelance" className="hero__status" />
         </div>
 
         <div className="hero__stage">
@@ -157,7 +157,7 @@ export default function Hero() {
 
         <div className="hero__bottom">
           <p className="hero__text">
-            Hi, I'm Kunjan, a graphic designer from Ahmedabad with 16+ years behind Photoshop. Open to freelance projects.
+            Hi, I'm Kunjan, a graphic designer from Ahmedabad with 16+ years behind Photoshop. Open to full-time roles and freelance projects.
           </p>
           <div className="hero__actions">
             <Button href="#work" size="lg" onClick={go('work')}>Explore My Work</Button>

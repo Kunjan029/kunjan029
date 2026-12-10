@@ -181,7 +181,7 @@ export default function Services() {
             <span className="line"><Reveal text="GOOD IDEAS." accentDots /></span>
             <span className="line"><Reveal text="GREAT VISUALS." accentDots /></span>
           </h2>
-          <p className="svs__lead">Five core design services for freelance projects and ongoing collaborations.</p>
+          <p className="svs__lead">Five core design skills I bring to a full-time role, a freelance project or an ongoing collaboration.</p>
         </div>
 
         <div className="svs__grid">

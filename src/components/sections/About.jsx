@@ -16,7 +16,7 @@ const MILESTONES = [
   { when: '2009', title: 'Started with Photoshop' },
   { when: '2011', title: 'Designing professionally: wedding albums, banners, print' },
   { when: '2019', title: 'Brand and campaign work at a graphics-focused IT company' },
-  { when: 'Today', title: 'Freelance projects and ongoing collaborations' },
+  { when: 'Today', title: 'Open to full-time roles, freelance projects and retainers' },
 ]
 
 const STATS = [
@@ -118,7 +118,7 @@ export default function About() {
             <span className="line"><Reveal text="NOT JUST A DESIGNER." accentDots /></span>
             <span className="line"><Reveal text="A CREATIVE MIND." accentDots /></span>
           </h2>
-          <p className="about__lead">Every pixel has a purpose. Every project has a story. I bring that care, and a strong eye for visual communication, to every freelance client project.</p>
+          <p className="about__lead">Every pixel has a purpose. Every project has a story. I bring that care, and a strong eye for visual communication, to every brand I work with, as a team member or a freelance partner.</p>
           <ul className="about__marks" role="list">
             <li>Photoshop expert, since 2009</li>
           </ul>

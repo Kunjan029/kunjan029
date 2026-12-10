@@ -22,7 +22,7 @@ export const getResume = () => CONTACT.resume?.trim() || ''
 const digits = (v) => String(v || '').replace(/\D/g, '')
 
 // Default WhatsApp opener, prefilled so the visitor only has to press send
-export const WA_DEFAULT = 'Hi Kunjan, I saw your portfolio and have a project in mind.'
+export const WA_DEFAULT = 'Hi Kunjan, I saw your portfolio and would like to talk.'
 
 // wa.me link to the number above with a prefilled message ('' if no number is set)
 export const waLink = (text = WA_DEFAULT) => (digits(CONTACT.whatsapp) ? `https://wa.me/${digits(CONTACT.whatsapp)}${text ? `?text=${encodeURIComponent(text)}` : ''}` : '')

@@ -12,7 +12,7 @@ import './Contact.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const TOPICS = ['Freelance project', 'Ongoing collaboration', 'Something else']
+const TOPICS = ['Full-time role', 'Freelance project', 'Ongoing collaboration', 'Something else']
 const EMPTY = { name: '', email: '', topic: '', services: [], message: '', website: '' } // `website` is a hidden honeypot for bots
 
 function validate(f) {
@@ -145,11 +145,11 @@ export default function Contact() {
           <div className="ct__intro">
             <p className="ct__label">Contact</p>
             <h2 className="ct__title">Let’s work together.</h2>
-            <p className="ct__lead">Have a design project in mind? Send me a note and I’ll reply personally.</p>
+            <p className="ct__lead">Hiring for a design role or have a project in mind? Send me a note and I’ll reply personally.</p>
 
             <dl className="ct__facts">
               <div><dt>Based in</dt><dd>Ahmedabad, India · IST (UTC+5:30)</dd></div>
-              <div><dt>Work</dt><dd>Freelance projects and ongoing collaborations, remote-friendly</dd></div>
+              <div><dt>Work</dt><dd>Full-time roles (remote or Ahmedabad), freelance projects and retainers</dd></div>
               <div><dt>Reach me on</dt><dd>WhatsApp or email</dd></div>
             </dl>
 
