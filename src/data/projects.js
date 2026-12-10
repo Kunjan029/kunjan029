@@ -104,6 +104,11 @@ const STORIES = {
     approach: 'Used the tricolour as the colour system, one strong central symbol, and generous space around the greeting so the message stays calm and legible.',
     outcome: 'A dignified, instantly recognisable greeting that fits the brand without shouting.',
   },
+  festive: {
+    problem: 'Festive posts land on days when every brand posts at once, so a greeting has to feel special and still look like the brand.',
+    approach: 'Gave each festival its own palette and motifs, kept one clear focal element and short, centred text, and balanced the greeting against the decoration so neither fights for attention.',
+    outcome: 'A set of festive posts that feel warm and celebratory while staying clean and readable on a small screen.',
+  },
   navratri: {
     problem: 'Navratri creatives need energy and colour without becoming cluttered.',
     approach: 'Picked a vivid festive palette, framed the subject with traditional motifs, and kept text minimal and centred so the celebration feels rich but the greeting stays clear.',
@@ -170,12 +175,19 @@ const STORIES = {
 // `placeholderCount` just shows how many image slots the gallery will have.
 const RAW_PROJECTS = [
   // ---- Real work. Client names stay out of the copy. Order = order on the page. ----
-  // Top 6 (shown before "Show all work"): real Amazon listing work leads, mixed with social and carousel.
+  // Top 6 (shown before "Show all work"): the work he sells most (e-commerce, Amazon listings, carousels, ads, social).
+  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
   {
     id: 'amazon-vitamin-c', title: 'Vitamin C Drop Gel', line: 'Vitamin C gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-vitc-2.webp'),
     images: Array.from({ length: 10 }, (_, i) => img(`amz-vitc-${i + 1}.webp`)),
+  },
+  {
+    id: 'carousel', title: 'Stop Posting Every Day', line: '8-slide Instagram carousel on social media strategy', category: 'carousel', method: 'non-ai', fit: 'contain',
+    tags: ['Instagram', 'Carousel'],
+    cover: img('carousel-posting-4.webp'), // strongest hook slide as the card image; the popup still starts at slide 1
+    images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
   },
   {
     id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
@@ -184,9 +196,22 @@ const RAW_PROJECTS = [
     images: Array.from({ length: 11 }, (_, i) => img(`amz-acne-gel-${i + 1}.webp`)),
   },
   {
-    id: 'event-posters', title: 'Event Posters', line: 'Social media posters for events', category: 'social-media', method: 'ai-assisted',
-    images: ['event-posters-1.webp', 'event-posters-2.webp', 'event-posters-3.webp'].map((f) => img(f)),
+    id: 'banners', title: 'Banners', line: 'Sale and promo banners with offers and coupon codes', category: 'advertising', method: 'non-ai', presentation: 'instagram', format: 'display-ad', fit: 'contain',
+    images: ['banners-1.jpg', 'banners-2.jpg', 'banners-3.jpg'].map((f) => img(f)),
   },
+  {
+    id: 'festive', title: 'Festive Campaigns', line: 'Festive social media posts for brands: Navratri, Ganesh Chaturthi, Independence Day, Republic Day, Christmas, New Year', category: 'social-media', method: 'non-ai',
+    tags: ['Instagram', 'Festive', 'Social media'],
+    images: [
+      { src: img('keroluxe-festive-2.webp'), caption: 'Navratri' },
+      { src: img('festive-1.webp'), caption: 'Ganesh Chaturthi' },
+      { src: img('festive-4.jpg'), caption: 'Independence Day' },
+      { src: img('keroluxe-festive-1.webp'), caption: 'Republic Day' },
+      { src: img('festive-2.webp'), caption: 'Christmas' },
+      { src: img('festive-3.jpg'), caption: 'New Year' },
+    ],
+  },
+  // ---- After "Show all work" ----
   {
     id: 'amazon-pigment-cream', title: 'Pigment Corrector Cream', line: 'Brightening cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
@@ -194,18 +219,14 @@ const RAW_PROJECTS = [
     images: Array.from({ length: 9 }, (_, i) => img(`amz-pigment-${i + 1}.webp`)),
   },
   {
-    id: 'carousel', title: 'Stop Posting Every Day', line: '8-slide Instagram carousel on social media strategy', category: 'carousel', method: 'non-ai', fit: 'contain',
-    tags: ['Instagram', 'Carousel'],
-    cover: img('carousel-posting-4.webp'), // strongest hook slide as the card image; the popup still starts at slide 1
-    images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
-  },
-  { id: 'navratri', title: 'Navratri', line: 'Navratri festive post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-2.webp')] },
-  // ---- After "Show all work" ----
-  {
     id: 'product-retouching', title: 'Product Retouching', line: 'Product photo retouching for e-commerce, before and after', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
     images: ['retouching-1.jpg', 'retouching-2.jpg', 'retouching-3.jpg', 'retouching-4.jpg', 'retouching-5.jpg'].map((f) => img(f)),
   },
-  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
+  { id: 'amazon-a-plus', slot: true, title: 'Amazon A+ Content', line: 'Amazon A+ content for a skincare brand', category: 'e-commerce', method: 'non-ai', presentation: 'viewer', fit: 'contain', placeholderCount: 5, images: [] },
+  {
+    id: 'gitex', title: 'GITEX', line: 'Campaign creatives for the GITEX tech expo', category: 'advertising', method: 'ai-assisted', presentation: 'instagram', fit: 'contain',
+    images: ['gitex-1.webp', 'gitex-2.webp', 'gitex-3.webp', 'gitex-4.webp', 'gitex-5.webp', 'gitex-6.webp'].map((f) => img(f)),
+  },
   {
     id: 'amazon-kojithione', title: 'Kojithione-F Cream', line: 'Dark spot cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
@@ -213,30 +234,19 @@ const RAW_PROJECTS = [
     images: Array.from({ length: 10 }, (_, i) => img(`amz-kojithione-${i + 1}.webp`)),
   },
   {
+    id: 'event-posters', title: 'Event Posters', line: 'Social media posters for events', category: 'social-media', method: 'ai-assisted',
+    images: ['event-posters-1.webp', 'event-posters-2.webp', 'event-posters-3.webp'].map((f) => img(f)),
+  },
+  {
     id: 'amazon-serum', title: 'Anti-Acne Serum', line: 'AHA serum: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-serum-4.webp'),
     images: Array.from({ length: 7 }, (_, i) => img(`amz-serum-${i + 1}.webp`)),
   },
-  { id: 'amazon-a-plus', slot: true, title: 'Amazon A+ Content', line: 'Amazon A+ content for a skincare brand', category: 'e-commerce', method: 'non-ai', presentation: 'viewer', fit: 'contain', placeholderCount: 5, images: [] },
-  { id: 'republic-day', title: 'Republic Day', line: 'Republic Day social media post for a brand', category: 'social-media', method: 'non-ai', images: [img('keroluxe-festive-1.webp')] },
-  { id: 'new-year', title: 'New Year', line: 'New Year greeting post', category: 'social-media', method: 'non-ai', images: [img('festive-3.jpg')] },
-  {
-    id: 'gitex', title: 'GITEX', line: 'Campaign creatives for the GITEX tech expo', category: 'advertising', method: 'ai-assisted', presentation: 'instagram', fit: 'contain',
-    images: ['gitex-1.webp', 'gitex-2.webp', 'gitex-3.webp', 'gitex-4.webp', 'gitex-5.webp', 'gitex-6.webp'].map((f) => img(f)),
-  },
-  {
-    id: 'banners', title: 'Banners', line: 'Sale and promo banners with offers and coupon codes', category: 'advertising', method: 'non-ai', presentation: 'instagram', format: 'display-ad', fit: 'contain',
-    images: ['banners-1.jpg', 'banners-2.jpg', 'banners-3.jpg'].map((f) => img(f)),
-  },
-  { id: 'travel-ad', title: 'Travel Ad', line: 'Ad creative for a travel offer, made with AI', category: 'advertising', method: 'ai', presentation: 'instagram', fit: 'contain', images: [img('travel-ad-1.webp')] },
   {
     id: 'photo-editing', title: 'Photo Editing', line: 'Photo editing and colour correction, before and after', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain',
     images: ['photo-editing-1.webp', 'photo-editing-2.webp', 'photo-editing-3.webp'].map((f) => img(f)),
   },
-  { id: 'ganesh-chaturthi', title: 'Ganesh Chaturthi', line: 'Ganesh Chaturthi festive social media post', category: 'social-media', method: 'non-ai', images: [img('festive-1.webp')] },
-  { id: 'christmas', title: 'Christmas', line: 'Christmas festive social media post', category: 'social-media', method: 'non-ai', images: [img('festive-2.webp')] },
-  { id: 'independence-day', title: 'Independence Day', line: 'Independence Day social media post', category: 'social-media', method: 'non-ai', images: [img('festive-4.jpg')] },
   // ---- UI/UX (migrated from the Framer portfolio). Long pages: the card shows the top of the design, the popup scrolls the whole page ----
   {
     id: 'spotify-design-system', title: 'Spotify Design System', line: 'Reusable UI components, inspired by Spotify', category: 'ui-ux', method: 'non-ai', tall: true, fit: 'cover', focus: 'top',
@@ -334,12 +344,7 @@ const REAL = ALL.filter((p) => !p.placeholder && (!p.slot || showSlot(p)))
 
 export const HAS_REAL_WORK = REAL.length > 0
 // As soon as one real project exists, every placeholder disappears automatically.
-// Non-AI work comes first, then AI-assisted, then AI; the order inside each group stays as listed above.
-const METHOD_ORDER = { 'non-ai': 0, 'ai-assisted': 1, ai: 2 }
-// These open the Work section, in this order (E-Commerce first, then the carousel, then Banners)
-const PINNED = ['ecommerce', 'carousel', 'banners']
-const pin = (p) => (PINNED.includes(p.id) ? PINNED.indexOf(p.id) : PINNED.length)
-const byMethod = (list) => list.map((p, i) => [p, i]).sort((a, b) => (METHOD_ORDER[a[0].method] ?? 3) - (METHOD_ORDER[b[0].method] ?? 3) || pin(a[0]) - pin(b[0]) || a[1] - b[1]).map(([p]) => p)
-export const PROJECTS = byMethod(HAS_REAL_WORK ? REAL : ALL)
+// Order on the page = order in RAW_PROJECTS above (strongest, most relevant work first).
+export const PROJECTS = HAS_REAL_WORK ? REAL : ALL
 
 if (import.meta.env.DEV) validate(ALL)
