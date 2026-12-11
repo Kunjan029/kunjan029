@@ -96,9 +96,6 @@ export default async function handler(req, res) {
     const maxV = Math.max(...series.map((s) => s.v), 1)
     const chart = series.map((s) => `<div class="col" title="${short(s.d)}: ${s.v} visitors, ${s.c} clicks"><span class="col__n">${s.v || ''}</span><div class="col__bar"><i style="--h:${(s.v / maxV) * 100}%"></i></div><span class="col__d">${short(s.d).split(' ')[0]}</span></div>`).join('')
 
-    const secOrder = SECTION_ORDER.filter(([id]) => id !== 'top')
-    const secMap = Object.fromEntries(pairs(sections))
-    const funnel = secOrder.map(([id, label]) => `<li><span>${label}</span><b>${num(secMap[id])}</b><i style="--w:${total ? Math.min(100, ((secMap[id] || 0) / total) * 100) : 0}%"></i></li>`).join('')
 
     const dev = pairs(vdev)
     const devTotal = dev.reduce((a, [, n]) => a + n, 0) || 1
@@ -223,27 +220,6 @@ export default async function handler(req, res) {
     const tbMax = Math.max(1, ...TIME_BUCKETS.map(([, l]) => tb[l] || 0))
     const timeDist = TIME_BUCKETS.map(([, l]) => { const n = Math.max(0, tb[l] || 0); return `<li><span class="hb__k">${l}</span><span class="hb__v">${num(n)}<em>${tbTotal ? Math.round((n / tbTotal) * 100) : 0}%</em></span><i style="--w:${Math.max(3, (n / tbMax) * 100)}%"></i></li>` }).join('')
 
-    // ---------- Scroll drop-off between sections (current page order, fresh count from 6 Dec) ----------
-    // v3 = the new count; v2 (20 Nov to now) is only shown alongside as "% reached" on the previous layout
-    const v2 = Object.fromEntries(pairs(secV3Raw))
-    const old = Object.fromEntries(pairs(secV2Raw))
-    // Link scanners load the page (so they count as "Hero reached") but never scroll, which made the first drop look bigger.
-    // Take the scanner visits since each count started out of Hero (never below the Work count).
-    const since = []
-    for (let d = new Date('2026-11-20T00:00:00Z'); d.toISOString().slice(0, 10) <= today0; d.setUTCDate(d.getUTCDate() + 1)) since.push(d.toISOString().slice(0, 10))
-    const sinceVd = await redis(since.map((d) => ['HGETALL', `vd:${d}`]))
-    const scanSince = (start) => since.reduce((a, d, i) => a + (d >= start ? scanIn(sinceVd[i].result) : 0), 0)
-    if (v2.top) v2.top = Math.max(v2.work || 0, v2.top - scanSince('2026-12-06'))
-    if (old.top) old.top = Math.max(old.work || 0, old.top - scanSince('2026-11-20'))
-    const base = v2.top || Math.max(0, ...Object.values(v2), 0)
-    const oldBase = old.top || Math.max(0, ...Object.values(old), 0)
-    const dropRows = SECTION_ORDER.map(([id, label], i) => {
-      const n = v2[id] || 0
-      const prev = i ? v2[SECTION_ORDER[i - 1][0]] || 0 : 0
-      const drop = i && prev ? Math.round(((prev - n) / prev) * 100) : null
-      return `<tr><td>${esc(label)}</td><td>${num(n)}</td><td>${base ? Math.round((n / base) * 100) : 0}%</td><td style="color:var(--mute)">${oldBase ? `${Math.round(((old[id] || 0) / oldBase) * 100)}%` : '–'}</td><td class="${drop >= 30 ? 'bad' : ''}">${drop === null ? '–' : drop === 0 ? '0%' : `${drop > 0 ? '−' : '+'}${Math.abs(drop)}%`}</td><td class="gb"><i style="--w:${base ? Math.min(100, (n / base) * 100) : 0}%"></i></td></tr>`
-    }).join('')
-    const worst = SECTION_ORDER.slice(1).map(([id, label], i) => { const prev = v2[SECTION_ORDER[i][0]] || 0; return { label: `${SECTION_ORDER[i][1]} → ${label}`, d: prev ? (prev - (v2[id] || 0)) / prev : 0 } }).sort((a, b) => b.d - a.d)[0]
 
     // ---------- Traffic source (?ref=): visits, clicks, converted visitors ----------
     const refVisits = Object.fromEntries(pairs(vref))
@@ -274,7 +250,7 @@ export default async function handler(req, res) {
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
 h1{font:700 26px 'Space Grotesk',sans-serif;margin:0}h1 span{color:var(--acc)}.sub{color:var(--mute);font-size:12px;margin-top:2px}
 .tag{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center}.tag:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgb(198 255 77/.15)}
-.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(7,1fr);margin-bottom:12px}.kpis4{grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(7,1fr);margin-bottom:12px}.kpis4{grid-template-columns:repeat(4,1fr);margin-bottom:12px}.kpis3{grid-template-columns:repeat(3,1fr);margin-bottom:12px}
 .kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .kpi span{display:block;color:var(--mute);font-size:12px}.kpi b{display:block;font:700 32px/1.15 'Space Grotesk',sans-serif;margin:6px 0 2px}.kpi small{color:var(--mute);font-size:12px}
 .kpi:first-child b,.kpi.hot b,.kpis4 .kpi b{color:var(--acc)}
@@ -303,7 +279,7 @@ h2 small{letter-spacing:0;text-transform:none;font-size:12px}
 .dk__l{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}.dk{min-width:0;overflow:hidden}.dk__l li{display:flex;justify-content:space-between;gap:8px;font-size:13px}.dk__l li{align-items:baseline}.dk__l li span{display:block;flex:1;min-width:0;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dk__l em{flex:0 0 auto;min-width:1.6em;text-align:right;margin:0;color:var(--acc);font-weight:600;font-style:normal}.dcards>*{min-width:0}
 .hours{display:flex;align-items:flex-end;gap:3px;height:64px;margin-top:10px}.hours i{flex:1;height:max(var(--h),4%);border-radius:3px;background:var(--acc);opacity:.85}.hours__l{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-top:4px}
 .empty,.feed li.empty{display:block;color:var(--mute);margin:0}
-@media(max-width:980px){.kpis{grid-template-columns:repeat(4,1fr)}.row,.row3,.row2{grid-template-columns:1fr}}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(4,1fr)}.row,.row3,.row2,.kpis3{grid-template-columns:1fr}}
 @media(max-width:560px){.kpis,.kpis4{grid-template-columns:repeat(2,1fr)}.feed li{grid-template-columns:10px 1fr;}.f__p,.f__w{grid-column:2}.kpi b{font-size:28px}}
 </style>
 <div class="wrap">
@@ -325,10 +301,9 @@ ${kpi('Clicks today', num(clicksToday), 'all tracked buttons')}
 <div class="kpi"><span>Let's talk</span><b>${num(clickMap["let's talk"] || 0)}</b><small>clicks, all time</small></div>
 </div>
 
-<div class="grid kpis4">
+<div class="grid kpis3">
 <div class="kpi hot"><span>Conversion rate</span><b>${convRate.toFixed(1)}%</b><small>${num(convIds.size)} of ${num(uniq)} unique visitors clicked WhatsApp, Email, Let's talk, Resume or sent a brief</small></div>
 <div class="kpi"><span>Avg. time on page</span><b>${tN ? mmss(tAvg) : '–'}</b><small>${num(tN)} visitors timed (visible tab only), from 20 Nov</small></div>
-<div class="kpi"><span>Next thing to improve</span><b>${worst && worst.d > 0 ? `${Math.round(worst.d * 100)}%` : '–'}</b><small>${worst && worst.d > 0 ? esc(worst.label) : 'needs a few visits on the new layout'}</small></div>
 <div class="kpi"><span>Reached out per 100 visits</span><b>${total ? Math.round((contact / total) * 100) : 0}</b><small>all conversion clicks ÷ all visits</small></div>
 </div>
 
@@ -338,8 +313,6 @@ ${kpi('Clicks today', num(clicksToday), 'all tracked buttons')}
 <section class="card"><h2>Project WhatsApp CTA <small>per project</small></h2>${hbars(projCtaAll, { n: 8 }).replace('No data yet', 'No project CTA clicks yet')}</section>
 </div>
 
-<section class="card" style="margin-bottom:12px"><h2>Scroll drop-off <small>current page order, fresh count from 6 Dec · previous layout = old count since 20 Nov, for comparison · highlighted = where most people move on, the best place to improve next · some drop at every step is normal</small></h2>${base ? `<div class="tblw"><table class="gt"><thead><tr><th>Section</th><th>Reached</th><th>% of page loads</th><th>Previous layout</th><th>Drop from previous</th><th></th></tr></thead><tbody>${dropRows}</tbody></table></div>` : '<p class="empty">Fresh count started 6 Dec: numbers appear after the next few visits</p>'}</section>
-
 <section class="card" style="margin-bottom:12px"><h2>By traffic source <small>use links like kunjan029.vercel.app/?ref=linkedin · clicks by source counted from 20 Nov</small></h2>${refRows ? `<div class="tblw scroll10"><table class="gt"><thead><tr><th>Source</th><th>Visits</th><th>Clicks</th><th>Reached-out clicks</th><th>Converted visitors</th><th>Conversion</th></tr></thead><tbody>${refRows}</tbody></table></div>` : '<p class="empty">No data yet</p>'}</section>
 
 <div class="grid row">
@@ -347,9 +320,8 @@ ${kpi('Clicks today', num(clicksToday), 'all tracked buttons')}
 <section class="card"><h2>Where they came from</h2>${hbars(pairs(vref), { n: 7, total })}</section>
 </div>
 
-<div class="grid row3">
+<div class="grid row2">
 <section class="card"><h2>What they clicked <small>all time</small></h2>${hbars(pairs(clicks), { n: 9 })}</section>
-<section class="card"><h2>How far they scrolled <small>all time, old + new layout</small></h2><ul class="fn">${funnel}</ul></section>
 <section class="card"><h2>Device</h2><div class="dev"><div class="donut"></div><ul>${legend || '<li class="empty">No data yet</li>'}</ul></div></section>
 </div>
 
