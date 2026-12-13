@@ -4,6 +4,8 @@
 .foot__kd { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-on-accent); font-size: 0.95rem; letter-spacing: 0; transition: transform 0.6s var(--ease-out); }
 .foot__logo:hover .foot__kd { transform: rotate(-12deg) scale(1.08); }
 .foot__loc { margin-top: var(--space-4); font-size: var(--text-sm); }
+.foot__loc a { color: inherit; text-decoration: none; }
+.foot__loc a:hover { color: var(--accent, #C6FF4D); }
 
 .foot__social { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 .foot__social a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-heading); font-weight: 600; border-bottom: 1px solid var(--color-border-strong); transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease; }

@@ -12,6 +12,7 @@ export default defineConfig({
         blog: resolve(__dirname, 'blog/index.html'),
         'blog-judge-designer': resolve(__dirname, 'blog/how-to-judge-a-graphic-designer/index.html'),
         'blog-hiring-process': resolve(__dirname, 'blog/hiring-process-that-respects-candidates/index.html'),
+        'graphic-designer-ahmedabad': resolve(__dirname, 'graphic-designer-ahmedabad/index.html'),
         'blog-cheap-design': resolve(__dirname, 'blog/why-cheap-design-costs-brands-more/index.html'),
       },
       output: {
