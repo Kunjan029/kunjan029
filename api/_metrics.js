@@ -13,6 +13,7 @@ export const SECTION_ORDER = [
   ['process', 'Process'], ['services', 'Services'], ['about', 'About'], ['contact', 'Contact'],
 ]
 
-// Cloud data-centre cities: LinkedIn / Outlook / Teams open every shared link from these servers (mostly Microsoft, Des Moines).
+// Cloud data-centre cities: LinkedIn / Outlook / Teams (mostly Microsoft, Des Moines) and WhatsApp / Instagram / Facebook
+// (Meta: Luleå, Odense, Clonee, Prineville...) open every shared link from these servers to build the link preview.
 // Not real people, so they are not recorded, and older ones are hidden on the dashboard.
-export const SCANNER_PLACE = /^(Des Moines|Council Bluffs|Boydton|Ashburn|Quincy|The Dalles|Santa Clara|San Jose|Boardman|North Charleston), US$/
+export const SCANNER_PLACE = /^(?:(?:Des Moines|Council Bluffs|Boydton|Ashburn|Quincy|The Dalles|Santa Clara|San Jose|Boardman|North Charleston|Prineville|Forest City|Altoona|Los Lunas|Papillion|Eagle Mountain), US|Lule(?:å|a), SE|Odense, DK|Clonee, IE)$/
