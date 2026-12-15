@@ -10,7 +10,7 @@ const NAME_OK = /^[\w &'.:+\-–]{1,60}$/
 const SECTIONS = new Set(['top', 'about', 'why', 'work', 'cta', 'services', 'testimonials', 'process', 'contact'])
 const DEVICES = new Set(['phone', 'tablet', 'desktop'])
 const TTL = 34000000 // keep the daily city data for about 13 months
-const BOT = /bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit|slurp|monitor/i
+const BOT = /bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit|facebookcatalog|meta-external|whatsapp|telegram|skypeuri|slurp|monitor|python|curl|wget|go-http|okhttp|java\/|axios|node-fetch|scrapy|phantom|puppeteer|playwright|selenium/i
 
 const bucketOf = (s) => TIME_BUCKETS.find(([max]) => s < max)[1]
 

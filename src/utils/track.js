@@ -28,7 +28,34 @@ function visitorId() {
   return browserId
 }
 
+// Link-preview scanners (LinkedIn, Outlook, WhatsApp, Instagram...) open the page in a real browser on a cloud server,
+// but never scroll, touch, move the mouse or type. So nothing is sent until the visitor does one of those;
+// until then events wait in a queue, and if no human sign ever comes, the visit is never recorded.
+let human = false
+const queue = []
+function looksAutomated() {
+  const ua = navigator.userAgent || ''
+  return navigator.webdriver || /headless|bot|crawl|spider|preview|lighthouse|phantom|puppeteer|playwright|selenium/i.test(ua) ||
+    !window.outerWidth || !window.outerHeight || !screen.width
+}
+function watchForHuman() {
+  if (looksAutomated()) return
+  const evs = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown']
+  const go = (e) => {
+    if (human || (e && e.isTrusted === false)) return
+    human = true
+    evs.forEach((n) => window.removeEventListener(n, go, true))
+    queue.splice(0).forEach(post)
+  }
+  evs.forEach((n) => window.addEventListener(n, go, { capture: true, passive: true }))
+}
+
 function send(payload) {
+  if (human) post(payload)
+  else if (queue.length < 50) queue.push(payload)
+}
+
+function post(payload) {
   try {
     const data = JSON.stringify({ ...payload, vid: visitorId() })
     if (navigator.sendBeacon && navigator.sendBeacon('/api/track', new Blob([data], { type: 'text/plain' }))) return
@@ -95,6 +122,7 @@ export const TRACKED_SECTIONS = ['top', 'work', 'cta', 'why', 'testimonials', 'p
 export function initTrack() {
   if (skip()) return
   on = true
+  watchForHuman()
   ref = source()
   const device = window.matchMedia('(max-width: 767px)').matches ? 'phone' : window.matchMedia('(max-width: 1100px)').matches ? 'tablet' : 'desktop'
   send({ type: 'visit', ref, device })
