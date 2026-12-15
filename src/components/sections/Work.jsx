@@ -11,6 +11,7 @@ import ProjectModal from '../ui/ProjectModal.jsx'
 import CardPeek from '../ui/CardPeek.jsx'
 import { CATEGORIES, METHODS, PROJECTS, HAS_REAL_WORK } from '../../data/projects.js'
 import HandNote from '../ui/HandNote.jsx'
+import okHand from '../../assets/images/ok-hand.svg' // same emoji drawing on every device (system emoji fonts differ in width and spacing)
 import './Work.css'
 
 gsap.registerPlugin(ScrollTrigger, Flip)
@@ -53,7 +54,7 @@ function GoodWord() {
       <span aria-hidden="true">GO</span>
       <span className="good__slot" aria-hidden="true">
         <span className="good__o">O</span>
-        <span className="good__e">👌</span>
+        <span className="good__e"><img src={okHand} alt="" draggable={false} /></span>
       </span>
       <span aria-hidden="true">D</span>
     </span>
