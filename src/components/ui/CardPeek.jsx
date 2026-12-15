@@ -48,7 +48,9 @@ export default function CardPeek({ project }) {
   }, [frames])
 
   if (!frames.length) return null
-  const fit = project.fit || 'contain'
+  // Same look as the card's own cover: whole artwork on a blurred copy of itself (no cropping).
+  // Only very tall UI pages keep 'cover', like their card does.
+  const fit = project.tall ? (project.fit || 'cover') : 'contain'
   return (
     <span ref={ref} className={`peek${idx >= 0 ? ' is-on' : ''}`} aria-hidden="true">
       {armed && frames.map((im, i) => (
