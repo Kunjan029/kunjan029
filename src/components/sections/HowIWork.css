@@ -9,7 +9,7 @@
 @media (min-width: 1000px) { .hw__steps { grid-template-columns: repeat(4, 1fr); gap: var(--space-5); } }
 .hw__step { padding: clamp(1.25rem, 2.2vw, 1.75rem); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); background: var(--color-card); transition: border-color var(--duration-base) ease; }
 @media (hover: hover) { .hw__step:hover { border-color: var(--color-accent); } }
-.hw__n { display: block; font-family: var(--font-heading); font-size: var(--text-3xl, 2.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.hw__n { display: block; font-family: var(--font-display); font-size: var(--text-3xl, 2.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 .hw__step h3 { margin-top: var(--space-5); font-size: var(--text-lg); letter-spacing: -0.02em; }
 .hw__step p { margin-top: var(--space-2); color: var(--color-text-muted); line-height: 1.6; }
 

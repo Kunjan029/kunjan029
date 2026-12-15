@@ -11,8 +11,9 @@
   --color-border-strong: rgb(242 240 234 / 0.2);
 
   /* Typography */
-  --font-heading: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Big Shoulders Display Variable', 'Big Shoulders Display', 'Arial Narrow', sans-serif; /* big titles and numbers only */
+  --font-heading: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; /* small heads, labels, buttons */
+  --font-body: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --font-hand: 'Caveat Variable', 'Caveat', 'Segoe Print', cursive;
 

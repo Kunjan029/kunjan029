@@ -156,7 +156,7 @@
   inset: 0 0 18%;
   display: grid;
   place-items: center;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 34cqw;
   font-weight: 700;
   letter-spacing: -0.06em;

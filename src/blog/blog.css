@@ -10,7 +10,7 @@
 
 .bl-wrap { padding-block: var(--space-8) var(--space-9); }
 .bl-kicker { font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 var(--space-4); }
-.bl-title { font-family: var(--font-heading); font-size: var(--text-2xl); line-height: var(--leading-snug); letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-5); text-wrap: balance; }
+.bl-title { font-family: var(--font-display); font-size: var(--text-2xl); line-height: var(--leading-snug); letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-5); text-wrap: balance; }
 .bl-meta { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0 0 var(--space-7); }
 
 .bl-post { font-size: 1.0625rem; line-height: 1.75; color: var(--color-text); }

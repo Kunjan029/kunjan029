@@ -23,7 +23,7 @@
 }
 .why__card.is-pending { opacity: 0; transform: translateY(20px); }
 .why__num {
-  font-family: var(--font-heading); font-stretch: 72%; font-weight: 800; font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem); line-height: 0.9;
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem); line-height: 0.9;
   color: transparent; -webkit-text-stroke: 1.5px var(--color-accent);
 }
 .why__card h3 { font-size: var(--text-xl, 1.5rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 22ch; }

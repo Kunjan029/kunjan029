@@ -97,7 +97,7 @@
 /* Typographic break between project groups */
 .work__break {
   display: grid; max-width: none; margin-block: var(--space-4);
-  font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.05em;
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.05em;
   font-size: clamp(2.4rem, 0.6rem + 8.6vw, 9.5rem); color: var(--color-text);
 }
 .work__break i { font-style: normal; color: var(--color-accent); }

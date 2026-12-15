@@ -1,8 +1,9 @@
 /* Order matters: tokens -> reset -> base -> components -> utilities */
-/* Self-hosted fonts (no Google Fonts request): Archivo with width + weight axes, Caveat for hand-written notes */
-@import '@fontsource-variable/archivo/standard.css';
-@import '@fontsource-variable/archivo/standard-italic.css';
-@import '@fontsource-variable/caveat/wght.css';
+/* Self-hosted fonts (no Google Fonts request): Big Shoulders Display for headings, Schibsted Grotesk for text, Caveat for hand-written notes */
+@import '@fontsource-variable/big-shoulders-display';
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/schibsted-grotesk/wght-italic';
+@import '@fontsource-variable/caveat/wght';
 @import './variables.css';
 @import './reset.css';
 @import './base.css';

@@ -14,7 +14,7 @@
 }
 .pv__frame { display: grid; justify-items: center; gap: 0.35rem; }
 .pv__name {
-  font-family: var(--font-heading); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em;
+  font-family: var(--font-display); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em;
   font-size: clamp(3rem, min(46cqw, 62cqh), 14rem); color: transparent;
   -webkit-text-stroke: 1.5px var(--color-border-strong);
 }
