@@ -3,12 +3,13 @@ import Container from '../ui/Container.jsx'
 import Button from '../ui/Button.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import { scrollToId } from '../../utils/scrollTo.js'
+import HandNote from '../ui/HandNote.jsx'
 import './WhyHire.css'
 
 const REASONS = [
-  { title: '16+ years of real design work', text: 'Started in 2011 designing wedding albums, and grew through graphics, advertising and e-commerce. I have seen what works across many formats and many kinds of clients.' },
-  { title: 'Built for e-commerce', text: 'Amazon A+ content, product visuals and marketplace creatives that explain a product clearly and make a listing look trustworthy.' },
-  { title: 'One designer, many formats', text: 'Social media, advertising, branding, photo editing from a single person with deep Photoshop and Illustrator skills, so your visuals feel consistent from post to product page.' },
+  { title: 'I learnt on wedding albums', text: 'My first paid work, in 2011, was wedding albums, where families check every face and every page. That taught me patience and detail early. Since then: an IT company from 2019, and years of brand, ad and e-commerce work.' },
+  { title: 'I design listings to sell, not just to look nice', text: 'On Amazon an image has a few seconds to answer a buyer’s question. Main image, infographics, A+ content: I plan what each one has to say first, then make it look good.' },
+  { title: 'Same designer, post to product page', text: 'Social posts, ads, carousels, retouching and listing images from one person. Your brand won’t look like five different freelancers made it.' },
 ]
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -40,7 +41,10 @@ export default function WhyHire() {
         <h2 id="why-title" className="why__title">
           <span className="line"><Reveal text="WHY HIRE ME." accentDots /></span>
         </h2>
-        <p className="why__lead">If you need a designer who can handle the whole visual side of a brand, this is what you get.</p>
+        <div className="why__leadrow">
+          <p className="why__lead">Short answer: I’ve been doing this a long time, and I still care about the small stuff.</p>
+          <HandNote arrow="down" tilt={4} className="why__note">three honest reasons, no buzzwords</HandNote>
+        </div>
 
         <ol className="why__grid" ref={gridRef} role="list">
           {REASONS.map(({ title, text }, i) => (

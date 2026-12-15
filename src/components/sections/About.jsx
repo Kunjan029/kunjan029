@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Layers, Palette, Shapes, Sparkles } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import Availability from '../ui/Availability.jsx'
 import Reveal from '../ui/Reveal.jsx'
@@ -39,10 +38,10 @@ const STAT_GROUPS = [
 ]
 
 const FACTS = [
-  { v: 'year', icon: Layers, hook: '2009', fact: 'Photoshop has been part of my life since 2009.' },
-  { v: 'lab', icon: Palette, hook: 'Style lab', fact: 'I love experimenting with visual styles.' },
-  { v: 'morph', icon: Shapes, hook: 'Complex in, simple out', fact: 'I enjoy turning complex ideas into simple visuals.' },
-  { v: 'spark', icon: Sparkles, hook: 'Still curious', fact: 'I’m always curious about new creative tools and workflows.' },
+  { v: 'year', hook: '2009', fact: 'The year I first opened Photoshop. It has been open on my screen most days since.' },
+  { v: 'lab', hook: 'Wedding albums', fact: 'My first paid design work, back in 2011. Best training in patience a designer can get.' },
+  { v: 'morph', hook: '500+ events', fact: 'I have volunteered at more than 500 design and tech community events around Ahmedabad.' },
+  { v: 'spark', hook: '400% zoom', fact: 'I will zoom in that far to find a 1px misalignment. Then fix it.' },
 ]
 
 export default function About() {
@@ -115,10 +114,10 @@ export default function About() {
         <div className="about__intro">
           <p className="about__label">BEHIND THE PIXELS</p>
           <h2 className="about__title">
-            <span className="line"><Reveal text="NOT JUST A DESIGNER." accentDots /></span>
-            <span className="line"><Reveal text="A CREATIVE MIND." accentDots /></span>
+            <span className="line"><Reveal text="STILL HOOKED ON" /></span>
+            <span className="line"><Reveal text="PHOTOSHOP." accentDots /></span>
           </h2>
-          <p className="about__lead">Every pixel has a purpose. Every project has a story. I bring that care, and a strong eye for visual communication, to every brand I work with, as a team member or a freelance partner.</p>
+          <p className="about__lead">I started out designing wedding albums in 2011, moved to a graphics-focused IT company in 2019, and these days I mostly design for e-commerce and social media. Sixteen years in, I still learn something on almost every project, and I still enjoy it.</p>
           <ul className="about__marks" role="list">
             <li>Photoshop expert, since 2009</li>
           </ul>
@@ -208,7 +207,7 @@ export default function About() {
           <h3 className="block__title">Fun facts</h3>
           <p className="block__hint">Hover or tap a card to flip it.</p>
           <div className="facts__grid">
-            {FACTS.map(({ v, icon: Icon, hook, fact }, i) => (
+            {FACTS.map(({ v, hook, fact }, i) => (
               <button
                 key={v}
                 type="button"
@@ -222,7 +221,6 @@ export default function About() {
                 <span className="fact__inner">
                   <span className="fact__face fact__front">
                     <span className="fact__deco" aria-hidden="true" />
-                    <Icon size={26} strokeWidth={1.75} aria-hidden="true" />
                     <span className="fact__hook">{hook}</span>
                   </span>
                   <span className="fact__face fact__back">{fact}</span>

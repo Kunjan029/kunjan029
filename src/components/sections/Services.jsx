@@ -118,13 +118,13 @@ const PhotoArt = () => (
 
 // Delete or set `enabled: false` on an entry to hide a service. Numbers re-sequence automatically.
 const SERVICES = [
-  { id: 'social', Art: SocialArt, title: 'Social Media Creatives', text: 'Social media post design with scroll-stopping visuals that help brands communicate consistently and stand out on Instagram, Facebook and LinkedIn.' },
-  { id: 'carousel', Art: CarouselArt, title: 'Carousel Design', text: 'Well-structured, visually engaging carousels that turn information into content people want to explore.' },
-  { id: 'product', Art: ProductArt, title: 'E-commerce Product Visuals', text: 'Amazon A+ content, product imagery and marketplace visuals designed to showcase products and communicate their value.' },
-  { id: 'ads', Art: AdsArt, title: 'Advertising Creatives', text: 'Creative advertising visuals and ad creatives designed to capture attention and communicate campaign messages effectively.' },
+  { id: 'social', Art: SocialArt, title: 'Social Media Creatives', text: 'Posts for Instagram, Facebook and LinkedIn that look like one brand, not a pile of templates. Type, colours and layouts stay consistent, so the feed holds together.' },
+  { id: 'carousel', Art: CarouselArt, title: 'Carousel Design', text: 'Carousels where each slide earns the next swipe: a clear hook, one idea per slide, and a last slide that tells people what to do.' },
+  { id: 'product', Art: ProductArt, title: 'E-commerce Product Visuals', text: 'Amazon listing images, A+ content and marketplace visuals, planned so a buyer gets the answer from the images before reading a single bullet point.' },
+  { id: 'ads', Art: AdsArt, title: 'Advertising Creatives', text: 'Ad creatives for campaigns and events, in every size the plan needs, with the main message readable at a glance.' },
   {
     id: 'photo', Art: PhotoArt, title: 'Photo Editing',
-    text: 'Refined, polished imagery, from careful retouching to creative composites, finished to a standard brands can publish with confidence.',
+    text: 'Retouching, cut-outs, background swaps, colour correction and composites. The kind of cleanup you only notice when it’s missing.',
     points: ['Professional photo retouching', 'Image manipulation', 'Background removal and replacement', 'Colour correction and enhancement', 'E-commerce product photo enhancement', 'Creative compositing'],
   },
 ].filter((s) => s.enabled !== false)
@@ -178,10 +178,10 @@ export default function Services() {
         <div className="svs__intro">
           <p className="svs__label">WHAT I DO / 004</p>
           <h2 className="svs__title">
-            <span className="line"><Reveal text="GOOD IDEAS." accentDots /></span>
-            <span className="line"><Reveal text="GREAT VISUALS." accentDots /></span>
+            <span className="line"><Reveal text="WHAT I MAKE," /></span>
+            <span className="line"><Reveal text="MOST DAYS." accentDots /></span>
           </h2>
-          <p className="svs__lead">Five core design skills I bring to a full-time role, a freelance project or an ongoing collaboration.</p>
+          <p className="svs__lead">The five kinds of work I do most often. If your brief fits one of these, I’ve probably done something close to it before.</p>
         </div>
 
         <div className="svs__grid">

@@ -6,6 +6,7 @@ import Availability from '../ui/Availability.jsx'
 import portrait from '../../assets/images/kunjan-portrait.webp'
 import portraitSm from '../../assets/images/kunjan-portrait-sm.webp'
 import { scrollToId } from '../../utils/scrollTo.js'
+import HandNote from '../ui/HandNote.jsx'
 import './Hero.css'
 
 const LINES = [
@@ -131,6 +132,7 @@ export default function Hero() {
           <p className="hero__sub">Amazon listing images, social media creatives and carousels for brands</p>
 
           <div className="hero__visual">
+            <HandNote arrow="down" tilt={-5} className="hero__note">yes, that's me. still zooming to 400% to check every edge</HandNote>
             <figure className="hero__portrait">
               <img
                 src={portrait}
@@ -148,7 +150,7 @@ export default function Hero() {
               <svg className="badge__svg" viewBox="0 0 120 120">
                 <defs><path id="badge-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
                 <circle cx="60" cy="60" r="59" fill="var(--color-card)" stroke="var(--color-border-strong)" />
-                <text><textPath href="#badge-circle" textLength="272" lengthAdjust="spacing">BRANDING • SOCIAL • AMAZON • VIDEO EDITING • </textPath></text>
+                <text><textPath href="#badge-circle" textLength="272" lengthAdjust="spacing">BRANDING • SOCIAL • AMAZON • PHOTO EDITING • </textPath></text>
                 <g stroke="var(--color-accent)" strokeWidth="4" strokeLinecap="round"><path d="M60 46v28" /><path d="M47.9 53l24.2 14" /><path d="M47.9 67l24.2-14" /></g>
               </svg>
             </div>
@@ -157,7 +159,7 @@ export default function Hero() {
 
         <div className="hero__bottom">
           <p className="hero__text">
-            Hi, I'm Kunjan, a graphic designer from Ahmedabad with 16+ years behind Photoshop. Open to full-time roles and freelance projects.
+            Hi, I'm Kunjan. I opened Photoshop for the first time in 2009 and never really closed it. Today I design for brands from Ahmedabad, and I'm open to full-time roles and freelance projects.
           </p>
           <div className="hero__actions">
             <Button href="#work" size="lg" onClick={go('work')}>Explore My Work</Button>

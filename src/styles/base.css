@@ -27,6 +27,18 @@ h6 {
   text-wrap: balance;
 }
 
+/* Big display headings: condensed, heavy Archivo, closer to a print/poster feel than a UI kit */
+h1,
+h2 {
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* Section titles set their own tight tracking for the old face; the condensed face needs air between letters and words */
+h1[class],
+h2[class] { letter-spacing: -0.008em; word-spacing: 0.04em; }
+
 h1 { font-size: var(--text-3xl); }
 h2 { font-size: var(--text-2xl); }
 h3 { font-size: var(--text-xl); line-height: var(--leading-snug); }

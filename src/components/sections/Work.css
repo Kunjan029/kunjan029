@@ -219,3 +219,4 @@
 }
 @keyframes card-shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .work-card__media.has-img:not(.is-loaded)::after { animation: none; } }
+.work__note { display: flex; margin-top: var(--space-5); margin-left: clamp(0rem, 20vw, 22rem); }

@@ -1,0 +1,18 @@
+.hnote {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.5rem);
+  line-height: 1.1;
+  color: var(--color-accent);
+  transform: rotate(var(--tilt, -3deg));
+  pointer-events: none;
+  user-select: none;
+}
+.hnote__text { max-width: 17rem; text-wrap: balance; }
+.hnote__arrow { flex: none; width: 2.6rem; height: auto; margin-top: 0.4rem; }
+.hnote--down { flex-direction: column; }
+.hnote--down .hnote__arrow { margin: 0.2rem 0 0 1.5rem; }
+.hnote--left { flex-direction: row-reverse; }

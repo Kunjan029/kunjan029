@@ -1,4 +1,8 @@
 /* Order matters: tokens -> reset -> base -> components -> utilities */
+/* Self-hosted fonts (no Google Fonts request): Archivo with width + weight axes, Caveat for hand-written notes */
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/archivo/standard-italic.css';
+@import '@fontsource-variable/caveat/wght.css';
 @import './variables.css';
 @import './reset.css';
 @import './base.css';
