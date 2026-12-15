@@ -202,7 +202,6 @@ const RAW_PROJECTS = [
   {
     id: 'festive', title: 'Festive Campaigns', line: 'Festive social media posts for brands: Navratri, Ganesh Chaturthi, Independence Day, Republic Day, Christmas, New Year', category: 'social-media', method: 'non-ai',
     tags: ['Instagram', 'Festive', 'Social media'],
-    cover: img('festive-cover.webp'), // three posts side by side, so the wide card is filled edge to edge (no blurred side fill)
     images: [
       { src: img('keroluxe-festive-2.webp'), caption: 'Navratri' },
       { src: img('festive-1.webp'), caption: 'Ganesh Chaturthi' },
