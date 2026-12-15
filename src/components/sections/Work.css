@@ -114,7 +114,7 @@
 .good__slot { position: relative; display: inline-block; perspective: 600px; }
 .good__o, .good__e { display: inline-block; transition: transform 0.55s cubic-bezier(.3,1.4,.5,1), opacity 0.25s ease; backface-visibility: hidden; }
 .good__e {
-  position: absolute; inset: 0 0.02em 0 -0.14em; display: grid; place-items: center; font-size: 0.56em; letter-spacing: 0; line-height: 1;
+  position: absolute; inset: 0 0.22em 0 -0.34em; display: grid; place-items: center; font-size: 0.56em; letter-spacing: 0; line-height: 1;
   font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; -webkit-text-stroke: 0;
   opacity: 0; transform: rotateY(-90deg) scale(0.6);
 }
