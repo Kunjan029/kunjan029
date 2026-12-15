@@ -11,7 +11,6 @@ import ProjectModal from '../ui/ProjectModal.jsx'
 import CardPeek from '../ui/CardPeek.jsx'
 import { CATEGORIES, METHODS, PROJECTS, HAS_REAL_WORK } from '../../data/projects.js'
 import HandNote from '../ui/HandNote.jsx'
-import okHand from '../../assets/images/ok-hand.svg' // same emoji drawing on every device (system emoji fonts differ in width and spacing)
 import './Work.css'
 
 gsap.registerPlugin(ScrollTrigger, Flip)
@@ -26,37 +25,56 @@ const used = (key) => (o) => o.id === 'all' || !HAS_REAL_WORK || PROJECTS.some((
 const CATS = CATEGORIES.filter(used('category'))
 const METHS = METHODS.filter(used('method'))
 
-// "GOOD": the second O flips into the 👌 emoji once when the line scrolls in, and again on hover.
-function GoodWord() {
+// "GOOD" is dragged in like a text layer in a design tool: the line first reads "MORE DESIGN.",
+// then a cursor brings the selected GOOD layer in from the side, DESIGN makes room and GOOD drops into place.
+// Plays once when the title scrolls in. With reduced motion (or no JS) the line simply reads "MORE GOOD DESIGN.".
+function GoodDrop() {
   const ref = useRef(null)
-  const [ok, setOk] = useState(false)
-  const timer = useRef(0)
-  const play = () => {
-    clearTimeout(timer.current)
-    setOk(true)
-    timer.current = setTimeout(() => setOk(false), 2200)
-  }
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) return
-    let t
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      io.disconnect()
-      t = setTimeout(play, 500)
-    }, { threshold: 0.8 })
-    io.observe(el)
-    return () => { io.disconnect(); clearTimeout(t); clearTimeout(timer.current) }
+  useLayoutEffect(() => {
+    const root = ref.current
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const slot = root.querySelector('.gd__slot')
+    const word = root.querySelector('.gd__word')
+    const box = root.querySelector('.gd__box')
+    const tag = root.querySelector('.gd__tag')
+    const cur = root.querySelector('.gd__cursor')
+    // Hidden start state right away; distances are measured when it plays (after the web fonts have loaded)
+    gsap.set(slot, { width: 0 })
+    gsap.set(word, { opacity: 0 })
+    let tl = null
+    const play = () => {
+      const full = slot.scrollWidth
+      const r = word.getBoundingClientRect()
+      tag.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`
+      const fromX = Math.max(window.innerWidth - r.left + 40, 300) // just past the right edge of the screen
+      gsap.set(word, { x: fromX, y: '-0.28em', rotation: 6, color: 'rgb(242 240 234 / 0.45)' }) // half-transparent ghost while dragged, like in Figma
+      gsap.set([box, cur], { opacity: 1 })
+      tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, delay: 1.1, onComplete: () => gsap.set(slot, { clearProps: 'width' }) })
+      tl.to(word, { opacity: 1, duration: 0.2 }, 0)
+        .to(word, { x: 0, rotation: -2, duration: 1.1 }, 0)
+        .to(slot, { width: full, duration: 0.6, ease: 'power2.inOut' }, 0.4)
+        .to(word, { y: 0, rotation: 0, duration: 0.45, ease: 'back.out(2.2)' }, 1.1)
+        .to(word, { color: 'rgb(242 240 234 / 1)', duration: 0.15, ease: 'none' }, 1.1)
+        .to(cur, { x: '0.5em', y: '0.4em', opacity: 0, duration: 0.5, ease: 'power2.in' }, 1.55)
+        .to(box, { opacity: 0, duration: 0.35, ease: 'none' }, 1.7)
+    }
+    const st = ScrollTrigger.create({ trigger: root, start: 'top 80%', once: true, onEnter: () => (document.fonts?.ready || Promise.resolve()).then(play) })
+    return () => { st.kill(); tl?.kill(); gsap.set([slot, word, box, cur], { clearProps: 'all' }) }
   }, [])
   return (
-    <span ref={ref} className={`good${ok ? ' is-ok' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && !ok && play()} aria-label="GOOD">
-      <span aria-hidden="true">GO</span>
-      <span className="good__slot" aria-hidden="true">
-        <span className="good__o">O</span>
-        <span className="good__e"><img src={okHand} alt="" draggable={false} /></span>
+    <span ref={ref} className="gd">
+      <span className="gd__slot">
+        <span className="gd__word">
+          GOOD
+          <span className="gd__box" aria-hidden="true">
+            <i /><i /><i /><i />
+            <span className="gd__tag" />
+          </span>
+          <svg className="gd__cursor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 2.5l15.5 9.2-6.9 1.6 3.9 7-2.9 1.6-3.9-7.1-4.9 4.9z" />
+          </svg>
+        </span>{' '}
       </span>
-      <span aria-hidden="true">D</span>
     </span>
   )
 }
@@ -232,7 +250,7 @@ export default function Work() {
           <p className="work__label">SELECTED WORK / 001</p>
           <h2 className="work__title">
             <span className="line"><Reveal text="LESS TALK." accentDots /></span>
-            <span className="line"><Reveal text="MORE GOOD DESIGN." accentDots custom={{ GOOD: <GoodWord /> }} /></span>
+            <span className="line line--drop"><Reveal text="MORE" />{' '}<GoodDrop /><Reveal text="DESIGN." accentDots /></span>
           </h2>
           <p className="work__lead">Amazon listings, social media creatives and campaigns for real brands, plus a few personal brand concepts.</p>
           <HandNote arrow="down" tilt={-3} className="work__note">layouts and type are done by me, by hand. where AI helped, the card says so</HandNote>
