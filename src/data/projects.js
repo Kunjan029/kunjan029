@@ -149,6 +149,11 @@ const STORIES = {
     approach: 'Cleaned the product, corrected colour and lighting, and placed it in a styled scene with soft shadows so it feels premium. Shown as before and after to make the difference clear.',
     outcome: 'Product shots that look consistent across a catalogue and ready for ads and listings.',
   },
+  'wedding-photo-editing': {
+    problem: 'Outdoor wedding photos come out of the camera with harsh sun, green colour casts and uneven skin tones, and each frame looks a little different.',
+    approach: 'Balanced exposure and white balance, calmed the greens, kept skin tones warm and natural, and brought out the detail in the outfits and jewellery. Graded the set with one consistent look, with a black and white version where the moment suited it.',
+    outcome: 'A soft, consistent album look that feels natural, not over-edited. Faces are blurred here to protect the couple\'s privacy.',
+  },
   'photo-editing': {
     problem: 'Photos shot in imperfect light need to look natural, not over-edited.',
     approach: 'Worked on exposure, colour balance and detail first, then fine retouching, keeping the original character of the photo.',
@@ -221,6 +226,11 @@ const RAW_PROJECTS = [
   {
     id: 'product-retouching', title: 'Product Retouching', line: 'Product photo retouching for e-commerce, before and after', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
     images: ['retouching-1.jpg', 'retouching-2.jpg', 'retouching-3.jpg', 'retouching-4.jpg', 'retouching-5.jpg'].map((f) => img(f)),
+  },
+  {
+    id: 'wedding-photo-editing', title: 'Wedding Photo Editing', line: 'Wedding photo colour grading and retouching, before and after (faces blurred for privacy)', category: 'photo-editing', method: 'non-ai', presentation: 'viewer', fit: 'contain',
+    tags: ['Wedding', 'Colour grading', 'Retouching'],
+    images: Array.from({ length: 5 }, (_, i) => img(`wedding-edit-${i + 1}.webp`)),
   },
   { id: 'amazon-a-plus', slot: true, title: 'Amazon A+ Content', line: 'Amazon A+ content for a skincare brand', category: 'e-commerce', method: 'non-ai', presentation: 'viewer', fit: 'contain', placeholderCount: 5, images: [] },
   {
