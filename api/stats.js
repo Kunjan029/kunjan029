@@ -79,6 +79,33 @@ export default async function handler(req, res) {
     vref = minus(vref, scanRef)
     vdev = minus(vdev, scanDev)
     selHd = minus(selHd, scanHour)
+
+    // ---------- Burst bots: link checkers from cities not in the list above ----------
+    // 2+ brand-new IDs from the same city and the same link within 3 minutes, none of them ever clicking or coming back
+    // (e.g. 3 IDs from Dulles Town Center in one minute = an email/LinkedIn security scanner). Removed from every number too.
+    const bev = (events || []).map((e) => { const [t, pl, what = ''] = String(e).split('|'); return { t: Number(t), pl, what, id: (what.match(/· ID (\w+)/) || [])[1] || '', ref: (what.match(/^visit via (.+?) \(/) || [])[1] || '', dev: (what.match(/^visit via .+? \((\w+)\)/) || [])[1] || '' } })
+    const realIds = new Set(bev.filter((x) => x.id && (x.what.startsWith('clicked') || / · returning/.test(x.what))).map((x) => x.id))
+    const fresh = bev.filter((x) => x.id && x.what.startsWith('visit') && !realIds.has(x.id) && !SCANNER_PLACE.test(x.pl) && !/^Unknown/.test(x.pl))
+    const burstIds = new Set()
+    fresh.forEach((a) => {
+      const near = fresh.filter((b) => b.pl === a.pl && b.ref === a.ref && Math.abs(b.t - a.t) <= 180000)
+      if (new Set(near.map((b) => b.id)).size >= 2) near.forEach((b) => burstIds.add(b.id))
+    })
+    if (burstIds.size) {
+      const bRef = {}, bDev = {}, bHour = {}, bDay = {}, bCountry = {}, bCity = {}, bSelCity = {}
+      const inc = (o, k) => { o[k] = (o[k] || 0) + 1 }
+      fresh.filter((x) => burstIds.has(x.id)).forEach((x) => {
+        const at = new Date(x.t + 19800000), d = at.toISOString().slice(0, 10)
+        inc(bRef, x.ref); inc(bDev, x.dev); inc(bDay, d); inc(bCountry, x.pl.split(', ').pop()); inc(bCity, x.pl)
+        if (d === sel) { inc(bSelCity, x.pl); inc(bHour, at.getUTCHours()) }
+      })
+      const nB = Object.values(bCity).reduce((a, n) => a + n, 0)
+      vt = Math.max(0, (Number(vt) || 0) - nB)
+      vc = minus(vc, bCountry); vcity = minus(vcity, bCity); vd = minus(vd, bDay)
+      selVisits = Math.max(0, (Number(selVisits) || 0) - (bDay[sel] || 0)); selVd = minus(selVd, bSelCity)
+      vref = minus(vref, bRef); vdev = minus(vdev, bDev); selHd = minus(selHd, bHour)
+      vcount = flat(pairs(vcount).filter(([id]) => !burstIds.has(id)))
+    }
     const visitsByDay = Object.fromEntries(pairs(vd))
     const series = dayKeys.map((d, i) => ({ d, v: visitsByDay[d] || 0, c: pairs(clicksByDay[i]).reduce((a, [, n]) => a + n, 0) }))
     const total = Number(vt) || 0
@@ -157,7 +184,7 @@ export default async function handler(req, res) {
     const SCANNER = SCANNER_PLACE
     const botTag = (pp, clicks) => !clicks && SCANNER.test(pp.place) ? '<span class="src src--d" title="Opened from a cloud server right after the link was shared: usually LinkedIn/Outlook/WhatsApp/Instagram checking the link, not a person">Likely link scanner</span>' : ''
     // Link scanners (cloud server, no clicks) are hidden from the activity list; totals are left unchanged
-    const isScanner = (pp) => SCANNER.test(pp.place) && !pp.list.some((x) => x.kind === 'click')
+    const isScanner = (pp) => burstIds.has(pp.id) || (SCANNER.test(pp.place) && !pp.list.some((x) => x.kind === 'click'))
     const hiddenScanners = [...people.values()].filter(isScanner).length
     const personCards = [...people.values()].filter((pp) => !isScanner(pp)).slice(0, 40).map((pp) => {
       const clicks = pp.list.filter((x) => x.kind === 'click').length
