@@ -14,7 +14,7 @@ export const CONTACT = {
   email: 'kunjan029@gmail.com', // confirmed by Kunjan
   linkedin: 'https://www.linkedin.com/in/kunjan-atara-768b86107/', // from the existing Framer portfolio
   instagram: '',
-  resume: 'https://drive.google.com/uc?export=download&id=1xYVu0V8hu_8Jd1RssQMvsQ1I0ZDKvBVn',
+  resume: '/Kunjan_Atara_Resume_2027.pdf', // 2027 resume, hosted on the site itself
 }
 
 export const getResume = () => CONTACT.resume?.trim() || ''
