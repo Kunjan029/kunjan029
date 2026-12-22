@@ -104,6 +104,11 @@ const STORIES = {
     approach: 'Followed one decision, a kitchen countertop, through seven disciplines, with one short line per slide. Slides 3 and 4 join into a single wide kitchen view to pull the swipe, and dark, light and line-drawing slides alternate to keep the pace.',
     outcome: 'An 11-slide story that explains a big idea through one familiar object and closes with a clear call to action.',
   },
+  'youtube-thumbnails': {
+    problem: 'A thumbnail is seen small, next to a dozen others, so the topic and the tension have to land before the title is read.',
+    approach: 'Put large faces first, kept the text to a few big words, and used colour to split the two sides of the argument. Glow outlines and strong contrast keep the people separate from the background on a phone.',
+    outcome: 'Thumbnails where the question is clear at a glance, even at small size.',
+  },
   'republic-day': {
     problem: 'Festival posts all look alike; a national day needs to feel respectful and still stand out.',
     approach: 'Used the tricolour as the colour system, one strong central symbol, and generous space around the greeting so the message stays calm and legible.',
@@ -221,6 +226,11 @@ const RAW_PROJECTS = [
     ],
   },
   // ---- After "Show all work" ----
+  {
+    id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'social-media', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
+    tags: ['YouTube', 'Thumbnails'],
+    images: Array.from({ length: 3 }, (_, i) => img(`yt-thumb-${i + 1}.webp`)),
+  },
   {
     id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
