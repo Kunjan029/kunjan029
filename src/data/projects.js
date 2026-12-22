@@ -99,6 +99,11 @@ const STORIES = {
     approach: 'Gave each slide one idea and one big line, kept a fixed header, slide counter and progress bar so the series feels like one piece, and used simple UI-style illustrations instead of stock photos. The colour flips on slide 7 to mark the key takeaway before the call to action.',
     outcome: 'A carousel that reads in seconds per slide, pulls people to the last slide, and ends with one clear ask.',
   },
+  'carousel-interior': {
+    problem: 'Most people think interior design is furniture and paint, so the studio needs to show the thinking behind it without turning the post into a lecture.',
+    approach: 'Followed one decision, a kitchen countertop, through seven disciplines, with one short line per slide. Slides 3 and 4 join into a single wide kitchen view to pull the swipe, and dark, light and line-drawing slides alternate to keep the pace.',
+    outcome: 'An 11-slide story that explains a big idea through one familiar object and closes with a clear call to action.',
+  },
   'republic-day': {
     problem: 'Festival posts all look alike; a national day needs to feel respectful and still stand out.',
     approach: 'Used the tricolour as the colour system, one strong central symbol, and generous space around the greeting so the message stays calm and legible.',
@@ -189,16 +194,15 @@ const RAW_PROJECTS = [
     images: Array.from({ length: 10 }, (_, i) => img(`amz-vitc-${i + 1}.webp`)),
   },
   {
+    id: 'carousel-interior', title: 'What Is Interior Design?', line: '11-slide Instagram carousel for an interior design studio, made as a design test', category: 'carousel', method: 'ai-assisted', fit: 'contain',
+    tags: ['Instagram', 'Carousel', 'Interior design'],
+    images: Array.from({ length: 11 }, (_, i) => img(`carousel-interior-${i + 1}.webp`)),
+  },
+  {
     id: 'carousel', title: 'Stop Posting Every Day', line: '8-slide Instagram carousel on social media strategy', category: 'carousel', method: 'non-ai', fit: 'contain',
     tags: ['Instagram', 'Carousel'],
     cover: img('carousel-posting-4.webp'), // strongest hook slide as the card image; the popup still starts at slide 1
     images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
-  },
-  {
-    id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
-    tags: ['Amazon', 'Listing images', 'Skincare'],
-    cover: img('amz-acne-gel-2.webp'),
-    images: Array.from({ length: 11 }, (_, i) => img(`amz-acne-gel-${i + 1}.webp`)),
   },
   {
     id: 'banners', title: 'Banners', line: 'Sale and promo banners with offers and coupon codes', category: 'advertising', method: 'non-ai', presentation: 'instagram', format: 'display-ad', fit: 'contain',
@@ -217,6 +221,12 @@ const RAW_PROJECTS = [
     ],
   },
   // ---- After "Show all work" ----
+  {
+    id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
+    tags: ['Amazon', 'Listing images', 'Skincare'],
+    cover: img('amz-acne-gel-2.webp'),
+    images: Array.from({ length: 11 }, (_, i) => img(`amz-acne-gel-${i + 1}.webp`)),
+  },
   {
     id: 'amazon-pigment-cream', title: 'Pigment Corrector Cream', line: 'Brightening cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
