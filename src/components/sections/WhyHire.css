@@ -5,31 +5,30 @@
 .why__leadrow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-top: var(--space-6); }
 .why__lead { font-size: var(--text-lg); max-width: 34rem; }
 .why__note { display: none; }
-@media (min-width: 900px) { .why__note { display: inline-flex; margin-right: 8%; } }
+@media (min-width: 900px) { .why__note { display: inline-flex; margin-right: 0; } }
 
-/* Editorial list, not a row of identical cards: big number, title and text on a line each, ruled like a printed page */
+/* Problem -> fix -> real work, ruled like a printed page */
 .why__grid { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; border-bottom: 1px solid var(--color-border-strong); }
 .why__card {
-  display: grid; grid-template-columns: 1fr; gap: var(--space-3);
-  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid; grid-template-columns: 1fr; gap: var(--space-4);
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
   border-top: 1px solid var(--color-border-strong);
   transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
   transition-delay: var(--d, 0s);
 }
-@media (min-width: 900px) {
-  .why__card { grid-template-columns: 7rem minmax(0, 1.1fr) minmax(0, 1fr); align-items: baseline; gap: var(--space-6); }
-  .why__card:nth-child(2) { padding-left: 6%; }
-  .why__card:nth-child(3) { padding-left: 2%; }
-}
+@media (min-width: 900px) { .why__card { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 17rem; align-items: center; gap: var(--space-6); } }
 .why__card.is-pending { opacity: 0; transform: translateY(20px); }
-.why__num {
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem); line-height: 0.9;
-  color: transparent; -webkit-text-stroke: 1.5px var(--color-accent);
-}
-.why__card h3 { font-size: var(--text-xl, 1.5rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 22ch; }
-.why__card p { color: var(--color-text-muted); line-height: 1.6; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .why__card:hover .why__num { color: var(--color-accent); } }
+.why__card h3 { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+.why__fix p { color: var(--color-text-muted); line-height: 1.6; }
+.why__see { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; margin-top: var(--space-2); padding: 0; background: none; border: 0; color: var(--color-accent); font: inherit; font-weight: 600; cursor: pointer; }
+.why__thumb { display: block; justify-self: start; max-width: 100%; padding: 0; border: 1px solid var(--color-border); border-radius: 14px; overflow: hidden; background: var(--color-card); cursor: pointer; }
+.why__thumb img { display: block; width: auto; height: auto; max-width: 100%; max-height: 12rem; transition: transform 0.5s var(--ease-out); }
+@media (min-width: 900px) { .why__thumb { justify-self: end; } .why__thumb img { max-height: 14rem; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .why__thumb:hover img { transform: scale(1.03); } .why__see:hover { text-decoration: underline; text-underline-offset: 4px; } }
 
-.why__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.why__review { display: grid; gap: var(--space-5); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.why__review p { margin-top: var(--space-3); max-width: 38rem; color: var(--color-text-muted); line-height: 1.6; }
+.why__reviewtitle { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem); line-height: 1.1; letter-spacing: -0.03em; }
+@media (min-width: 900px) { .why__review { grid-template-columns: 1fr auto; align-items: center; gap: var(--space-7); } }
 
 @media (prefers-reduced-motion: reduce) { .why__card { transition: none; } .why__card.is-pending { opacity: 1; transform: none; } }

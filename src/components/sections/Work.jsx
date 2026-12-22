@@ -211,6 +211,13 @@ export default function Work() {
     return () => { stop = true; io.disconnect() }
   }, [])
 
+  // Other sections (Sound familiar?) can open a project's popup by its id
+  useEffect(() => {
+    const open = (e) => { const p = PROJECTS.find((x) => x.id === e.detail); if (p) setSelected(p) }
+    window.addEventListener('open-project', open)
+    return () => window.removeEventListener('open-project', open)
+  }, [])
+
   // Scroll entrances + image parallax
   useLayoutEffect(() => {
     const root = rootRef.current

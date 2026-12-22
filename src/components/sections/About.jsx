@@ -117,7 +117,7 @@ export default function About() {
             <span className="line"><Reveal text="STILL HOOKED ON" /></span>
             <span className="line"><Reveal text="PHOTOSHOP." accentDots /></span>
           </h2>
-          <p className="about__lead">I started out designing wedding albums in 2011, moved to a graphics-focused IT company in 2019, and these days I mostly design for e-commerce and social media. Sixteen years in, I still learn something on almost every project, and I still enjoy it.</p>
+          <p className="about__lead">I started out designing wedding albums in 2011, where families check every face and every page. I moved to a graphics-focused IT company in 2019, and these days I mostly design for e-commerce and social media. Sixteen years in, I still learn something on almost every project, and I still enjoy it.</p>
           <ul className="about__marks" role="list">
             <li>Photoshop expert, since 2009</li>
           </ul>
