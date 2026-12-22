@@ -198,11 +198,13 @@ const RAW_PROJECTS = [
     cover: img('amz-vitc-2.webp'),
     images: Array.from({ length: 10 }, (_, i) => img(`amz-vitc-${i + 1}.webp`)),
   },
-  {
-    id: 'carousel-interior', title: 'What Is Interior Design?', line: '11-slide Instagram carousel for an interior design studio, made as a design test', category: 'carousel', method: 'ai-assisted', fit: 'contain',
-    tags: ['Instagram', 'Carousel', 'Interior design'],
-    images: Array.from({ length: 11 }, (_, i) => img(`carousel-interior-${i + 1}.webp`)),
-  },
+  // HIDDEN until the studio replies. To show it again: move carousel-interior-*.webp from src/assets/projects-hidden/ to
+  // src/assets/projects/ and uncomment this entry.
+  // {
+  //   id: 'carousel-interior', title: 'What Is Interior Design?', line: '11-slide Instagram carousel for an interior design studio, made as a design test', category: 'carousel', method: 'ai-assisted', fit: 'contain',
+  //   tags: ['Instagram', 'Carousel', 'Interior design'],
+  //   images: Array.from({ length: 11 }, (_, i) => img(`carousel-interior-${i + 1}.webp`)),
+  // },
   {
     id: 'carousel', title: 'Stop Posting Every Day', line: '8-slide Instagram carousel on social media strategy', category: 'carousel', method: 'non-ai', fit: 'contain',
     tags: ['Instagram', 'Carousel'],
@@ -226,6 +228,11 @@ const RAW_PROJECTS = [
     ],
   },
   // ---- After "Show all work" ----
+  {
+    id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'social-media', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
+    tags: ['YouTube', 'Thumbnails'],
+    images: Array.from({ length: 3 }, (_, i) => img(`yt-thumb-${i + 1}.webp`)),
+  },
   {
     id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'social-media', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
     tags: ['YouTube', 'Thumbnails'],
