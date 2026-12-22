@@ -212,10 +212,9 @@ const RAW_PROJECTS = [
     images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
   },
   {
-    id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
-    tags: ['Amazon', 'Listing images', 'Skincare'],
-    cover: img('amz-acne-gel-2.webp'),
-    images: Array.from({ length: 11 }, (_, i) => img(`amz-acne-gel-${i + 1}.webp`)),
+    id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'social-media', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
+    tags: ['YouTube', 'Thumbnails'],
+    images: Array.from({ length: 3 }, (_, i) => img(`yt-thumb-${i + 1}.webp`)),
   },
   {
     id: 'banners', title: 'Banners', line: 'Sale and promo banners with offers and coupon codes', category: 'advertising', method: 'non-ai', presentation: 'instagram', format: 'display-ad', fit: 'contain',
@@ -235,9 +234,10 @@ const RAW_PROJECTS = [
   },
   // ---- After "Show all work" ----
   {
-    id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'social-media', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
-    tags: ['YouTube', 'Thumbnails'],
-    images: Array.from({ length: 3 }, (_, i) => img(`yt-thumb-${i + 1}.webp`)),
+    id: 'amazon-acne-gel', title: 'Acne & Spot Gel', line: 'Acne and pigment gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
+    tags: ['Amazon', 'Listing images', 'Skincare'],
+    cover: img('amz-acne-gel-2.webp'),
+    images: Array.from({ length: 11 }, (_, i) => img(`amz-acne-gel-${i + 1}.webp`)),
   },
   {
     id: 'amazon-pigment-cream', title: 'Pigment Corrector Cream', line: 'Brightening cream: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',

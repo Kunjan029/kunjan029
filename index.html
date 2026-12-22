@@ -82,11 +82,57 @@
       }
     </script>
 
+    <script>
+      // Safety net for weak connections: if the site's own files fail to load, retry once, then show #fallback
+      // (name, intro, WhatsApp, resume) instead of a blank dark page. It hides itself as soon as the site renders.
+      (function () {
+        var KEY = 'ka-retry'
+        function root() { return document.getElementById('root') }
+        function up() { var r = root(); return !!(r && r.childElementCount) }
+        function show() { var f = document.getElementById('fallback'); if (f && !up()) f.hidden = false }
+        function failed() {
+          var tried = true
+          try { tried = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1') } catch (e) {}
+          if (tried) show()
+          else location.reload()
+        }
+        var handled = false
+        window.addEventListener('error', function (e) {
+          var t = e.target, u = t && (t.src || t.href)
+          if (handled || !u || !/^(SCRIPT|LINK)$/.test(t.tagName) || u.indexOf(location.origin + '/assets/') !== 0) return
+          handled = true
+          setTimeout(failed, 800)
+        }, true)
+        document.addEventListener('DOMContentLoaded', function () {
+          var timer = setTimeout(show, 8000)
+          new MutationObserver(function (_, o) {
+            if (!up()) return
+            o.disconnect(); clearTimeout(timer)
+            document.getElementById('fallback').hidden = true
+            if (!handled) try { sessionStorage.removeItem(KEY) } catch (e) {}
+          }).observe(root(), { childList: true })
+        })
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
   </head>
   <body>
     <div id="root"></div>
+    <div id="fallback" hidden>
+      <div style="position:fixed;inset:0;overflow:auto;box-sizing:border-box;padding:12vh 24px 40px;background:#0B0B0D;color:#F4F4EF;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5">
+        <div style="max-width:560px;margin:0 auto">
+          <p style="margin:0;font-size:34px;font-weight:800;line-height:1.15">Kunjan Atara<span style="color:#C6FF4D">.</span></p>
+          <p style="margin:8px 0 0;color:#A9A9A4;font-size:16px">Graphic Designer · Ahmedabad, India</p>
+          <p style="margin:24px 0 28px;font-size:18px">Amazon listing images, social media creatives and carousels for brands. Open to full-time roles and freelance.</p>
+          <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0">
+            <a href="https://wa.me/919537095635?text=Hi%20Kunjan%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;background:#C6FF4D;color:#0B0B0D">Chat on WhatsApp</a>
+            <a href="/Kunjan_Atara_Resume_2027.pdf" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:1px solid #4A4A4E;color:#F4F4EF">Download Resume</a>
+          </p>
+          <p style="margin:32px 0 0;color:#A9A9A4;font-size:15px">The full portfolio is taking a while to load. <a href="/" style="color:#C6FF4D">Try again</a></p>
+        </div>
+      </div>
+    </div>
     <noscript>
       <main>
         <h1>Kunjan Atara, graphic designer in Ahmedabad, open to full-time roles and freelance projects</h1>
