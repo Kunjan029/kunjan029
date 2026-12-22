@@ -7,7 +7,7 @@
   {
     id: 'my-project',                 // REQUIRED  unique, no spaces
     title: 'Real Project Title',      // REQUIRED
-    category: 'social-media',         // REQUIRED  social-media | carousel | amazon | e-commerce | advertising | photo-editing | ui-ux
+    category: 'social-media',         // REQUIRED  social-media | carousel | thumbnails | amazon | e-commerce | advertising | photo-editing | ui-ux
     line: 'What it is, in one line',  // shown under the thumbnail, e.g. 'Amazon A+ content for a skincare brand'
     method: 'non-ai',                 // REQUIRED  non-ai | ai-assisted | ai  (how the work was made)
     size: 'feature',                  // optional, no longer needed: the grid now alternates 7/5 columns by itself
@@ -56,6 +56,7 @@ export const CATEGORIES = [
   { id: 'all', label: 'All Work' },
   { id: 'social-media', label: 'Social Media' },
   { id: 'carousel', label: 'Carousel Design' },
+  { id: 'thumbnails', label: 'YT Thumbnails' },
   { id: 'amazon', label: 'Amazon Listings' },
   { id: 'e-commerce', label: 'E-commerce' },
   { id: 'advertising', label: 'Advertising' },
@@ -212,7 +213,7 @@ const RAW_PROJECTS = [
     images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
   },
   {
-    id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'social-media', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
+    id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'thumbnails', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
     tags: ['YouTube', 'Thumbnails'],
     images: Array.from({ length: 3 }, (_, i) => img(`yt-thumb-${i + 1}.webp`)),
   },
@@ -307,6 +308,7 @@ const RAW_PROJECTS = [
 const ALT_KIND = {
   'social-media': 'social media post design',
   carousel: 'Instagram carousel design',
+  thumbnails: 'YouTube thumbnail design',
   amazon: 'Amazon listing images',
   'e-commerce': 'e-commerce and Amazon product visual design',
   advertising: 'advertising creative design',
