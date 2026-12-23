@@ -3,7 +3,7 @@ import { ArrowUp } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import { getChannels } from '../../data/contact.js'
 import { scrollToId } from '../../utils/scrollTo.js'
-import FooterMark from './FooterMark.jsx'
+import FooterFile from './FooterFile.jsx'
 import './Footer.css'
 
 export default function Footer() {
@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
 
         <p className="foot__copy">© {year} Kunjan Atara. All rights reserved.</p>
-        <FooterMark />
+        <FooterFile />
       </Container>
     </footer>
   )

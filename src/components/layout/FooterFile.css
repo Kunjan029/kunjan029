@@ -1,0 +1,77 @@
+.ff { margin-top: var(--space-7); padding-bottom: var(--space-7); }
+
+/* ---------- The file ---------- */
+.ff__board { overflow: hidden; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-card); }
+.ff__bar { display: flex; justify-content: space-between; padding: 0.6rem 1rem; border-bottom: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.ff__canvas {
+  container-type: inline-size; position: relative; display: grid; place-items: center; height: clamp(17rem, 34vw, 27rem); overflow: hidden;
+  background: radial-gradient(var(--color-border-strong) 1px, transparent 1px) 0 0 / 22px 22px, var(--color-bg);
+}
+
+/* ---------- The design on it ---------- */
+.ff__name {
+  position: relative; display: flex; align-items: flex-end; padding: 0.06em 0.08em 0.05em; outline: 1.5px solid var(--color-accent);
+  font-family: var(--font-display); font-size: min(24cqw, 15rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.02em; color: var(--color-text);
+  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.ff__name--big1 { transform: scale(1.22); }
+.ff__name--big2 { transform: scale(1.6); }
+.ff__name--big3 { transform: scale(2.3); }
+.ff__name > i { position: absolute; width: 9px; height: 9px; background: var(--color-bg); border: 1.5px solid var(--color-accent); }
+.ff__name > i:nth-of-type(1) { left: -5px; top: -5px; } .ff__name > i:nth-of-type(2) { right: -5px; top: -5px; }
+.ff__name > i:nth-of-type(3) { left: -5px; bottom: -5px; } .ff__name > i:nth-of-type(4) { right: -5px; bottom: -5px; }
+.ff__l { display: block; transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--i) * 45ms), color 0.3s ease calc(var(--i) * 45ms), background-color 0.3s ease calc(var(--i) * 45ms), border-radius 0.4s ease; }
+.ff__dot { width: 0.12em; height: 0.12em; margin: 0 0 0.035em 0.03em; background: var(--color-accent); }
+
+/* "maybe some colour?" (three palettes) */
+.ff__name.c1 { --p1: #FF5FA2; --p2: #FFC53D; --p3: #3DDC97; }
+.ff__name.c2 { --p1: #6EA8FF; --p2: #FF8A4C; --p3: #F2F0EA; }
+.ff__name.c3 { --p1: #B28DFF; --p2: #2DE2E6; --p3: #FF6B6B; }
+.is-colour .ff__l:nth-child(3n + 1) { color: var(--p1); }
+.is-colour .ff__l:nth-child(3n + 2) { color: var(--p2); }
+.is-colour .ff__l:nth-child(3n) { color: var(--p3); }
+.is-colour .ff__dot { background: var(--p2); }
+
+/* "can we make it more fun?" */
+.is-fun { --a: 1; }
+.is-fun.f2 { --a: -1.6; }
+.is-fun.f3 { --a: 2.6; }
+.is-fun .ff__l:nth-child(1) { transform: rotate(calc(var(--a) * -9deg)) translateY(calc(var(--a) * -3%)); }
+.is-fun .ff__l:nth-child(2) { transform: rotate(calc(var(--a) * 6deg)) translateY(calc(var(--a) * 9%)); }
+.is-fun .ff__l:nth-child(3) { transform: rotate(calc(var(--a) * -5deg)) translateY(calc(var(--a) * -11%)); }
+.is-fun .ff__l:nth-child(4) { transform: rotate(calc(var(--a) * 12deg)) translateY(calc(var(--a) * 5%)); }
+.is-fun .ff__l:nth-child(5) { transform: rotate(calc(var(--a) * -8deg)) translateY(calc(var(--a) * -7%)); }
+.is-fun .ff__l:nth-child(6) { transform: rotate(calc(var(--a) * 9deg)) translateY(calc(var(--a) * 8%)); }
+.is-fun .ff__dot { border-radius: 50%; transform: translateY(calc(var(--a) * -220%)) scale(1.7); }
+
+/* ---------- The two people in the file ---------- */
+.ff__cur { --c: #7CC4FF; position: absolute; left: var(--x); top: var(--y); z-index: 2; display: flex; align-items: flex-start; transition: left 0.7s var(--ease-out), top 0.7s var(--ease-out); }
+.ff__cur--me { --c: var(--color-accent); }
+.ff__cur svg { flex: none; max-width: none; fill: var(--c); stroke: var(--color-bg); stroke-width: 1.4; stroke-linejoin: round; }
+.ff__tag { display: grid; width: max-content; max-width: min(15rem, 52cqw); margin: 1rem 0 0 -0.15rem; padding: 0.35rem 0.7rem; border-radius: 4px 14px 14px 14px; background: var(--c); color: var(--color-on-accent); font-size: var(--text-sm); line-height: 1.3; box-shadow: 0 8px 22px rgb(0 0 0 / 0.4); }
+.ff__tag b { font-size: 0.75rem; font-weight: 700; }
+/* Kunjan's label hangs to the left of his pointer, so replies never run off the right edge */
+.ff__cur--me { width: 0; }
+.ff__cur--me .ff__tag { position: absolute; right: -1.4rem; top: 1.1rem; margin: 0; border-radius: 14px 4px 14px 14px; }
+
+/* ---------- The visitor's turn ---------- */
+.ff__turn { display: grid; justify-items: center; gap: var(--space-3); margin-top: var(--space-5); text-align: center; }
+.ff__hand { max-width: none; font-family: var(--font-hand); font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.8rem); font-weight: 600; line-height: 1.1; color: var(--color-accent); opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.4s var(--ease-out); }
+.ff__turn.is-on .ff__hand { opacity: 1; transform: none; }
+.ff__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.ff__chips .chip { min-height: 44px; border-color: var(--color-border-strong); color: var(--color-text); }
+@media (hover: hover) { .ff__chips .chip:hover { border-color: var(--color-accent); color: var(--color-accent); } }
+.ff__talk { margin-top: var(--space-3); max-width: none; color: var(--color-text-muted); }
+.ff__talk a { display: inline-block; padding-block: 0.6rem; color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.no-app .ff__hand, .no-app .ff__chips { display: none; }
+
+.at-end .fwa { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .ff__name, .ff__l, .ff__cur, .ff__hand { transition: none; } }
+
+/* Phones: comments stay under the design, replies above it, so they never cover each other */
+@media (max-width: 639px) {
+  .ff__cur--client { top: 68%; }
+  .ff__cur--client:not(.is-out) { left: min(var(--x), 22%); }
+  .ff__cur--me { left: 86%; top: 5%; }
+  .ff__tag { max-width: 60cqw; }
+}
