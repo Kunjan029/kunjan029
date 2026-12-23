@@ -1,30 +1,18 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import { getChannels } from '../../data/contact.js'
 import { scrollToId } from '../../utils/scrollTo.js'
+import FooterMark from './FooterMark.jsx'
 import './Footer.css'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export default function Footer() {
-  const rootRef = useRef(null)
   const channels = getChannels()
   const [year, setYear] = useState(__BUILD_YEAR__) // same value in the prebuilt HTML; corrected in the browser after New Year
   useEffect(() => setYear(new Date().getFullYear()), [])
 
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia(rootRef.current)
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo('.foot__mark', { yPercent: 18 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: rootRef.current, scrub: true, start: 'top bottom', end: 'bottom bottom' } })
-    })
-    return () => mm.revert()
-  }, [])
-
   return (
-    <footer className="foot" ref={rootRef}>
+    <footer className="foot">
       <Container>
         <div className="foot__row">
           <div className="foot__brand">
@@ -48,8 +36,8 @@ export default function Footer() {
         </div>
 
         <p className="foot__copy">© {year} Kunjan Atara. All rights reserved.</p>
+        <FooterMark />
       </Container>
-      <div className="foot__mark" aria-hidden="true">KUNJAN.</div>
     </footer>
   )
 }

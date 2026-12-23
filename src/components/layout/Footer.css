@@ -20,8 +20,6 @@
 
 .foot__copy { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--color-border); font-size: var(--text-xs); max-width: none; }
 
-.foot__mark { margin-top: var(--space-5); padding-inline: var(--gutter); font-family: var(--font-display); font-size: clamp(3.5rem, 17vw, 17rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.06em; white-space: nowrap; text-align: center; color: transparent; -webkit-text-stroke: 1.5px var(--color-border-strong); user-select: none; pointer-events: none; transform: translateY(8%); }
-
 /* Fixed 3-column grid with explicit placement: Back to top always sits in the last column, with or without social links */
 @media (min-width: 900px) {
   .foot__row { grid-template-columns: 1.2fr 1fr auto; align-items: center; }
