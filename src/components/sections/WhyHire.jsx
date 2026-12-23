@@ -23,7 +23,7 @@ export default function WhyHire() {
   return (
     <section id="why" className="why" aria-labelledby="why-title">
       <Container>
-        <p className="why__label">THE USUAL PROBLEMS / 002</p>
+        <p className="why__label">THE USUAL PROBLEMS</p>
         <h2 id="why-title" className="why__title">
           <span className="line"><Reveal text="SOUND FAMILIAR?" accentDots /></span>
         </h2>

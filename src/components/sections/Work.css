@@ -204,6 +204,14 @@
 .work__nda { margin: var(--space-5) auto 0; max-width: 46rem; text-align: center; color: var(--color-text-muted); font-size: var(--text-sm, 0.9375rem); line-height: 1.6; }
 .work__nda a { color: var(--color-accent, #C6FF4D); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
+.work__morebtn {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.5rem; border: 1px solid var(--color-border-strong); border-radius: 999px;
+  background: transparent; color: var(--color-text); font-family: var(--font-heading); font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+  transition: border-color var(--duration-base) ease, color var(--duration-base) ease, background-color var(--duration-base) ease;
+}
+.work__morebtn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.work__morebtn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
 .work__more { display: flex; justify-content: center; margin-top: var(--space-7); }
 .work__morebtn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.6rem; font-size: var(--text-base, 1rem); }
 .work__more .work__morebtn { border: 1px solid var(--color-border-strong); color: var(--color-text); }
@@ -233,3 +241,19 @@
 /* Site script could not load: show every project instead of a button that cannot work */
 .no-app .work-card.is-hidden { display: flex; }
 .no-app .work__more, .no-app .work__bar { display: none; }
+
+/* Phones: filters stay on one line and swipe sideways; the fade hints at more */
+@media (max-width: 767px) {
+  .work__controls { min-width: 0; }
+  .work__filters {
+    flex-wrap: nowrap; width: calc(100% + var(--gutter) * 2); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+  .work__filters::-webkit-scrollbar { display: none; }
+  .work__filters .chip { flex: none; min-height: 44px; }
+}
+/* Most of the work sits behind this button, so it has to look like the next step */
+.work__more .work__morebtn { min-height: 60px; padding: 1rem 2rem; border: 1.5px solid var(--color-accent); font-size: var(--text-lg); letter-spacing: 0; color: var(--color-accent); }
+@media (hover: hover) { .work__more .work__morebtn:hover { background: var(--color-accent); color: var(--color-on-accent); } }
+@media (max-width: 479px) { .work__more .work__morebtn { width: 100%; justify-content: center; } }

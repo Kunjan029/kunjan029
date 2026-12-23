@@ -169,3 +169,15 @@
   .svc__body p { font-size: var(--text-xs); line-height: 1.55; }
   .svc__points { display: none; }
 }
+
+/* Phones: a short list instead of five tall cards. Name, one line, button. */
+.svc__short { display: none; }
+@media (max-width: 639px) {
+  .svs__grid { gap: 0; border-bottom: 1px solid var(--color-border-strong); }
+  .svc { --svc-fg: var(--color-text); --svc-bg: transparent; --svc-muted: var(--color-text-muted); display: block; padding: var(--space-4) 0; border: 0; border-top: 1px solid var(--color-border-strong); border-radius: 0; background: none; }
+  .svc__top, .svc__art, .svc__long, .svc__points { display: none; }
+  .svc__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); align-items: center; }
+  .svc__body h3, .svc--social .svc__body h3 { font-size: var(--text-base); line-height: 1.2; }
+  .svc__body .svc__short { display: block; margin-top: 0.25rem; line-height: 1.4; }
+  .svc__brief { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; margin: 0; border-color: var(--color-border-strong); }
+}

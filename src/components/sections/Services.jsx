@@ -118,12 +118,12 @@ const PhotoArt = () => (
 
 // Delete or set `enabled: false` on an entry to hide a service. Numbers re-sequence automatically.
 const SERVICES = [
-  { id: 'social', Art: SocialArt, title: 'Social Media Creatives', text: 'Posts for Instagram, Facebook and LinkedIn that look like one brand, not a pile of templates. Type, colours and layouts stay consistent, so the feed holds together.' },
-  { id: 'carousel', Art: CarouselArt, title: 'Carousel Design', text: 'Carousels where each slide earns the next swipe: a clear hook, one idea per slide, and a last slide that tells people what to do.' },
-  { id: 'product', Art: ProductArt, title: 'E-commerce Product Visuals', text: 'Amazon listing images, A+ content and marketplace visuals, planned so a buyer gets the answer from the images before reading a single bullet point.' },
-  { id: 'ads', Art: AdsArt, title: 'Advertising Creatives', text: 'Ad creatives for campaigns and events, in every size the plan needs, with the main message readable at a glance.' },
+  { id: 'social', Art: SocialArt, title: 'Social Media Creatives', short: 'Posts that look like one brand.', text: 'Posts for Instagram, Facebook and LinkedIn that look like one brand, not a pile of templates. Type, colours and layouts stay consistent, so the feed holds together.' },
+  { id: 'carousel', Art: CarouselArt, title: 'Carousel Design', short: 'Each slide earns the next swipe.', text: 'Carousels where each slide earns the next swipe: a clear hook, one idea per slide, and a last slide that tells people what to do.' },
+  { id: 'product', Art: ProductArt, title: 'E-commerce Product Visuals', short: 'Amazon listing images and A+ content.', text: 'Amazon listing images, A+ content and marketplace visuals, planned so a buyer gets the answer from the images before reading a single bullet point.' },
+  { id: 'ads', Art: AdsArt, title: 'Advertising Creatives', short: 'One clear message, every size you need.', text: 'Ad creatives for campaigns and events, in every size the plan needs, with the main message readable at a glance.' },
   {
-    id: 'photo', Art: PhotoArt, title: 'Photo Editing',
+    id: 'photo', Art: PhotoArt, title: 'Photo Editing', short: 'Retouching, cut-outs and colour.',
     text: 'Retouching, cut-outs, background swaps, colour correction and composites. The kind of cleanup you only notice when it’s missing.',
     points: ['Professional photo retouching', 'Image manipulation', 'Background removal and replacement', 'Colour correction and enhancement', 'E-commerce product photo enhancement', 'Creative compositing'],
   },
@@ -160,7 +160,7 @@ export default function Services() {
     <section id="services" className="svs" ref={rootRef}>
       <Container>
         <div className="svs__intro">
-          <p className="svs__label">WHAT I DO / 004</p>
+          <p className="svs__label">WHAT I DO</p>
           <h2 className="svs__title">
             <span className="line"><Reveal text="WHAT I MAKE," /></span>
             <span className="line"><Reveal text="MOST DAYS." accentDots /></span>
@@ -169,7 +169,7 @@ export default function Services() {
         </div>
 
         <div className="svs__grid">
-          {SERVICES.map(({ id, Art, title, text, points }, i) => (
+          {SERVICES.map(({ id, Art, title, short, text, points }, i) => (
             <article key={id} className={`svc svc--${id}`}>
               <div className="svc__top">
                 <span className="svc__num" aria-hidden="true">{pad(i + 1)}</span>
@@ -180,7 +180,8 @@ export default function Services() {
               <div className="svc__art"><Art /></div>
               <div className="svc__body">
                 <h3>{title}</h3>
-                <p>{text}</p>
+                <p className="svc__long">{text}</p>
+                <p className="svc__short">{short}</p>
                 {points && (
                   <ul className="svc__points" aria-label={`${title} includes`}>
                     {points.map((t) => <li key={t}>{t}</li>)}

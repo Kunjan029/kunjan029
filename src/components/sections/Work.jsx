@@ -129,7 +129,10 @@ export default function Work() {
     stateRef.current = Flip.getState(gridRef.current.querySelectorAll('.work-card'))
   }
 
-  function change(setter, current, id) {
+  function change(setter, current, id, el) {
+    // Phones: bring the tapped filter fully into the one-line strip
+    const strip = el?.parentElement
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: el.offsetLeft - strip.offsetLeft - 60, behavior: 'smooth' })
     if (id === current) return
     capture()
     setter(id)
@@ -221,7 +224,7 @@ export default function Work() {
     <section id="work" className="work" ref={rootRef}>
       <Container>
         <div className="work__intro">
-          <p className="work__label">SELECTED WORK / 001</p>
+          <p className="work__label">SELECTED WORK</p>
           <h2 className="work__title">
             <span className="line"><Reveal text="LESS TALK." accentDots /></span>
             <span className="line line--drop"><Reveal text="MORE" />{' '}<GoodDrop /><Reveal text="DESIGN." accentDots /></span>
@@ -237,7 +240,7 @@ export default function Work() {
               {CATS.map((c) => {
                 const n = catCount(c.id)
                 return (
-                  <button key={c.id} type="button" className={`chip${filter === c.id ? ' is-on' : ''}`} aria-pressed={filter === c.id} disabled={n === 0 && filter !== c.id} onClick={() => change(setFilter, filter, c.id)}>
+                  <button key={c.id} type="button" className={`chip${filter === c.id ? ' is-on' : ''}`} aria-pressed={filter === c.id} disabled={n === 0 && filter !== c.id} onClick={(e) => change(setFilter, filter, c.id, e.currentTarget)}>
                     {c.label}<span className="chip__n" aria-hidden="true">{n}</span>
                     <span className="sr-only"> ({n})</span>
                   </button>
@@ -317,7 +320,7 @@ export default function Work() {
         {hiddenCount > 0 && (
           <div className="work__more">
             <button type="button" className="chip work__morebtn" onClick={() => { capture(); setExpanded(true) }} data-cursor>
-              Show all work ({total}) <ArrowUpRight size={16} aria-hidden="true" />
+              See {hiddenCount} more projects <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           </div>
         )}

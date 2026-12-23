@@ -69,7 +69,7 @@ export default function Header() {
 
           <nav className="header__nav" aria-label="Primary">
             {NAV.map(({ label, id, href }) => (
-              <a key={label} href={href || `#${id}`} className={`header__link${id === 'work' ? ' is-key' : ''}`} onClick={href ? undefined : (e) => go(e, id)}>
+              <a key={label} href={href || `#${id}`} className="header__link" onClick={href ? undefined : (e) => go(e, id)}>
                 {label}
               </a>
             ))}

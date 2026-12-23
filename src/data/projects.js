@@ -211,13 +211,13 @@ const VITC_JOBS = [
 const RAW_PROJECTS = [
   // ---- Real work. Client names stay out of the copy. Order = order on the page. ----
   // Top 6 (shown before "Show all work"): the work he sells most (e-commerce, Amazon listings, carousels, ads, social).
-  { id: 'ecommerce', title: 'Velor, Luxor & Veera', line: 'Launch visuals for three brand concepts: a watch, a perfume and a body lotion', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
   {
     id: 'amazon-vitamin-c', title: 'Vitamin C Drop Gel', line: 'Vitamin C gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-vitc-2.webp'),
     images: VITC_JOBS.map((caption, i) => ({ src: img(`amz-vitc-${i + 1}.webp`), caption })),
   },
+  { id: 'ecommerce', title: 'Velor, Luxor & Veera', line: 'Launch visuals for three brand concepts: a watch, a perfume and a body lotion', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
   // HIDDEN until the studio replies. To show it again: move carousel-interior-*.webp from src/assets/projects-hidden/ to
   // src/assets/projects/ and uncomment this entry.
   // {
