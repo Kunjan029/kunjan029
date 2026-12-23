@@ -54,6 +54,38 @@
 .ff__cur--me { width: 0; }
 .ff__cur--me .ff__tag { position: absolute; right: -1.4rem; top: 1.1rem; margin: 0; border-radius: 14px 4px 14px 14px; }
 
+/* ---------- "perfect!" ----------
+   0.0s colour floods out of the full stop, 0.3s the letters jump one after another, 0.5s confetti, 1.2s the stamp lands */
+.ff__wipe { position: absolute; inset: 0; background: var(--color-accent); clip-path: circle(0 at 74% 60%); }
+.ff__canvas > .ff__name { z-index: 1; }
+.ff__bits { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.ff__bit { position: absolute; left: 0; top: 0; width: 12px; height: 12px; }
+.ff__bit--anchor { background: var(--color-text); border: 2.5px solid var(--color-bg); }
+.ff__bit--swatch { width: 15px; height: 21px; border-radius: 2px; background: var(--b); }
+.ff__bit--dot { border-radius: 50%; background: var(--b); }
+.ff__bit--plus { width: 16px; height: 16px; background: linear-gradient(var(--b) 0 0) 50% / 100% 4px no-repeat, linear-gradient(var(--b) 0 0) 50% / 4px 100% no-repeat; }
+
+.is-ok .ff__wipe { clip-path: circle(150% at 74% 60%); animation: ff-wipe 0.75s cubic-bezier(0.6, 0, 0.3, 1); }
+.is-ok--colour .ff__wipe { background: #2A1B5E; } /* a coloured version keeps its colours, on a ground they all read on */
+.is-ok .ff__name { outline-color: transparent; }
+.is-ok .ff__name > i, .is-ok .ff__cur { display: none; }
+.is-ok:not(.is-ok--colour) .ff__l { color: var(--color-on-accent); }
+.is-ok:not(.is-ok--colour) .ff__dot { background: var(--color-on-accent); }
+.is-ok .ff__l { animation: ff-ink 0.25s ease 0.12s backwards, ff-jump 0.62s cubic-bezier(0.3, 0, 0.3, 1) calc(0.3s + var(--i) * 70ms); }
+.is-ok--colour .ff__l { animation-name: none, ff-jump; }
+.ff__stamp {
+  position: absolute; z-index: 4; right: 6%; bottom: 6%; padding: 0.32em 0.6em 0.26em; border-radius: 0.14em; rotate: -8deg;
+  background: var(--color-bg); color: var(--color-accent); box-shadow: inset 0 0 0 0.07em var(--color-bg), inset 0 0 0 0.12em var(--color-accent);
+  font-family: var(--font-display); font-size: clamp(1.5rem, 5.4cqw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase;
+  animation: ff-stamp 0.26s cubic-bezier(0.6, 0, 0.9, 0.6) 1.15s backwards;
+}
+.is-ok { animation: ff-thud 0.3s ease-out 1.41s; }
+@keyframes ff-wipe { from { clip-path: circle(0 at 74% 60%); } }
+@keyframes ff-ink { from { color: var(--color-text); } }
+@keyframes ff-jump { 0%, 100% { translate: 0 0; scale: 1 1; } 14% { translate: 0 0; scale: 1.08 0.86; } 48% { translate: 0 -0.24em; scale: 0.95 1.07; } 82% { translate: 0 0; scale: 1.06 0.92; } }
+@keyframes ff-stamp { from { opacity: 0; scale: 2.8; rotate: 6deg; } 40% { opacity: 1; } }
+@keyframes ff-thud { 0%, 100% { transform: none; } 25% { transform: translate(3px, 5px) rotate(0.25deg); } 60% { transform: translate(-2px, -2px); } }
+
 /* ---------- The visitor's turn ---------- */
 .ff__turn { display: grid; justify-items: center; gap: var(--space-3); margin-top: var(--space-5); text-align: center; }
 .ff__hand { max-width: none; font-family: var(--font-hand); font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.8rem); font-weight: 600; line-height: 1.1; color: var(--color-accent); opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.4s var(--ease-out); }
@@ -63,10 +95,13 @@
 @media (hover: hover) { .ff__chips .chip:hover { border-color: var(--color-accent); color: var(--color-accent); } }
 .ff__talk { margin-top: var(--space-3); max-width: none; color: var(--color-text-muted); }
 .ff__talk a { display: inline-block; padding-block: 0.6rem; color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+/* The happy ending stands out from the other comments */
+.ff__chips .ff__yes { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+@media (hover: hover) { .ff__chips .ff__yes:hover { background: var(--color-text); border-color: var(--color-text); color: var(--color-on-accent); } }
 .no-app .ff__hand, .no-app .ff__chips { display: none; }
 
 .at-end .fwa { opacity: 0; visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .ff__name, .ff__l, .ff__cur, .ff__hand { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ff__name, .ff__l, .ff__cur, .ff__hand { transition: none; } .is-ok, .is-ok .ff__wipe, .is-ok .ff__l, .ff__stamp { animation: none; } }
 
 /* Phones: comments stay under the design, replies above it, so they never cover each other */
 @media (max-width: 639px) {
