@@ -168,7 +168,7 @@ export default function About() {
               </span>
               <div>
                 <p className="stats__name">Kunjan</p>
-                <p className="stats__class">Class: Graphic Designer</p>
+                <p className="stats__class">Class: Senior Graphic Designer</p>
               </div>
               <Availability label="Online" className="stats__status" />
             </div>

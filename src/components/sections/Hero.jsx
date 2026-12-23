@@ -138,12 +138,12 @@ export default function Hero() {
                 src={portrait}
                 srcSet={`${portraitSm} 450w, ${portrait} 900w`}
                 sizes="(min-width: 1100px) 22rem, 22rem"
-                width="900" height="1200" alt="Kunjan Atara, graphic designer based in Ahmedabad"
+                width="900" height="1200" alt="Kunjan Atara, senior graphic designer based in Ahmedabad"
                 loading="lazy" decoding="async"
               />
               <figcaption>
                 <strong>Kunjan Atara</strong>
-                <span>Graphic Designer · Ahmedabad</span>
+                <span>Senior Graphic Designer<br />Ahmedabad</span>
               </figcaption>
             </figure>
             <div className="hero__badge" aria-hidden="true">

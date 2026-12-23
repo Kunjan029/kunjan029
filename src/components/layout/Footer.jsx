@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="foot__row">
           <div className="foot__brand">
             <p className="foot__logo"><span className="foot__kd" aria-hidden="true">KD</span><span>KUNJAN<span className="dot">.</span></span></p>
-            <p className="foot__loc"><a href="/graphic-designer-ahmedabad/" data-cursor>Graphic Designer<br />Ahmedabad, India</a></p>
+            <p className="foot__loc"><a href="/graphic-designer-ahmedabad/" data-cursor>Senior Graphic Designer<br />Ahmedabad, India</a></p>
           </div>
 
           {channels.length > 0 && (
