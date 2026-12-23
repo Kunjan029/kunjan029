@@ -105,19 +105,49 @@
 
 /* ---------- Desktop: words on the left, two columns of work on the right ---------- */
 @media (min-width: 1024px) {
-  .hero { --hero-fs: clamp(4rem, min(7.1vw, 13.5svh), 7.6rem); padding-block: calc(7rem + env(safe-area-inset-top, 0px)) var(--space-8); }
+  .hero { padding-block: calc(7rem + env(safe-area-inset-top, 0px)) var(--space-8); }
   .hero__inner {
+    container-type: inline-size;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(23rem, 39%, 31rem);
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 39%, 31rem);
     grid-template-rows: auto auto auto auto 1fr;
     column-gap: var(--space-7);
   }
   .hero__inner > * { grid-column: 1; }
   .hero__statuses { padding-top: var(--space-5); }
-  .hero__title { margin-top: var(--space-5); }
+  /* "STOP THE SCROLL" is about 6.2 x the font size wide: size it from the space left beside the work, so it can never run into it */
+  .hero__title { margin-top: var(--space-5); font-size: min((100cqw - clamp(22rem, 39cqw, 31rem) - var(--space-7)) / 6.5, 13.5svh, 7.6rem); }
   .hero__me { align-self: start; margin-top: var(--space-7); }
   .hero__work { grid-column: 2; grid-row: 1 / -1; position: relative; margin: 0; }
-  .hero .hero__pieces { display: block; columns: 2; column-gap: var(--space-4); padding: 0; overflow: visible; }
-  .piece { break-inside: avoid; padding-bottom: var(--space-4); }
+  /* Placed by hand with room around each piece, so they can drift without touching */
+  .hero .hero__pieces { display: block; position: relative; aspect-ratio: 1 / 1.11; padding: 0; overflow: visible; }
+  .piece { position: absolute; width: 46%; }
+  .piece--1 { left: 0; top: 5.4%; }
+  .piece--2 { left: 0; top: 64%; }
+  .piece--3 { right: 0; top: 0; }
+  .piece--4 { right: 0; top: 48.2%; }
   .piece img { width: 100%; height: auto; }
+  .piece a { box-shadow: 0 26px 44px -22px rgb(0 0 0 / 0.85); }
+}
+
+/* ---------- Levitation ----------
+   Up-down lives on the item, side-to-side and tilt on the link inside, each with its own slow rhythm,
+   so the four never move in step. A piece holds still while it is pointed at. Off with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .piece { animation: lev-y var(--ty) ease-in-out var(--d) infinite alternate; }
+  .piece a { animation: lev-x var(--tx) ease-in-out var(--d) infinite alternate; }
+  .piece--1 { --ty: 5.2s; --tx: 7.4s; --d: -1.3s; --y: 11px; --x: 7px; --r: 1.1deg; }
+  .piece--2 { --ty: 4.4s; --tx: 6.1s; --d: -3.1s; --y: -10px; --x: -8px; --r: -1.4deg; }
+  .piece--3 { --ty: 5.9s; --tx: 6.8s; --d: -4.2s; --y: -11px; --x: 7px; --r: -1deg; }
+  .piece--4 { --ty: 4.9s; --tx: 8.2s; --d: -2.2s; --y: 10px; --x: -7px; --r: 1.2deg; }
+  .piece:hover, .piece:hover a, .piece:focus-within, .piece:focus-within a { animation-play-state: paused; }
+}
+@keyframes lev-y { from { transform: translateY(calc(var(--y) * -1)); } to { transform: translateY(var(--y)); } }
+@keyframes lev-x { from { transform: translateX(calc(var(--x) * -1)) rotate(calc(var(--r) * -1)); } to { transform: translateX(var(--x)) rotate(var(--r)); } }
+/* Phones and tablets: the strip scrolls sideways, so only a small up-down float with room for it */
+@media (max-width: 1023px) {
+  .hero .hero__pieces { padding-block: 10px; }
+  .piece { --y: 6px !important; }
+  .piece--2, .piece--3 { --y: -6px !important; }
+  .piece a { animation: none; }
 }
