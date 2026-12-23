@@ -29,7 +29,6 @@ export default function HowIWork() {
       <Container>
         <p className="hw__label">HOW I WORK</p>
         <h2 className="hw__title">Simple, clear, on time<span>.</span></h2>
-        <p className="hw__lead">No guesswork. Here is how a project runs, how long things usually take and what to expect along the way.</p>
 
         <ol className="hw__steps" role="list">
           {STEPS.map((s, i) => (

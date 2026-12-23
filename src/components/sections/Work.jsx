@@ -49,7 +49,7 @@ function GoodDrop() {
       const fromX = Math.max(window.innerWidth - r.left + 40, 300) // just past the right edge of the screen
       gsap.set(word, { x: fromX, y: '-0.28em', rotation: 6, color: 'rgb(242 240 234 / 0.45)' }) // half-transparent ghost while dragged, like in Figma
       gsap.set([box, cur], { opacity: 1 })
-      tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, delay: 1.1, onComplete: () => gsap.set(slot, { clearProps: 'width' }) })
+      tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, delay: 0.15, onComplete: () => gsap.set(slot, { clearProps: 'width' }) })
       tl.to(word, { opacity: 1, duration: 0.2 }, 0)
         .to(word, { x: 0, rotation: -2, duration: 1.1 }, 0)
         .to(slot, { width: full, duration: 0.6, ease: 'power2.inOut' }, 0.4)
@@ -84,7 +84,6 @@ export default function Work() {
   const gridRef = useRef(null)
   const stateRef = useRef(null)
   const flipRef = useRef(null)
-  const ioRef = useRef(null)
   const [filter, setFilter] = useState('all')
   const [method, setMethod] = useState('all')
   const [selected, setSelected] = useState(null)
@@ -148,10 +147,7 @@ export default function Work() {
     const state = stateRef.current
     if (!state) return
     stateRef.current = null
-    // Cards shown by this filter change must end fully visible. Hand them over from the scroll-entrance
-    // observer, otherwise a card that was never scrolled into view (or faded out by onLeave) stays at opacity 0.
     const shownCards = [...gridRef.current.querySelectorAll('.work-card:not(.is-hidden)')]
-    shownCards.forEach((c) => ioRef.current?.unobserve(c))
     if (state === 'fade') {
       gsap.killTweensOf(shownCards)
       flipRef.current = gsap.fromTo(shownCards, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.06, clearProps: 'transform,opacity' })
@@ -218,37 +214,8 @@ export default function Work() {
     return () => window.removeEventListener('open-project', open)
   }, [])
 
-  // Scroll entrances + image parallax
-  useLayoutEffect(() => {
-    const root = rootRef.current
-    const mm = gsap.matchMedia(root)
-    const st = (trigger, start = 'top 82%') => ({ trigger, start, once: true })
-    const cleanups = []
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.work__label', { y: 16, opacity: 0, duration: 0.7, scrollTrigger: st('.work__intro') })
-      gsap.from('.work__title .rv__in', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, scrollTrigger: st('.work__title') })
-      gsap.from('.work__lead', { y: 24, opacity: 0, duration: 0.8, delay: 0.3, scrollTrigger: st('.work__title') })
-      gsap.from('.work__filters .chip', { opacity: 0, scale: 0.92, duration: 0.5, stagger: 0.06, clearProps: 'all', scrollTrigger: st('.work__filters', 'top 90%') })
-
-      // Projects fade in and rise 20px as they enter; cards entering together are staggered slightly
-      const cards = gsap.utils.toArray('.work-card', root)
-      gsap.set(cards, { y: 20, opacity: 0 })
-      const io = new IntersectionObserver((entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).map((e) => e.target)
-        if (!hit.length) return
-        hit.forEach((c) => io.unobserve(c))
-        gsap.to(hit, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.09, clearProps: 'transform,opacity' })
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
-      ioRef.current = io
-      cards.forEach((c) => io.observe(c))
-      cleanups.push(() => { io.disconnect(); ioRef.current = null })
-      document.fonts?.ready.then(() => ScrollTrigger.refresh())
-      return () => cleanups.forEach((f) => f())
-    })
-
-    return () => { mm.revert(); flipRef.current?.kill() }
-  }, [])
+  // No scroll entrances here on purpose: titles, filters and artwork are visible the moment they are on screen.
+  useLayoutEffect(() => () => { flipRef.current?.kill() }, [])
 
   return (
     <section id="work" className="work" ref={rootRef}>
@@ -310,13 +277,10 @@ export default function Work() {
               <Fragment key={p.id}>
                 <article className={`work-card work-card--${role}${matches(p) ? '' : ' is-hidden'}`}>
                   <button type="button" className={`work-card__media${p.cover?.src && !p.tall ? ' has-img' : ''}${p.tall ? ' is-tall' : ''}`} onClick={() => setSelected(p)} aria-label={`Explore ${p.title}`} data-cursor data-cursor-label="VIEW">
-                    {p.cover?.src && <img className="work-card__bg" src={p.cover.src} alt="" aria-hidden="true" draggable={false} loading={i < PREVIEW ? 'eager' : 'lazy'} decoding="async" />}
-                    <span className="work-card__fill"><ProjectVisual project={p} index={0} number={i + 1} eager={i < PREVIEW} /></span>
+                    {p.cover?.src && <img className="work-card__bg" src={p.cover.src} alt="" aria-hidden="true" draggable={false} loading="lazy" decoding="async" />}
+                    <span className="work-card__fill"><ProjectVisual project={p} index={0} number={i + 1} /></span>
                     {!p.tall && !p.placeholder && <CardPeek project={p} />}
-                    {role === 'lead' && <span className="work-card__flag">Featured Project</span>}
                     {p.slot && !p.images.length && <span className="work-card__flag">Slot: add images in projects.js</span>}
-                    {n > 1 && <span className="work-card__count"><Images size={14} aria-hidden="true" />{n}</span>}
-                    {p.method && <span className={`work-card__method is-${p.method}`}>{METHODS.find((m) => m.id === p.method)?.label}</span>}
                     <span className="work-card__pill">Explore Project <ArrowUpRight size={16} aria-hidden="true" /></span>
                   </button>
                   <div className="work-card__meta">
@@ -324,6 +288,11 @@ export default function Work() {
                       <span className="work-card__no">{pad(i + 1)}</span>
                       <span>{cat}</span>
                       {p.year ? <span>{p.year}</span> : null}
+                    </p>
+                    {/* How it was made and how many images: under the artwork, never on top of it */}
+                    <p className="work-card__info">
+                      {p.method && <span className={`work-card__method is-${p.method}`}>{METHODS.find((m) => m.id === p.method)?.label}</span>}
+                      {n > 1 && <span className="work-card__count"><Images size={14} aria-hidden="true" />{n} images</span>}
                     </p>
                     <h3>{p.title}</h3>
                     {p.line && <p className="work-card__line">{p.line}</p>}

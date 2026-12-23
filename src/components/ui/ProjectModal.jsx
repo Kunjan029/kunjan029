@@ -79,6 +79,12 @@ export default function ProjectModal({ project, onClose }) {
             <X size={20} />
           </button>
 
+          <header className="pm__head">
+            <p className="pm__meta">{[cat, METHODS.find((m) => m.id === project.method)?.label, project.year].filter(Boolean).join(' / ')}</p>
+            <h3>{project.title}</h3>
+            {project.story?.problem && <p className="pm__problem"><b>The problem</b>{project.story.problem}</p>}
+          </header>
+
           {showCtx ? (
             <div className="pm__context">
               <Presentation project={project} onOpen={(i) => { setIdx(i); setMode('viewer') }} />
@@ -117,8 +123,6 @@ export default function ProjectModal({ project, onClose }) {
           )}
 
           {(<div className="pm__info">
-            <p className="pm__meta">{[cat, METHODS.find((m) => m.id === project.method)?.label, project.year].filter(Boolean).join(' / ')}</p>
-            <h3>{project.title}</h3>
             {(project.description || project.placeholder) && (
               <p className="pm__desc">{project.description || 'Short description goes here.'}</p>
             )}
@@ -126,7 +130,7 @@ export default function ProjectModal({ project, onClose }) {
             {project.story && (
               <div className="pm__story">
                 <h4 className="pm__storyhead">How I solved it</h4>
-                {[['Problem', project.story.problem], ['Approach', project.story.approach], ['Outcome', project.story.outcome]].filter(([, v]) => v).map(([k, v]) => (
+                {[['Approach', project.story.approach], ['Outcome', project.story.outcome]].filter(([, v]) => v).map(([k, v]) => (
                   <div key={k} className="pm__storyrow"><span>{k}</span><p>{v}</p></div>
                 ))}
               </div>

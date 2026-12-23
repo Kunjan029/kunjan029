@@ -9,7 +9,7 @@
     <title>Kunjan Atara | Senior Graphic Designer in Ahmedabad · Full-time &amp; Freelance</title>
     <meta
       name="description"
-      content="Senior graphic designer and social media designer in Ahmedabad with 16+ years of experience, open to full-time roles and freelance projects. Social media posts, Amazon A+ content, e-commerce visuals, advertising and photo editing."
+      content="Senior graphic designer and social media designer in Ahmedabad with 16 years of experience, open to full-time roles and freelance projects. Social media posts, Amazon A+ content, e-commerce visuals, advertising and photo editing."
     />
     <meta name="author" content="Kunjan Atara" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -44,7 +44,7 @@
             "url": "https://kunjan029.vercel.app/",
             "image": "https://kunjan029.vercel.app/og-image.png",
             "jobTitle": "Senior Graphic Designer",
-            "description": "Senior graphic designer with 16+ years of experience in social media design, Amazon A+ content, e-commerce visuals, advertising and photo editing.",
+            "description": "Senior graphic designer with 16 years of experience in social media design, Amazon A+ content, e-commerce visuals, advertising and photo editing.",
             "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN" },
             "knowsAbout": ["Graphic design", "Social media design", "Amazon A+ content", "E-commerce design", "Advertising design", "Photo editing", "Adobe Photoshop", "Adobe Illustrator"],
             "sameAs": ["https://www.linkedin.com/in/kunjan-atara-768b86107/"]
@@ -83,35 +83,24 @@
     </script>
 
     <script>
-      // Safety net for weak connections: if the site's own files fail to load, retry once, then show #fallback
-      // (name, intro, WhatsApp, resume) instead of a blank dark page. It hides itself as soon as the site renders.
+      // The page itself is plain HTML (see scripts/prerender.mjs), so a weak connection still shows the work.
+      // If one of the site's own files is cut off on the way, ask for it again a few times without reloading the page.
+      // If the script never arrives, <html> gets "no-app" and the hidden projects are simply shown (Work.css).
       (function () {
-        var KEY = 'ka-retry'
-        function root() { return document.getElementById('root') }
-        function up() { var r = root(); return !!(r && r.childElementCount) }
-        function show() { var f = document.getElementById('fallback'); if (f && !up()) f.hidden = false }
-        function failed() {
-          var tried = true
-          try { tried = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1') } catch (e) {}
-          if (tried) show()
-          else location.reload()
-        }
-        var handled = false
+        var WAIT = [600, 2000, 6000], tries = {}
         window.addEventListener('error', function (e) {
           var t = e.target, u = t && (t.src || t.href)
-          if (handled || !u || !/^(SCRIPT|LINK)$/.test(t.tagName) || u.indexOf(location.origin + '/assets/') !== 0) return
-          handled = true
-          setTimeout(failed, 800)
+          if (!u || !/^(SCRIPT|LINK)$/.test(t.tagName) || t.rel === 'modulepreload' || u.indexOf(location.origin + '/assets/') !== 0) return
+          var file = u.split('?')[0], n = tries[file] || 0
+          tries[file] = n + 1
+          if (n >= WAIT.length) { if (t.tagName === 'SCRIPT') document.documentElement.classList.add('no-app'); return }
+          setTimeout(function () {
+            var c = document.createElement(t.tagName)
+            if (t.tagName === 'SCRIPT') { c.type = 'module'; c.crossOrigin = ''; c.src = file + '?r=' + (n + 1) }
+            else { c.rel = 'stylesheet'; c.crossOrigin = ''; c.href = file + '?r=' + (n + 1) }
+            document.head.appendChild(c)
+          }, WAIT[n])
         }, true)
-        document.addEventListener('DOMContentLoaded', function () {
-          var timer = setTimeout(show, 8000)
-          new MutationObserver(function (_, o) {
-            if (!up()) return
-            o.disconnect(); clearTimeout(timer)
-            document.getElementById('fallback').hidden = true
-            if (!handled) try { sessionStorage.removeItem(KEY) } catch (e) {}
-          }).observe(root(), { childList: true })
-        })
       })()
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -119,36 +108,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <div id="fallback" hidden>
-      <div style="position:fixed;inset:0;overflow:auto;box-sizing:border-box;padding:12vh 24px 40px;background:#0B0B0D;color:#F4F4EF;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5">
-        <div style="max-width:560px;margin:0 auto">
-          <p style="margin:0;font-size:34px;font-weight:800;line-height:1.15">Kunjan Atara<span style="color:#C6FF4D">.</span></p>
-          <p style="margin:8px 0 0;color:#A9A9A4;font-size:16px">Senior Graphic Designer · Ahmedabad, India</p>
-          <p style="margin:24px 0 28px;font-size:18px">Amazon listing images, social media creatives and carousels for brands. Open to full-time roles and freelance.</p>
-          <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0">
-            <a href="https://wa.me/919537095635?text=Hi%20Kunjan%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;background:#C6FF4D;color:#0B0B0D">Chat on WhatsApp</a>
-            <a href="/Kunjan_Atara_Resume_2027.pdf" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:1px solid #4A4A4E;color:#F4F4EF">Download Resume</a>
-          </p>
-          <p style="margin:32px 0 0;color:#A9A9A4;font-size:15px">The full portfolio is taking a while to load. <a href="/" style="color:#C6FF4D">Try again</a></p>
-        </div>
-      </div>
-    </div>
-    <noscript>
-      <main>
-        <h1>Kunjan Atara, senior graphic designer in Ahmedabad, open to full-time roles and freelance projects</h1>
-        <p>Social media creatives, carousels and e-commerce visuals for brands. Senior graphic designer with 16+ years of experience. Open to full-time roles and freelance projects.</p>
-        <p><a href="https://wa.me/919537095635?text=Hi%20Kunjan%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.">Chat on WhatsApp</a> · <a href="mailto:kunjan029@gmail.com">kunjan029@gmail.com</a> · <a href="https://www.linkedin.com/in/kunjan-atara-768b86107/">LinkedIn</a></p>
-        <h2>Why hire me</h2>
-        <ul><li>16+ years of real design work, since 2011</li><li>Built for e-commerce: Amazon A+ content, product visuals and marketplace creatives</li><li>One designer for social media, advertising, branding and photo editing</li><li>Experience across e-commerce, skincare, fashion, perfume, real estate, events, tech expos and travel</li></ul>
-        <h2>Selected work</h2>
-        <ul><li>E-Commerce: product visuals for watch, perfume and skincare brand concepts</li><li>Amazon listing images for skincare products (main image, infographics, ingredients, how to use)</li><li>Instagram carousel on social media strategy</li><li>Banners: sale and promo banners</li><li>Festive Campaigns: festive social media posts for brands</li><li>Product Retouching: product photo retouching for e-commerce</li><li>GITEX: campaign creatives for the GITEX tech expo</li><li>Event Posters: social media posters for events</li><li>UI/UX: Spotify-inspired design system, All Veggies landing page, White Label e-commerce UI</li></ul>
-        <h2>Services</h2>
-        <ul><li>Social media post design</li><li>Carousel design</li><li>Amazon A+ content and e-commerce product visuals</li><li>Advertising creatives</li><li>Photo editing and retouching</li></ul>
-        <p><a href="/graphic-designer-ahmedabad/">Graphic designer in Ahmedabad: quick facts and FAQ</a></p>
-        <h2>How I work</h2>
-        <p>Brief, first draft, feedback (two revision rounds included), final files. Typical turnaround: static post 1 day, carousel 2 days.</p>
-      </main>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

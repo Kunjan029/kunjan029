@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download, Menu, X } from 'lucide-react'
-import gsap from 'gsap'
 import Button from '../ui/Button.jsx'
 import Availability from '../ui/Availability.jsx'
 import ContactLinks from '../ui/ContactLinks.jsx'
@@ -20,7 +19,6 @@ export default function Header() {
   const resume = getResume()
   const [compact, setCompact] = useState(false)
   const [open, setOpen] = useState(false)
-  const barRef = useRef(null)
   const toggleRef = useRef(null)
   const firstLinkRef = useRef(null)
 
@@ -30,15 +28,6 @@ export default function Header() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Entrance
-  useEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from(barRef.current, { yPercent: -160, opacity: 0, duration: 1, delay: 0.2, ease: 'power4.out', clearProps: 'transform' })
-    })
-    return () => mm.revert()
   }, [])
 
   // Mobile menu: scroll lock, Escape, close when resizing to desktop
@@ -73,7 +62,7 @@ export default function Header() {
   return (
     <>
       <header className={`header${compact ? ' is-compact' : ''}`}>
-        <div className="header__bar" ref={barRef}>
+        <div className="header__bar">
           <a href="#top" className="header__logo" onClick={(e) => go(e, 'top')} aria-label="Kunjan, back to top">
             KUNJAN<span>.</span>
           </a>

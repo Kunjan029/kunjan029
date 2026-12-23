@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUp } from 'lucide-react'
@@ -12,12 +12,13 @@ gsap.registerPlugin(ScrollTrigger)
 export default function Footer() {
   const rootRef = useRef(null)
   const channels = getChannels()
+  const [year, setYear] = useState(__BUILD_YEAR__) // same value in the prebuilt HTML; corrected in the browser after New Year
+  useEffect(() => setYear(new Date().getFullYear()), [])
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(rootRef.current)
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo('.foot__mark', { yPercent: 18 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.foot', scrub: true, start: 'top bottom', end: 'bottom bottom' } })
-      gsap.from('.foot__row > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.foot__row', start: 'top 95%', once: true } })
+      gsap.fromTo('.foot__mark', { yPercent: 18 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: rootRef.current, scrub: true, start: 'top bottom', end: 'bottom bottom' } })
     })
     return () => mm.revert()
   }, [])
@@ -46,7 +47,7 @@ export default function Footer() {
           </button>
         </div>
 
-        <p className="foot__copy">© {new Date().getFullYear()} Kunjan Atara. All rights reserved.</p>
+        <p className="foot__copy">© {year} Kunjan Atara. All rights reserved.</p>
       </Container>
       <div className="foot__mark" aria-hidden="true">KUNJAN.</div>
     </footer>

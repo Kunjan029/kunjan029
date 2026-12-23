@@ -114,3 +114,26 @@
 /* Grid children must be allowed to shrink, or a wide image stretches the column past the popup edge on phones */
 .pm__gallery, .pm__info { min-width: 0; }
 .pm__thumbs { max-width: 100%; overflow-x: auto; }
+
+/* Title and the problem come first, before the images */
+.pm__head { grid-column: 1 / -1; display: grid; gap: var(--space-2) var(--space-7); min-width: 0; padding: var(--space-2) var(--space-2) 0; }
+.pm__head h3 { font-size: var(--text-2xl); line-height: 1; text-transform: uppercase; }
+.pm__problem { max-width: 44rem; font-size: var(--text-base); line-height: 1.55; color: var(--color-text); }
+.pm__problem b { display: block; font-family: var(--font-heading); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); }
+.pm .pm__context { padding-top: 0; }
+@media (min-width: 900px) {
+  .pm__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); padding-right: 4.5rem; }
+  .pm__head .pm__meta, .pm__head h3 { grid-column: 1; }
+  .pm__problem { grid-column: 2; grid-row: 1 / span 2; }
+  .pm--ctx .pm__info > .pm__story { grid-column: 1 / -1; }
+  .pm--ctx .pm__story { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+  .pm--ctx .pm__storyhead { grid-column: 1 / -1; }
+}
+@media (max-width: 899px) {
+  .pm__body { padding-top: var(--space-4); gap: var(--space-5); }
+  .pm__head { padding-right: 3.5rem; }
+}
+.pm__storyrow { align-content: start; }
+.pm__problem b { margin-bottom: 0.25rem; }
+@media (max-width: 899px) { .pm__problem { margin-top: var(--space-2); } }
+@media (min-width: 900px) { .pm--ctx .px { --view: min(50dvh, 46rem); } }

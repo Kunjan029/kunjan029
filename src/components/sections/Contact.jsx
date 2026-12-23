@@ -126,16 +126,6 @@ export default function Contact() {
     setCopied(true); setTimeout(() => setCopied(false), 2000)
   }
 
-  useLayoutEffect(() => {
-    const root = rootRef.current
-    const mm = gsap.matchMedia(root)
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.ct__intro > *', { y: 18, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.ct__intro', start: 'top 85%', once: true } })
-      gsap.from('.ct__panel', { y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.ct__panel', start: 'top 90%', once: true } })
-    })
-    return () => mm.revert()
-  }, [])
-
   const err = (k) => errors[k] && <span className="f__err" id={`e-${k}`} role="alert">{errors[k]}</span>
 
   return (

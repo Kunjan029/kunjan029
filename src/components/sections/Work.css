@@ -57,14 +57,14 @@
 .work-card--wide .work-card__media { aspect-ratio: 16 / 10; }
 
 .work-card__fill { position: absolute; inset: -7% 0; display: block; transition: transform 0.9s var(--ease-out); }
-.work-card__flag, .work-card__count, .work-card__pill, .work-card__method {
+.work-card__flag, .work-card__pill {
   position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); background: rgb(11 11 13 / 0.78);
   font-family: var(--font-heading); font-size: var(--text-xs); font-weight: 600; color: var(--color-text);
 }
 .work-card__flag { top: var(--space-4); left: var(--space-4); background: var(--color-accent); color: var(--color-on-accent); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.7rem; }
-.work-card__count { top: var(--space-3); right: var(--space-3); }
-.work-card__method { left: var(--space-3); bottom: var(--space-3); }
+.work-card__info { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-family: var(--font-heading); font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); }
+.work-card__method, .work-card__count { display: inline-flex; align-items: center; gap: 0.45rem; }
 .work-card__method::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
 .work-card__method.is-ai::before { background: transparent; border: 1.5px solid var(--color-accent); }
 .work-card__method.is-ai-assisted::before { background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%); border: 1.5px solid var(--color-accent); }
@@ -224,3 +224,12 @@
 @keyframes card-shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .work-card__media.has-img:not(.is-loaded)::after { animation: none; } }
 .work__note { display: flex; margin-top: var(--space-5); margin-left: clamp(0rem, 20vw, 22rem); }
+
+/* Lead card on wide screens: category line and how-it-was-made share the first row */
+@media (min-width: 640px) {
+  .work-card--lead .work-card__cat { grid-column: 1 / 9; }
+  .work-card--lead .work-card__info { grid-column: 9 / -1; grid-row: 1; }
+}
+/* Site script could not load: show every project instead of a button that cannot work */
+.no-app .work-card.is-hidden { display: flex; }
+.no-app .work__more, .no-app .work__bar { display: none; }

@@ -75,6 +75,11 @@ export const METHODS = [
 // "How I solved it": a short, qualitative case study per project (problem / approach / outcome).
 // Design-rationale only: no clients, numbers or results are claimed. Edit freely.
 const STORIES = {
+  'amazon-vitamin-c': {
+    problem: 'Shoppers swipe through the images before they read a word. So the images have to answer what it is, whether it suits their skin, whether to trust it and how to use it.',
+    approach: 'Gave each of the ten images one job, in the order a buyer would ask. The same sunlit scene, serif headline and line icons run through all of them, so the set reads as one listing.',
+    outcome: 'Ten images, one question each. Select any image above to see the job it does.',
+  },
   amazon: {
     problem: 'On Amazon, shoppers decide from the image stack before they read a word, so every image has to answer one question: what it does, what is inside, and how to use it.',
     approach: 'Planned the stack like a sales conversation: a clean main image, then one idea per infographic (benefits, key actives with percentages, texture, routine, how to apply). Kept one colour system and icon style per product so the whole listing reads as one family, and sized the text to stay readable on a phone.',
@@ -187,17 +192,31 @@ const STORIES = {
   },
 }
 
+// What each Vitamin C listing image is there to do, shown under the image in the popup
+const VITC_JOBS = [
+  'Main image: the jar and the box on plain white, so the product is clear in search results.',
+  'The summary: what it is, what it does and which skin types it suits, for people who stop at one image.',
+  'Is it for me? Four skin concerns shown close up, so buyers can spot their own.',
+  'Can I trust it? Formulation and safety points as five quick icons.',
+  'How does it feel? Texture in three words, because nobody can touch it online.',
+  'What makes it different: the two phases, introduced simply.',
+  'The detail behind it: what is inside each phase.',
+  'Ingredients, each with one line on what it does.',
+  'How to use it, in four numbered steps.',
+  'The close: the brand’s promise, with the pack in view.',
+]
+
 // Placeholder slots only: no real projects, clients or results are implied.
 // `placeholderCount` just shows how many image slots the gallery will have.
 const RAW_PROJECTS = [
   // ---- Real work. Client names stay out of the copy. Order = order on the page. ----
   // Top 6 (shown before "Show all work"): the work he sells most (e-commerce, Amazon listings, carousels, ads, social).
-  { id: 'ecommerce', title: 'E-Commerce', line: 'Product visuals for watch, perfume and skincare brand concepts', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
+  { id: 'ecommerce', title: 'Velor, Luxor & Veera', line: 'Launch visuals for three brand concepts: a watch, a perfume and a body lotion', category: 'e-commerce', method: 'non-ai', presentation: 'instagram', fit: 'contain', images: ['velor-1.webp', 'veera-1.webp', 'luxor-1.webp'].map((f) => img(f)) },
   {
     id: 'amazon-vitamin-c', title: 'Vitamin C Drop Gel', line: 'Vitamin C gel: Amazon listing images (main image, infographics, ingredients, how to use)', category: 'amazon', method: 'ai-assisted', fit: 'contain',
     tags: ['Amazon', 'Listing images', 'Skincare'],
     cover: img('amz-vitc-2.webp'),
-    images: Array.from({ length: 10 }, (_, i) => img(`amz-vitc-${i + 1}.webp`)),
+    images: VITC_JOBS.map((caption, i) => ({ src: img(`amz-vitc-${i + 1}.webp`), caption })),
   },
   // HIDDEN until the studio replies. To show it again: move carousel-interior-*.webp from src/assets/projects-hidden/ to
   // src/assets/projects/ and uncomment this entry.
@@ -213,16 +232,16 @@ const RAW_PROJECTS = [
     images: Array.from({ length: 8 }, (_, i) => img(`carousel-posting-${i + 1}.webp`)),
   },
   {
-    id: 'youtube-thumbnails', title: 'YouTube Thumbnails', line: 'Thumbnails for a crypto news channel, made as a design test', category: 'thumbnails', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
+    id: 'youtube-thumbnails', title: 'Who’s Right?', line: 'YouTube thumbnails for a crypto news channel, made as a design test', category: 'thumbnails', method: 'non-ai', presentation: 'viewer', fit: 'contain', wide: true,
     tags: ['YouTube', 'Thumbnails'],
     images: Array.from({ length: 3 }, (_, i) => img(`yt-thumb-${i + 1}.webp`)),
   },
   {
-    id: 'banners', title: 'Banners', line: 'Sale and promo banners with offers and coupon codes', category: 'advertising', method: 'non-ai', presentation: 'instagram', format: 'display-ad', fit: 'contain',
+    id: 'banners', title: 'Neon Sign Sale', line: 'Three sale banners for a custom neon sign store, each built around one offer and one coupon code', category: 'advertising', method: 'non-ai', presentation: 'instagram', format: 'display-ad', fit: 'contain',
     images: ['banners-1.jpg', 'banners-2.jpg', 'banners-3.jpg'].map((f) => img(f)),
   },
   {
-    id: 'festive', title: 'Festive Campaigns', line: 'Festive social media posts for brands: Navratri, Ganesh Chaturthi, Independence Day, Republic Day, Christmas, New Year', category: 'social-media', method: 'non-ai',
+    id: 'festive', title: 'Navratri to New Year', line: 'Festive social media posts for brands: Navratri, Ganesh Chaturthi, Independence Day, Republic Day, Christmas, New Year', category: 'social-media', method: 'non-ai',
     tags: ['Instagram', 'Festive', 'Social media'],
     images: [
       { src: img('keroluxe-festive-2.webp'), caption: 'Navratri' },

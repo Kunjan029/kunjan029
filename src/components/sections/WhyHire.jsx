@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import Button from '../ui/Button.jsx'
@@ -21,24 +20,6 @@ const REVIEW_TEXT = 'Hi Kunjan, I’d like the free review. Here is my listing /
 const openProject = (id) => window.dispatchEvent(new CustomEvent('open-project', { detail: id }))
 
 export default function WhyHire() {
-  const gridRef = useRef(null)
-
-  // Cards fade up as they come into view; without IntersectionObserver or with reduced motion they simply show
-  useEffect(() => {
-    const cards = gridRef.current?.querySelectorAll('.why__card')
-    if (!cards?.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    cards.forEach((c) => c.classList.add('is-pending'))
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return
-        e.target.classList.remove('is-pending')
-        io.unobserve(e.target)
-      })
-    }, { rootMargin: '0px 0px -8% 0px' })
-    cards.forEach((c, i) => { c.style.setProperty('--d', `${(i % 3) * 80}ms`); io.observe(c) })
-    return () => io.disconnect()
-  }, [])
-
   return (
     <section id="why" className="why" aria-labelledby="why-title">
       <Container>
@@ -51,7 +32,7 @@ export default function WhyHire() {
           <HandNote arrow="down" tilt={4} className="why__note">tap an image to see the actual work</HandNote>
         </div>
 
-        <ol className="why__grid" ref={gridRef} role="list">
+        <ol className="why__grid" role="list">
           {PROBLEMS.map(({ title, text, id, see }) => {
             const project = PROJECTS.find((p) => p.id === id)
             return (

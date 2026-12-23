@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  define: { __BUILD_YEAR__: new Date().getFullYear() },
   build: {
     rollupOptions: {
       // The blog is plain HTML pages (good for Google), built next to the main site

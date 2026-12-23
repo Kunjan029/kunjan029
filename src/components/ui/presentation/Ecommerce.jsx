@@ -69,6 +69,7 @@ function Gallery({ project, onOpen }) {
         ))}
       </ul>
       <Art key={i} image={imgs[i]} index={i} onOpen={onOpen} eager className="ec-gal__main" />
+      {imgs[i].caption && <p className="ec-job" aria-live="polite"><b>Image {i + 1}</b>{imgs[i].caption}</p>}
     </div>
   )
 }

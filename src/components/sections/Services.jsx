@@ -135,26 +135,10 @@ export default function Services() {
   useLayoutEffect(() => {
     const root = rootRef.current
     const mm = gsap.matchMedia(root)
-    const st = (trigger, start = 'top 82%') => ({ trigger, start, once: true })
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.svs__label', { y: 16, opacity: 0, duration: 0.7, scrollTrigger: st('.svs__intro') })
-      gsap.from('.svs__title .rv__in', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, scrollTrigger: st('.svs__title') })
-      gsap.from('.svs__lead', { y: 24, opacity: 0, duration: 0.8, delay: 0.3, scrollTrigger: st('.svs__title') })
-
-      root.querySelectorAll('.svc').forEach((card, i) => {
+      root.querySelectorAll('.svc').forEach((card) => {
         const num = card.querySelector('.svc__num')
-        const target = i + 1
-        gsap.from(card, { y: 90, opacity: 0, rotation: gsap.utils.random(-2, 2), duration: 1.1, ease: 'power3.out', scrollTrigger: st(card, 'top 90%') })
-
-        // Animated numbering: digits scramble, then settle on the final number
-        const o = { v: 0 }
-        num.textContent = '00'
-        ScrollTrigger.create({
-          trigger: card, start: 'top 88%', once: true,
-          onEnter: () => gsap.to(o, { v: 1, duration: 1, ease: 'steps(9)', onUpdate: () => { num.textContent = o.v < 1 ? pad(gsap.utils.random(0, 99, 1)) : pad(target) } }),
-        })
-
         gsap.fromTo(card.querySelector('.svc__art'), { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: card, scrub: true, start: 'top bottom', end: 'bottom top' } })
         gsap.fromTo(num, { y: 18 }, { y: -18, ease: 'none', scrollTrigger: { trigger: card, scrub: true, start: 'top bottom', end: 'bottom top' } })
       })

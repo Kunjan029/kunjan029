@@ -32,18 +32,19 @@ const GROUPS = [
 // Event photos: put files in src/assets/community/ and list them as { file, title, where, year }.
 const EVENTS = [
   { file: 'devfest-gandhinagar-2025.webp', title: 'DevFest Gandhinagar', where: 'GDG Gandhinagar · Volunteer', year: '2025' },
+  { file: 'pixelverse-design-system.webp', title: 'Design System session', where: 'Pixelverse, Ahmedabad' },
   { file: 'wtm-break-the-pattern-2026.webp', title: 'Women Techmakers: Break the Pattern', where: 'GDG Ahmedabad · Volunteer', year: '2026' },
+  { file: 'pixelverse-canva-masterclass-1.webp', title: 'Canva Masterclass', where: 'Pixelverse, Ahmedabad' },
   { file: 'gdg-cloud-ahmedabad.webp', title: 'GDG Cloud Community Day', where: 'GDG Cloud Ahmedabad · Volunteer', year: '2025' },
   { file: 'gdg-cloud-ahmedabad-2.webp', title: 'GDG Cloud Ahmedabad', where: 'Volunteer' },
   { file: 'echai.webp', title: 'Echai', where: 'Volunteer' },
   { file: 'echai-2.webp', title: 'Echai', where: 'Volunteer' },
-  { file: 'pixelverse-design-system.webp', title: 'Design System session', where: 'Pixelverse, Ahmedabad' },
-  { file: 'pixelverse-canva-masterclass-1.webp', title: 'Canva Masterclass', where: 'Pixelverse, Ahmedabad' },
   { file: 'pixelverse-canva-masterclass-2.webp', title: 'Canva Masterclass', where: 'Pixelverse, Ahmedabad' },
   { file: 'pixelverse-think-like-user.webp', title: 'Learn to Think Like User', where: 'Pixelverse, Ahmedabad' },
   { file: 'pixelverse-how-to-design-a-logo.webp', title: 'How to Design a Logo', where: 'Pixelverse, Ahmedabad' },
   { file: 'pixelverse-figma-ai-workshop.webp', title: 'Figma AI Workshop', where: 'Pixelverse, Ahmedabad' },
 ]
+const ON_PAGE = 4 // the first four show on the page; the viewer goes through all of them
 const FILES = import.meta.glob('../../assets/community/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
 const fileUrl = (name) => Object.entries(FILES).find(([p]) => p.endsWith(`/${name}`))?.[1]
 
@@ -90,7 +91,7 @@ export default function Community() {
         )}
         {photos.length > 0 && (
           <ul className="cm__grid" role="list">
-            {photos.map((e, i) => (
+            {photos.slice(0, ON_PAGE).map((e, i) => (
               <li key={e.file} className="cm__item">
                 <button type="button" className="cm__thumb" onClick={(ev) => { lastBtn.current = ev.currentTarget; setOpen(i) }} aria-label={`View larger: ${e.title}`} data-cursor>
                   <img src={e.url} alt={e.title} loading="lazy" decoding="async" />
@@ -99,6 +100,9 @@ export default function Community() {
               </li>
             ))}
           </ul>
+        )}
+        {photos.length > ON_PAGE && (
+          <button type="button" className="chip cm__all" onClick={(ev) => { lastBtn.current = ev.currentTarget; setOpen(0) }} data-cursor>See all {photos.length} photos</button>
         )}
         <dialog ref={dlg} className="cm__view" aria-label="Photo viewer" onClose={() => { setOpen(null); lastBtn.current?.focus() }}
           onClick={(e) => { if (e.target === dlg.current) setOpen(null) }}

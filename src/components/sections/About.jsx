@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Container from '../ui/Container.jsx'
 import Availability from '../ui/Availability.jsx'
 import Reveal from '../ui/Reveal.jsx'
+import portrait from '../../assets/images/kunjan-portrait.webp'
+import portraitSm from '../../assets/images/kunjan-portrait-sm.webp'
 import './About.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -77,16 +79,7 @@ export default function About() {
     const st = (trigger, start = 'top 82%') => ({ trigger, start, once: true })
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.about__label', { y: 16, opacity: 0, duration: 0.7, scrollTrigger: st('.about__intro') })
-      gsap.from('.about__title .rv__in', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, scrollTrigger: st('.about__title') })
-      gsap.from('.about__lead', { y: 24, opacity: 0, duration: 0.8, delay: 0.3, scrollTrigger: st('.about__title') })
-      gsap.from('.about__marks li', { y: 16, opacity: 0, duration: 0.7, delay: 0.5, stagger: 0.1, scrollTrigger: st('.about__title') })
-
-      gsap.from('.snap__col', { y: 24, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st('.snap') })
-
-      gsap.from('.stat', { y: 24, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', scrollTrigger: st('.stats__cols') })
       gsap.fromTo('.stat__fill', { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'power3.out', stagger: 0.12, delay: 0.3, scrollTrigger: st('.stats__cols') })
-      gsap.from('.fact', { y: 70, opacity: 0, rotation: () => gsap.utils.random(-5, 5), duration: 0.9, ease: 'power3.out', stagger: 0.12, scrollTrigger: st('.facts__grid') })
 
       document.fonts?.ready.then(() => ScrollTrigger.refresh())
     })
@@ -113,6 +106,8 @@ export default function About() {
         {/* ---------- Intro ---------- */}
         <div className="about__intro">
           <p className="about__label">BEHIND THE PIXELS</p>
+          <img className="about__portrait" src={portrait} srcSet={`${portraitSm} 450w, ${portrait} 900w`} sizes="(min-width: 1100px) 21rem, 14rem"
+            width="900" height="1200" alt="Kunjan Atara, senior graphic designer based in Ahmedabad" loading="lazy" decoding="async" />
           <h2 className="about__title">
             <span className="line"><Reveal text="STILL HOOKED ON" /></span>
             <span className="line"><Reveal text="PHOTOSHOP." accentDots /></span>

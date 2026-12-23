@@ -188,3 +188,12 @@
 .ig--phone .ig__media, .ig--phone .ig__phone { transition: opacity 0.18s ease; }
 .ig--phone.is-settling .ig__media, .ig--phone.is-settling .ig__phone { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .ig--phone .ig__media, .ig--phone .ig__phone { transition: none; } }
+
+/* What the selected listing image is there to do */
+.ec-job { grid-column: -2 / -1; justify-self: center; max-width: 40rem; margin: 0.25rem 0 0; text-align: center; font-size: var(--text-base); line-height: 1.5; color: var(--ink); }
+.ec-job b { display: block; font-family: var(--font-heading); font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; }
+@media (min-width: 768px) {
+  .ec--gallery:has(.ec-job) .ec-thumbs { grid-row: 1 / span 2; gap: 0.35rem; }
+  .ec--gallery:has(.ec-job) .ec-thumbs button { width: 2.9rem; height: 2.9rem; }
+  .ec--gallery:has(.ec-job) { grid-template-rows: auto 1fr; }
+}
