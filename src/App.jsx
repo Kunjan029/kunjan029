@@ -14,6 +14,7 @@ import Footer from './components/layout/Footer.jsx'
 import FloatingWhatsApp from './components/ui/FloatingWhatsApp.jsx'
 import { useEffect } from 'react'
 import { installMailtoFallback } from './utils/mailtoFallback.js'
+import { initSmoothScroll } from './utils/smoothScroll.js'
 import Cursor from './components/ui/Cursor.jsx'
 import PenPath from './components/ui/PenPath.jsx'
 import ZoomLightbox from './components/ui/ZoomLightbox.jsx'
@@ -21,6 +22,7 @@ import ResumeThanks from './components/ui/ResumeThanks.jsx'
 
 export default function App() {
   useEffect(() => installMailtoFallback(), [])
+  useEffect(() => initSmoothScroll(), [])
   return (
     <>
       <Cursor />
