@@ -1,6 +1,6 @@
 import { configured, redis } from './_redis.js'
 import { isConversion, TIME_BUCKETS, SECTION_ORDER, SCANNER_PLACE } from './_metrics.js'
-import { CSS, SCRIPT, flag, spark, ring, chip, trend } from './_dash.js'
+import { CSS, SCRIPT, flag, spark, ring, trend } from './_dash.js'
 
 // Private dashboard: /api/stats?key=YOUR_STATS_KEY  (STATS_KEY is set in Vercel's Environment Variables)
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -288,9 +288,9 @@ export default async function handler(req, res) {
 
 ${sec('overview', 'Overview', 'Last 14 days, compared with the period before', `
 <div class="grid hero">
-${bigCard('Visitors today', num(today), `${chip(today, yest)}<span>${num(yest)} yesterday</span>`, spark(series.map((x) => x.v)), 'big--acc')}
-${bigCard('Last 7 days', num(week), `${chip(week, prevWeek)}<span>vs ${num(prevWeek)} before</span>`, spark(series.map((x) => x.v)))}
-${bigCard('Clicks today', num(clicksToday), `${chip(clicksToday, clicksYest)}<span>${num(clicksYest)} yesterday</span>`, spark(series.map((x) => x.c), { color: 'var(--blue)' }))}
+${bigCard('Visitors today', num(today), '<span>unique visitors</span>', spark(series.map((x) => x.v)), 'big--acc')}
+${bigCard('Last 7 days', num(week), '<span>unique visitors</span>', spark(series.map((x) => x.v)))}
+${bigCard('Clicks today', num(clicksToday), '<span>button clicks</span>', spark(series.map((x) => x.c), { color: 'var(--blue)' }))}
 <div class="card big big--ring">${ring(convRate)}<div><span class="big__l">Conversion rate</span><b class="big__n">${convRate.toFixed(1)}%</b><div class="big__s"><span>${num(convIds.size)} of ${num(uniq)} visitors reached out</span></div></div></div>
 </div>
 <div class="grid tiles">
