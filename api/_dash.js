@@ -88,7 +88,7 @@ h2 small{letter-spacing:0;text-transform:none;font-weight:400;font-size:12px;col
 
 /* ---------- hero numbers ---------- */
 .hero{grid-template-columns:repeat(4,minmax(0,1fr))}
-.big{position:relative;overflow:hidden;padding:20px 20px 0;display:flex;flex-direction:column;min-height:176px}
+.big{position:relative;overflow:hidden;padding:20px;display:flex;flex-direction:column;min-height:0}
 .big__l{color:var(--mute);font-size:12px;font-weight:500;letter-spacing:.04em}
 .big__n{font:700 46px/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:10px 0 8px;color:var(--text);font-variant-numeric:tabular-nums}
 .big__s{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px;flex-wrap:wrap}

@@ -1,6 +1,6 @@
 import { configured, redis } from './_redis.js'
 import { isConversion, TIME_BUCKETS, SECTION_ORDER, SCANNER_PLACE } from './_metrics.js'
-import { CSS, SCRIPT, flag, spark, ring, trend } from './_dash.js'
+import { CSS, SCRIPT, flag, ring } from './_dash.js'
 
 // Private dashboard: /api/stats?key=YOUR_STATS_KEY  (STATS_KEY is set in Vercel's Environment Variables)
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -286,11 +286,11 @@ export default async function handler(req, res) {
 <div class="head"><div><h1>How your portfolio <span>is doing</span></h1><p class="sub">kunjan029.vercel.app · times in IST · one count per visitor per day. Add <code>?me=1</code> to the site URL once to hide your own visits.</p></div>
 <span class="note" title="Link-preview bots (LinkedIn, WhatsApp, Outlook...) are removed from every number">🛡 Bots filtered${hiddenScanners ? ` · ${num(hiddenScanners)} hidden from activity` : ''}</span></div>
 
-${sec('overview', 'Overview', 'Last 14 days, compared with the period before', `
+${sec('overview', 'Overview', 'Totals at a glance', `
 <div class="grid hero">
-${bigCard('Visitors today', num(today), '<span>unique visitors</span>', spark(series.map((x) => x.v)), 'big--acc')}
-${bigCard('Last 7 days', num(week), '<span>unique visitors</span>', spark(series.map((x) => x.v)))}
-${bigCard('Clicks today', num(clicksToday), '<span>button clicks</span>', spark(series.map((x) => x.c), { color: 'var(--blue)' }))}
+${bigCard('Visitors today', num(today), '<span>unique visitors</span>', '', 'big--acc')}
+${bigCard('Last 7 days', num(week), '<span>unique visitors</span>', '')}
+${bigCard('Clicks today', num(clicksToday), '<span>button clicks</span>', '')}
 <div class="card big big--ring">${ring(convRate)}<div><span class="big__l">Conversion rate</span><b class="big__n">${convRate.toFixed(1)}%</b><div class="big__s"><span>${num(convIds.size)} of ${num(uniq)} visitors reached out</span></div></div></div>
 </div>
 <div class="grid tiles">
@@ -304,8 +304,7 @@ ${tile('LinkedIn', num(clickMap.linkedin || 0), 'clicks')}
 ${tile('Let\'s talk', num(clickMap["let's talk"] || 0), 'clicks')}
 ${tile('Avg. time on page', tN ? mmss(tAvg) : '–', `${num(tN)} timed visits, from 20 Nov`)}
 ${tile('Reached out / 100 visits', total ? Math.round((contact / total) * 100) : 0, 'conversion clicks ÷ visits')}
-</div>
-<div class="card mt"><h2>Visitors and clicks · last ${DAYS} days <span class="legend"><span><i class="k k--v"></i>Visitors</span><span><i class="k k--c"></i>Clicks</span></span></h2>${trend(series, short)}</div>`)}
+</div>`)}
 
 ${sec('audience', 'Audience', 'Who is visiting and where they come from', `
 <div class="grid g2">
