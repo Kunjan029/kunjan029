@@ -7,6 +7,7 @@ import Services from './components/sections/Services.jsx'
 import HowIWork from './components/sections/HowIWork.jsx'
 import Testimonials from './components/sections/Testimonials.jsx'
 import WorkCta from './components/sections/WorkCta.jsx'
+import Faq from './components/sections/Faq.jsx'
 import Community from './components/sections/Community.jsx'
 import WhyHire from './components/sections/WhyHire.jsx'
 import Contact from './components/sections/Contact.jsx'
@@ -39,6 +40,7 @@ export default function App() {
         <Services />
         <About />
         <Community />
+        <Faq />
         <Contact />
       </main>
       <Footer />
