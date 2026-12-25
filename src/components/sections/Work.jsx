@@ -11,7 +11,6 @@ import ProjectModal from '../ui/ProjectModal.jsx'
 import CardPeek from '../ui/CardPeek.jsx'
 import Orbit from '../ui/Orbit.jsx'
 import { CATEGORIES, METHODS, PROJECTS, HAS_REAL_WORK } from '../../data/projects.js'
-import HandNote from '../ui/HandNote.jsx'
 import './Work.css'
 
 gsap.registerPlugin(ScrollTrigger, Flip)
@@ -231,7 +230,6 @@ export default function Work() {
             <span className="line line--drop"><Reveal text="MORE" />{' '}<GoodDrop /><Reveal text="DESIGN." accentDots /></span>
           </h2>
           <p className="work__lead">Amazon listings, social media creatives and campaigns for real brands, plus a few personal brand concepts.</p>
-          <HandNote arrow="down" tilt={-3} className="work__note">layouts and type are done by me, by hand. where AI helped, the card says so</HandNote>
         </div>
 
         <Orbit items={PROJECTS.filter((p) => p.cover?.src && !p.placeholder).slice(0, 14)} onOpen={setSelected} />

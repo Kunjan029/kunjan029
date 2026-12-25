@@ -57,7 +57,7 @@ export default function Orbit({ items, onOpen }) {
       if (!visible) return
       const d = Math.min(dt, 50) / 1000
       if (!dragging) {
-        const auto = reduce ? 0 : hovering ? 2.5 : 8
+        const auto = reduce ? 0 : hovering ? 5 : 16
         vel += (auto - vel) * Math.min(1, d * 2.2) // eases back to the slow turn after a flick
         angle += vel * d
       }
@@ -110,7 +110,7 @@ export default function Orbit({ items, onOpen }) {
     <div className="orbit" ref={rootRef} role="group" aria-label="Selected work. Drag to spin, click to open a project.">
       <div className="orbit__world" ref={worldRef}>
         {items.map((p, i) => (
-          <div key={p.id} className="orbit__card" style={{ '--bob': `${5 + (i % 4)}s`, '--del': `${-i * 1.3}s` }}>
+          <div key={p.id} className="orbit__card" style={{ '--bob': `${3 + (i % 3)}s`, '--del': `${-i * 1.3}s` }}>
             <a href="#work" onClick={(e) => { e.preventDefault(); onOpen(p) }} aria-label={`Open ${p.title}`} data-cursor data-cursor-label="OPEN" draggable={false}>
               <img src={p.cover.src} alt="" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
               <span className="orbit__name">{p.title}</span>
