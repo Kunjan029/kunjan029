@@ -9,6 +9,7 @@ import Reveal from '../ui/Reveal.jsx'
 import ProjectVisual, { imageCount } from '../ui/ProjectVisual.jsx'
 import ProjectModal from '../ui/ProjectModal.jsx'
 import CardPeek from '../ui/CardPeek.jsx'
+import Orbit from '../ui/Orbit.jsx'
 import { CATEGORIES, METHODS, PROJECTS, HAS_REAL_WORK } from '../../data/projects.js'
 import HandNote from '../ui/HandNote.jsx'
 import './Work.css'
@@ -232,6 +233,8 @@ export default function Work() {
           <p className="work__lead">Amazon listings, social media creatives and campaigns for real brands, plus a few personal brand concepts.</p>
           <HandNote arrow="down" tilt={-3} className="work__note">layouts and type are done by me, by hand. where AI helped, the card says so</HandNote>
         </div>
+
+        <Orbit items={PROJECTS.filter((p) => p.cover?.src && !p.placeholder).slice(0, 14)} onOpen={setSelected} />
 
         <div className="work__bar">
           <div className="work__controls">

@@ -49,28 +49,3 @@
   .sv__badge { padding: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sv__panel, .sv__plus { transition: none; } }
-
-/* ---------- 3D wall of work behind the heading ---------- */
-.svs__stage { position: relative; display: grid; place-items: center; min-height: clamp(26rem, 72vh, 40rem); perspective: 1100px; perspective-origin: 50% 45%; margin-inline: calc(50% - 50vw); width: 100vw; overflow: clip; }
-.svs__world { position: absolute; inset: 0; transform-style: preserve-3d; }
-.wl { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: translateZ(var(--z)) rotate(var(--r)); transform-style: preserve-3d; filter: brightness(var(--b)); }
-.wl a { display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--color-border-strong); background: var(--color-card); }
-.wl img { display: block; width: 100%; height: auto; max-height: 14rem; object-fit: cover; object-position: top; }
-@media (hover: hover) { .wl a:hover { border-color: var(--color-accent); } }
-.svs__stage .svs__intro { position: relative; z-index: 2; text-align: center; pointer-events: none; padding-inline: var(--gutter); }
-.svs__stage .svs__intro a { pointer-events: auto; }
-.svs__stage .svs__title { text-shadow: 0 0 40px rgb(11 11 13 / 0.9), 0 0 12px rgb(11 11 13 / 0.8); }
-.svs__lead--c { margin-inline: auto; margin-top: var(--space-2); text-align: center; }
-.svs__stage .svs__title .line { display: block; }
-.svs .sv { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
-@media (prefers-reduced-motion: no-preference) {
-  .wl a { animation: wl-float var(--t) ease-in-out var(--d) infinite alternate; }
-}
-@keyframes wl-float { from { transform: translateY(-9px) rotate(-0.8deg); } to { transform: translateY(9px) rotate(0.8deg); } }
-@media (max-width: 899px) {
-  .svs__stage { min-height: 22rem; perspective: 800px; }
-  .wl { width: calc(var(--w) * 0.62); }
-  .wl:nth-child(4), .wl:nth-child(5), .wl:nth-child(6), .wl:nth-child(11), .wl:nth-child(12), .wl:nth-child(2) { display: none; }
-  .wl { filter: brightness(calc(var(--b) * 0.7)); }
-  .svs__stage { min-height: 24rem; }
-}

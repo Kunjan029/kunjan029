@@ -32,35 +32,11 @@ const SERVICES = [
   },
 ].filter((s) => s.enabled !== false).map((s) => ({ ...s, preview: coverOf(...s.work) }))
 
-// A 3D wall of real work behind the heading, tilting with the pointer. x/y in %, z in px (depth), w in rem.
-const WALL = [
-  { x: 3, y: 6, z: -200, w: 11, r: -6 },
-  { x: 17, y: 48, z: 60, w: 9, r: 4 },
-  { x: 8, y: 72, z: -320, w: 10, r: -3 },
-  { x: 24, y: 14, z: -380, w: 9, r: 5 },
-  { x: 40, y: 80, z: -420, w: 9, r: -4 },
-  { x: 55, y: -4, z: -440, w: 9, r: 6 },
-  { x: 70, y: 70, z: -240, w: 10, r: -5 },
-  { x: 80, y: 40, z: 40, w: 9, r: 3 },
-  { x: 86, y: 6, z: -160, w: 11, r: -6 },
-  { x: 90, y: 72, z: -360, w: 9, r: 5 },
-  { x: 30, y: 44, z: -520, w: 8, r: 4 },
-  { x: 66, y: 22, z: -520, w: 8, r: -3 },
-]
-const WALL_IDS = ['festive', 'gitex', 'wedding-photo-editing', 'amazon-kojithione', 'carousel', 'banners', 'amazon-vitamin-c', 'ecommerce', 'amazon-acne-gel', 'event-posters', 'product-retouching', 'amazon-serum']
-const PIECES = WALL.map((w, i) => {
-  const p = PROJECTS.find((x) => x.id === WALL_IDS[i])
-  return p?.cover?.src ? { ...w, id: p.id, src: p.cover.src, alt: `${p.title}, work by Kunjan Atara` } : null
-}).filter(Boolean)
-const openProject = (id) => (e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('open-project', { detail: id })) }
-
 export default function Services() {
   const [open, setOpen] = useState(SERVICES[0].id)
   const [hover, setHover] = useState(null)
   const listRef = useRef(null)
   const tipRef = useRef(null)
-  const stageRef = useRef(null)
-  const worldRef = useRef(null)
 
   // Desktop only: a preview of real work follows the cursor while a row is hovered
   useEffect(() => {
@@ -74,49 +50,19 @@ export default function Services() {
     return () => list.removeEventListener('pointermove', move)
   }, [])
 
-  // The wall tilts toward the pointer (fine pointers only, not with reduced motion)
-  useEffect(() => {
-    const stage = stageRef.current
-    const world = worldRef.current
-    if (!stage || !world || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return undefined
-    const rx = gsap.quickTo(world, 'rotationX', { duration: 0.9, ease: 'power3' })
-    const ry = gsap.quickTo(world, 'rotationY', { duration: 0.9, ease: 'power3' })
-    const move = (e) => {
-      const r = stage.getBoundingClientRect()
-      rx(((e.clientY - r.top) / r.height - 0.5) * -12)
-      ry(((e.clientX - r.left) / r.width - 0.5) * 16)
-    }
-    const leave = () => { rx(0); ry(0) }
-    stage.addEventListener('pointermove', move)
-    stage.addEventListener('pointerleave', leave)
-    return () => { stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerleave', leave) }
-  }, [])
-
   const tipSrc = SERVICES.find((s) => s.id === hover)?.preview
 
   return (
     <section id="services" className="svs">
       <Container>
-        <div className="svs__stage" ref={stageRef}>
-          <div className="svs__world" ref={worldRef} aria-label="Examples of my work" role="list">
-            {PIECES.map((p, i) => (
-              <div key={p.id} className="wl" role="listitem" style={{ '--x': `${p.x}%`, '--y': `${p.y}%`, '--z': `${p.z}px`, '--w': `${p.w}rem`, '--r': `${p.r}deg`, '--b': (0.5 + (p.z + 400) / 900).toFixed(2), '--d': `${-(i * 1.7)}s`, '--t': `${5 + (i % 4)}s` }}>
-                <a href="#work" onClick={openProject(p.id)} tabIndex={p.z > -100 ? 0 : -1} data-cursor data-cursor-label="VIEW">
-                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" draggable={false} />
-                </a>
-              </div>
-            ))}
-          </div>
-          <div className="svs__intro">
-            <p className="svs__label">WHAT I DO</p>
-            <h2 className="svs__title">
-              <span className="line"><Reveal text="WHAT I MAKE," /></span>
-              <span className="line"><Reveal text="MOST DAYS." accentDots /></span>
-            </h2>
-          </div>
+        <div className="svs__intro">
+          <p className="svs__label">WHAT I DO</p>
+          <h2 className="svs__title">
+            <span className="line"><Reveal text="WHAT I MAKE," /></span>
+            <span className="line"><Reveal text="MOST DAYS." accentDots /></span>
+          </h2>
+          <p className="svs__lead">The five kinds of work I do most often. If your brief fits one of these, I’ve probably done something close to it before.</p>
         </div>
-
-        <p className="svs__lead svs__lead--c">The five kinds of work I do most often. If your brief fits one of these, I’ve probably done something close to it before.</p>
 
         <ul className="sv" ref={listRef} role="list" onPointerLeave={() => setHover(null)}>
           {SERVICES.map(({ id, Icon, title, text, points, preview }, i) => {
