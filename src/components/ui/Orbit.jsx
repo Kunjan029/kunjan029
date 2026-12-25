@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { CATEGORIES } from '../../data/projects.js'
 import './Orbit.css'
 
 // A ring of real work that turns slowly in 3D. Drag (or swipe) to spin it, hover to slow it down, click a piece to open it.
@@ -111,9 +112,9 @@ export default function Orbit({ items, onOpen }) {
       <div className="orbit__world" ref={worldRef}>
         {items.map((p, i) => (
           <div key={p.id} className="orbit__card" style={{ '--bob': `${3 + (i % 3)}s`, '--del': `${-i * 1.3}s` }}>
-            <a href="#work" onClick={(e) => { e.preventDefault(); onOpen(p) }} aria-label={`Open ${p.title}`} data-cursor data-cursor-label="OPEN" draggable={false}>
+            <a href="#work" onClick={(e) => { e.preventDefault(); onOpen(p) }} aria-label={`Open ${p.title}, ${CATEGORIES.find((c) => c.id === p.category)?.label || 'project'}`} data-cursor data-cursor-label="OPEN" draggable={false}>
               <img src={p.cover.src} alt="" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
-              <span className="orbit__name">{p.title}</span>
+              <span className="orbit__name"><em>{CATEGORIES.find((c) => c.id === p.category)?.label}</em>{p.title}</span>
             </a>
           </div>
         ))}
