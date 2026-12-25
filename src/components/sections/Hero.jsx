@@ -105,6 +105,11 @@ export default function Hero() {
           </ul>
         </div>
 
+        <p className="hero__exp">
+          <b >16</b>
+          <span>YEARS OF EXPERIENCE<br />CREATING VISUAL IMPACT</span>
+        </p>
+
         <div className="hero__me">
           <img src={portraitSm} width="450" height="600" alt="Kunjan Atara" decoding="async" />
           <p>Hi, I’m Kunjan. I opened Photoshop for the first time in 2009 and never really closed it. Today I design for brands from Ahmedabad.</p>
