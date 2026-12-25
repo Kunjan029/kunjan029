@@ -49,3 +49,25 @@
   .sv__badge { padding: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sv__panel, .sv__plus { transition: none; } }
+
+/* ---------- Floating work pieces (desktop), same gentle drift as the hero ---------- */
+.svs__float { display: none; }
+@media (min-width: 1000px) {
+  .svs > .container, .svs > div { position: relative; }
+  .svs__float { display: block; list-style: none; margin: 0; padding: 0; position: absolute; right: var(--gutter); top: 0; width: min(34rem, 44%); height: 22rem; pointer-events: none; }
+  .fl { position: absolute; width: 34%; pointer-events: auto; }
+  .fl a { display: block; overflow: hidden; border-radius: 12px; border: 1px solid var(--color-border-strong); background: var(--color-card); box-shadow: 0 26px 44px -22px rgb(0 0 0 / 0.85); transition: border-color 0.25s ease; }
+  .fl img { display: block; width: 100%; height: auto; height: 9.5rem; object-fit: cover; object-position: top; }
+  .fl:hover a { border-color: var(--color-accent); }
+  .fl--1 { left: 0; top: 2%; --ty: 5.2s; --tx: 7.4s; --d: -1.3s; --y: 11px; --x: 7px; --r: 1.1deg; }
+  .fl--2 { right: 4%; top: 0; --ty: 5.9s; --tx: 6.8s; --d: -4.2s; --y: -11px; --x: 7px; --r: -1deg; }
+  .fl--3 { left: 12%; top: 56%; --ty: 4.4s; --tx: 6.1s; --d: -3.1s; --y: -10px; --x: -8px; --r: -1.4deg; }
+  .fl--4 { right: 0; top: 50%; --ty: 4.9s; --tx: 8.2s; --d: -2.2s; --y: 10px; --x: -7px; --r: 1.2deg; }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .fl { animation: svl-y var(--ty) ease-in-out var(--d) infinite alternate; }
+  .fl a { animation: svl-x var(--tx) ease-in-out var(--d) infinite alternate; }
+  .fl:hover, .fl:hover a { animation-play-state: paused; }
+}
+@keyframes svl-y { from { transform: translateY(calc(var(--y) * -1)); } to { transform: translateY(var(--y)); } }
+@keyframes svl-x { from { transform: translateX(calc(var(--x) * -1)) rotate(calc(var(--r) * -1)); } to { transform: translateX(var(--x)) rotate(var(--r)); } }

@@ -32,6 +32,14 @@ const SERVICES = [
   },
 ].filter((s) => s.enabled !== false).map((s) => ({ ...s, preview: coverOf(...s.work) }))
 
+// Floating work pieces beside the heading (desktop). Different pieces from the hero; clicking one opens its service.
+const FLOATERS = [
+  { svc: 'social', project: 'festive', label: 'Festive posts' },
+  { svc: 'ads', project: 'gitex', label: 'GITEX campaign' },
+  { svc: 'photo', project: 'wedding-photo-editing', label: 'Wedding photo editing' },
+  { svc: 'product', project: 'amazon-kojithione', label: 'Amazon listing' },
+].map((f) => ({ ...f, cover: coverOf(f.project) })).filter((f) => f.cover)
+
 export default function Services() {
   const [open, setOpen] = useState(SERVICES[0].id)
   const [hover, setHover] = useState(null)
@@ -50,6 +58,12 @@ export default function Services() {
     return () => list.removeEventListener('pointermove', move)
   }, [])
 
+  const openService = (id) => (e) => {
+    e.preventDefault()
+    setOpen(id)
+    requestAnimationFrame(() => document.getElementById(`sv-${id}`)?.closest('.sv__row')?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+  }
+
   const tipSrc = SERVICES.find((s) => s.id === hover)?.preview
 
   return (
@@ -63,6 +77,18 @@ export default function Services() {
           </h2>
           <p className="svs__lead">The five kinds of work I do most often. If your brief fits one of these, I’ve probably done something close to it before.</p>
         </div>
+
+        {FLOATERS.length > 0 && (
+          <ul className="svs__float" role="list" aria-label="Examples of my work">
+            {FLOATERS.map((f, i) => (
+              <li key={f.project} className={`fl fl--${i + 1}`}>
+                <a href="#services" onClick={openService(f.svc)} data-cursor data-cursor-label="OPEN">
+                  <img src={f.cover.src} alt={f.cover.alt} loading="lazy" decoding="async" draggable={false} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <ul className="sv" ref={listRef} role="list" onPointerLeave={() => setHover(null)}>
           {SERVICES.map(({ id, Icon, title, text, points, preview }, i) => {
