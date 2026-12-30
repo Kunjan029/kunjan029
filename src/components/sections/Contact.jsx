@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, ArrowUpRight, Check, Copy, Download } from 'lucide-react'
+import { Check, Copy, Download } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import { CONTACT, getChannels, getResume } from '../../data/contact.js'
 import { buildInquiry, whatsappUrl, mailtoUrl, EMAIL_RE } from '../../utils/inquiry.js'
@@ -133,7 +133,6 @@ export default function Contact() {
       <Container>
         <div className="ct__layout">
           <div className="ct__intro">
-            <p className="ct__label">Contact</p>
             <h2 className="ct__title">Let’s work together.</h2>
             <p className="ct__lead">Hiring for a design role or have a project in mind? Send me a note and I’ll reply personally.</p>
 
@@ -148,7 +147,6 @@ export default function Contact() {
                 <li key={c.id}>
                   <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} data-cursor>
                     <span><small>{c.label}</small><b>{c.hint}</b></span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 </li>
               ))}
@@ -205,7 +203,7 @@ export default function Contact() {
                 </label>
                 <input className="f__hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={(e) => update({ website: e.target.value })} />
                 <div className="f__foot">
-                  <button type="submit" className="f__send" disabled={sending} data-cursor>{sending ? 'Sending…' : 'Send mail'} {!sending && <ArrowRight size={18} aria-hidden="true" />}</button>
+                  <button type="submit" className="f__send" disabled={sending} data-cursor>{sending ? 'Sending…' : 'Send mail'}</button>
                   <p>I’ll reply to your email. In a hurry? WhatsApp is the fastest way to reach me.</p>
                 </div>
               </form>

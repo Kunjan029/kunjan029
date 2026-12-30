@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import Button from '../ui/Button.jsx'
 import Reveal from '../ui/Reveal.jsx'
@@ -23,7 +22,6 @@ export default function WhyHire() {
   return (
     <section id="why" className="why" aria-labelledby="why-title">
       <Container>
-        <p className="why__label">THE USUAL PROBLEMS</p>
         <h2 id="why-title" className="why__title">
           <span className="line"><Reveal text="SOUND FAMILIAR?" accentDots /></span>
         </h2>
@@ -42,7 +40,7 @@ export default function WhyHire() {
                   <p>{text}</p>
                   {project && (
                     <button type="button" className="why__see" onClick={() => openProject(id)} data-track={`problem: ${project.title}`} data-cursor>
-                      {see} <ArrowUpRight size={16} aria-hidden="true" />
+                      {see}
                     </button>
                   )}
                 </div>

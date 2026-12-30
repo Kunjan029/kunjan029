@@ -22,16 +22,9 @@
 
 /* Phones and tablets: headline, line, buttons, then the work, all inside the first screen */
 .hero__inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; }
-.hero__status {
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-secondary);
-}
 
 /* ---------- Headline ---------- */
 .hero__title {
-  margin-top: var(--space-4);
   font-size: var(--hero-fs);
   font-weight: 700;
   line-height: 0.92;
@@ -118,7 +111,6 @@
     column-gap: var(--space-7);
   }
   .hero__inner > * { grid-column: 1; }
-  .hero__statuses { padding-top: var(--space-5); }
   /* "STOP THE SCROLL" is about 6.2 x the font size wide: size it from the space left beside the work, so it can never run into it */
   .hero__title { margin-top: var(--space-5); font-size: min((100cqw - clamp(22rem, 39cqw, 31rem) - var(--space-7)) / 6.5, 13.5svh, 7.6rem); }
   .hero__me { align-self: start; margin-top: var(--space-7); }

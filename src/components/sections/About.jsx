@@ -20,7 +20,6 @@ export default function About() {
       <Container>
         {/* ---------- Intro ---------- */}
         <div className="about__intro">
-          <p className="about__label">BEHIND THE PIXELS</p>
           <img className="about__portrait" src={portrait} srcSet={`${portraitSm} 450w, ${portrait} 900w`} sizes="(min-width: 1100px) 21rem, 14rem"
             width="900" height="1200" alt="Kunjan Atara, senior graphic designer based in Ahmedabad" loading="lazy" decoding="async" />
           <h2 className="about__title">

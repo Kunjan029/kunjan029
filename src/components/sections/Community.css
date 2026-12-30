@@ -1,5 +1,4 @@
 .cm { padding-block: var(--space-9); border-top: 1px solid var(--color-border); }
-.cm__label { font-size: var(--text-xs); letter-spacing: 0.14em; color: var(--color-accent); margin-bottom: var(--space-3); }
 .cm__title { font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; font-weight: 700; }
 .cm__lead { margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--text-lg); }
 .cm__grid { list-style: none; padding: 0; margin-top: var(--space-7); display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }

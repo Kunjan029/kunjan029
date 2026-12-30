@@ -64,7 +64,6 @@ export default function Community() {
   return (
     <section id="community" className="cm" aria-labelledby="cm-title">
       <Container>
-        <p className="cm__label">BEYOND DESIGN</p>
         <h2 id="cm-title" className="cm__title"><span className="line"><Reveal text="COMMUNITY." accentDots /></span></h2>
         <p className="cm__lead">Away from the screen, I’m part of Ahmedabad’s design and tech communities: showing up, volunteering and meeting people who build things.</p>
         <p className="cm__stat"><b>500+</b><span>I have volunteered in more than 500 events.</span></p>

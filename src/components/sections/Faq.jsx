@@ -16,7 +16,6 @@ export default function Faq() {
   return (
     <section id="faq" className="faq">
       <Container>
-        <p className="faq__label">FAQ</p>
         <h2 className="faq__title">Quick answers<span>.</span></h2>
         <div className="faq__list">
           {FAQ.map((f) => (

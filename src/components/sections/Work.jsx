@@ -3,7 +3,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Flip } from 'gsap/Flip'
-import { ArrowUpRight, Images } from 'lucide-react'
+import { Images } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import ProjectVisual, { imageCount } from '../ui/ProjectVisual.jsx'
@@ -18,7 +18,6 @@ gsap.registerPlugin(ScrollTrigger, Flip)
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 // On phones the cards stack in one column, so a Flip layout morph only makes cards and text overlap mid-move
 const isPhone = () => window.matchMedia('(max-width: 767px)').matches
-const pad = (n) => String(n).padStart(3, '0')
 
 // With real work, only offer filters that actually have projects behind them
 const used = (key) => (o) => o.id === 'all' || !HAS_REAL_WORK || PROJECTS.some((p) => p[key] === o.id)
@@ -285,11 +284,10 @@ export default function Work() {
                     <span className="work-card__fill"><ProjectVisual project={p} index={0} number={i + 1} /></span>
                     {!p.tall && !p.placeholder && <CardPeek project={p} />}
                     {p.slot && !p.images.length && <span className="work-card__flag">Slot: add images in projects.js</span>}
-                    <span className="work-card__pill">Explore Project <ArrowUpRight size={16} aria-hidden="true" /></span>
+                    <span className="work-card__pill">Explore Project</span>
                   </button>
                   <div className="work-card__meta">
                     <p className="work-card__cat">
-                      <span className="work-card__no">{pad(i + 1)}</span>
                       <span>{cat}</span>
                       {p.year ? <span>{p.year}</span> : null}
                     </p>
@@ -308,7 +306,7 @@ export default function Work() {
                         </ul>
                       )}
                       <button type="button" className="work-card__link" onClick={() => setSelected(p)} data-cursor data-cursor-label="VIEW">
-                        Explore Project <ArrowUpRight size={16} aria-hidden="true" />
+                        Explore Project
                       </button>
                     </div>
                   </div>
@@ -321,7 +319,7 @@ export default function Work() {
         {hiddenCount > 0 && (
           <div className="work__more">
             <button type="button" className="chip work__morebtn" onClick={() => { capture(); setExpanded(true) }} data-cursor>
-              See {hiddenCount} more projects <ArrowUpRight size={16} aria-hidden="true" />
+              See {hiddenCount} more projects
             </button>
           </div>
         )}

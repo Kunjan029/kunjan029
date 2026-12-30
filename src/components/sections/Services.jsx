@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { ArrowUpRight, GalleryHorizontal, ImageIcon, LayoutGrid, Megaphone, Plus, ShoppingBag } from 'lucide-react'
+import { GalleryHorizontal, ImageIcon, LayoutGrid, Megaphone, Plus, ShoppingBag } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import { PROJECTS } from '../../data/projects.js'
@@ -8,7 +8,6 @@ import { startBrief } from '../../utils/brief.js'
 import { trackEvent } from '../../utils/track.js'
 import './Services.css'
 
-const pad = (n) => String(n).padStart(3, '0')
 const toBrief = (title) => (e) => { e.preventDefault(); trackEvent(`service brief: ${title}`); startBrief(title) }
 const coverOf = (...ids) => {
   for (const id of ids) {
@@ -18,7 +17,7 @@ const coverOf = (...ids) => {
   return null
 }
 
-// Set `enabled: false` on an entry to hide a service. Numbers re-sequence automatically.
+// Set `enabled: false` on an entry to hide a service.
 // `work` = project ids whose cover is shown as the hover preview (first one found is used).
 const SERVICES = [
   { id: 'social', Icon: LayoutGrid, title: 'Social Media Creatives', work: ['festive', 'event-posters'], text: 'Posts for Instagram, Facebook and LinkedIn that look like one brand, not a pile of templates. Type, colours and layouts stay consistent, so the feed holds together.' },
@@ -56,7 +55,6 @@ export default function Services() {
     <section id="services" className="svs">
       <Container>
         <div className="svs__intro">
-          <p className="svs__label">WHAT I DO</p>
           <h2 className="svs__title">
             <span className="line"><Reveal text="WHAT I MAKE," /></span>
             <span className="line"><Reveal text="MOST DAYS." accentDots /></span>
@@ -65,13 +63,13 @@ export default function Services() {
         </div>
 
         <ul className="sv" ref={listRef} role="list" onPointerLeave={() => setHover(null)}>
-          {SERVICES.map(({ id, Icon, title, text, points, preview }, i) => {
+          {SERVICES.map(({ id, Icon, title, text, points, preview }) => {
             const isOpen = open === id
             return (
               <li key={id} className={`sv__row${isOpen ? ' is-open' : ''}`} onPointerEnter={() => setHover(id)}>
                 <h3 className="sv__h">
                   <button type="button" className="sv__bar" aria-expanded={isOpen} aria-controls={`sv-${id}`} onClick={() => setOpen(isOpen ? null : id)} data-cursor>
-                    <span className="sv__badge" aria-hidden="true"><Icon size={14} strokeWidth={2.4} /><b>{pad(i + 1)}</b></span>
+                    <span className="sv__badge" aria-hidden="true"><Icon size={14} strokeWidth={2.4} /></span>
                     <span className="sv__dots" aria-hidden="true" />
                     <span className="sv__title">{title}</span>
                     <span className="sv__plus" aria-hidden="true"><Plus size={20} strokeWidth={1.6} /></span>
@@ -86,7 +84,7 @@ export default function Services() {
                           {points.map((t) => <li key={t}>{t}</li>)}
                         </ul>
                       )}
-                      <a href="#contact" className="sv__brief" onClick={toBrief(title)} data-cursor>I need this <ArrowUpRight size={16} aria-hidden="true" /></a>
+                      <a href="#contact" className="sv__brief" onClick={toBrief(title)} data-cursor>I need this</a>
                     </div>
                     {preview && <img className="sv__thumb" src={preview.src} alt={preview.alt} loading="lazy" decoding="async" draggable={false} />}
                   </div>

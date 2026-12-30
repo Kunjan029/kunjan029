@@ -2,7 +2,6 @@
 .ct__layout { display: grid; gap: var(--space-8, 3rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 900px) { .ct__layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5rem; } }
 
-.ct__label { font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-3); }
 .ct__title { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
 .ct__lead { margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--text-lg); max-width: 28rem; }
 

@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import Container from '../ui/Container.jsx'
 import Button from '../ui/Button.jsx'
-import Availability from '../ui/Availability.jsx'
 import portraitSm from '../../assets/images/kunjan-portrait-sm.webp'
 import velor from '../../assets/images/hero-velor.webp'
 import vitc from '../../assets/images/hero-vitc.webp'
@@ -65,10 +64,6 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <Container className="hero__inner">
-        <div className="hero__statuses">
-          <Availability label="Open to Full-time Roles & Freelance" className="hero__status" />
-        </div>
-
         <h1 className="hero__title" ref={titleRef} aria-label="Visuals that stop the scroll and sell.">
           {LINES.map(({ words, outline }, li) => (
             <span key={li} className={`line${outline ? ' line--outline' : ''}`} style={{ '--l': li }} aria-hidden="true">
@@ -112,7 +107,7 @@ export default function Hero() {
 
         <div className="hero__me">
           <img src={portraitSm} width="450" height="600" alt="Kunjan Atara" decoding="async" />
-          <p>Hi, I’m Kunjan. I opened Photoshop for the first time in 2009 and never really closed it. Today I design for brands from Ahmedabad.</p>
+          <p>Hi, I’m Kunjan. I opened Photoshop for the first time in 2009 and never really closed it. Today I design for brands from Ahmedabad, and I’m open to full-time roles and freelance work.</p>
         </div>
       </Container>
     </section>
