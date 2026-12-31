@@ -248,8 +248,7 @@ export default function Work() {
               })}
             </div>
           )}
-          {/* "Made with" filter hidden: each card still shows how it was made */}
-          {false && METHS.length > 2 && (
+          {METHS.length > 2 && (
             <div className="work__methods" role="group" aria-label="Filter projects by how they were made">
               <span className="work__methods-label">Made with</span>
               <div className="seg">
